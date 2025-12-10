@@ -1,0 +1,124 @@
+# -------------------------------------------------------------------
+# General build / output
+# -------------------------------------------------------------------
+output/
+Output/
+**/output/
+**/Output/
+dist/
+build/
+target/
+*.log
+*.tmp
+*.temp
+
+# -------------------------------------------------------------------
+# Binary executables and libraries
+# -------------------------------------------------------------------
+# Windows binaries
+*.exe
+*.dll
+
+# Linux / Unix binaries
+*.so
+*.o
+*.a
+*.out
+
+# Other compiled artifacts
+*.class
+*.jar
+*.war
+*.ear
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.elf
+
+# -------------------------------------------------------------------
+# Virtual environments and language packages
+# -------------------------------------------------------------------
+# Python virtualenvs
+venv/
+venv*/
+.env/
+.env*/
+.venv/
+.venv*/
+env/
+env*/
+
+# Common venv subdirs
+bin/
+Scripts/
+Lib/
+lib/
+lib64/
+include/
+pyvenv.cfg
+
+# Node / JavaScript packages
+node_modules/
+npm-debug.log*
+yarn.lock
+package-lock.json
+
+# Other language dependency dirs
+vendor/
+deps/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+
+# -------------------------------------------------------------------
+# IDE / editor settings
+# -------------------------------------------------------------------
+# VS Code
+.vscode/
+.vscode/*
+
+# JetBrains
+.idea/
+*.iml
+
+# Others
+*.swp
+*.swo
+*.orig
+
+# -------------------------------------------------------------------
+# OS / tooling noise
+# -------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# -------------------------------------------------------------------
+# Local secrets (add more as needed)
+# -------------------------------------------------------------------
+*.env
+.env.*
+secrets.json
+*.keystore
+*.pfx
+*.pem
+*.crt
+*.key
+
+
+# -------------------------------------------------------------------
+# Other files to ignore
+# -------------------------------------------------------------------
+*.bak
+*.old
+*.backup
+*.tmp
+*.temp
+*.ttf
+*.woff
+*.woff2
+*.otf
+*.nmap
+*.pcap
+*.cap
