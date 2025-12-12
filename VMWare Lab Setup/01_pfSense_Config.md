@@ -1,6 +1,4 @@
-# VMNet1 Entrypoint Configuration
-
-## pfsense firewall
+# pfSense firewall Entrypoint Configuration
 
 1. Download pfsense firewall .iso from officials
 2. Create VM Machine using that .iso ( 3/24 GB )
@@ -104,6 +102,19 @@
     + Destination       = Any
     + Description       = Allow `{Interface}` to Any
 
+20. Check network is working or not and then attach machines as per different subnets ..
+
+    + pfsense               = vmnet1
+    + windows 10x64 ENT     = vmnet4
+    + ubuntu-server         = vmnet2
+    + parrot-os             = vmnet3
+    + kali-os               = vmnet3
+    + windows-server 2022   = vmnet4
+    + windows-server 2019   = vmnet4
+    + windows-AD machines   = vmnet4
+    + Android               = vmnet5
+
+
 
 ## Notes
 
@@ -111,3 +122,5 @@
 + WAN Gateway IP is 10.10.1.1   = WANGW `10.10.1.1` ( see in pfsense )
 + If network not work use `Diagnostics > DNS Lookup` , `Diagnostics > Ping` to check specific IP Status
 + If need to extend evalution version of windows run `slmgr.vbs -rearm`
++ Update pfsense if needed...
++ For Shutdown pfsense use option number `8` get to shell and command `poweroff`

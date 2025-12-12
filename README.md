@@ -6,27 +6,14 @@ The focus is on building realistic attack–defense scenarios and repeatable exe
 
 ## Contents
 
-- Attack simulation code (scripts, PoCs, small tools)
-- Exploit and vulnerability reproduction labs
-- Defensive examples (detections, hardening snippets, response playbook fragments)
-- Methodology notes and step‑by‑step guides
-- Infrastructure glue code for the virtual lab
+- Lab Setup
+- Attack simulation step‑by‑step guides and custom scripts and testing programs
 
 ## Usage
 
 - Run all code only inside your dedicated virtual lab environment
 - Never point any tool, script, or payload at systems you do not own or do not have explicit written permission to test
 - Treat all binaries and payloads as potentially dangerous; keep them away from production systems
-
-## Requirements
-
-Requirements vary per project directory, but typical components include :
-
-- Linux (Kali, Parrot, Ubuntu server) and Windows VMs
-- Common offensive and defensive tools installed in the lab
-- Python, Bash, and other language runtimes as required per sub‑project
-
-Each sub‑project directory should include its own quickstart or notes.
 
 ## Legal and ethical use
 
