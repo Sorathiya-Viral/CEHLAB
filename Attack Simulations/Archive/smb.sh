@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Configuration
-TARGET_RANGE="10.10.1.0/24"
+TARGET_RANGE="10.10.4.0/24"
 OUTPUT_DIR="enum_results"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 LOG_FILE="${OUTPUT_DIR}/enum_${TIMESTAMP}.log"
