@@ -1,85 +1,107 @@
 #!/usr/bin/env bash
-# undomount.sh
-
-# Description   : Undo the automount setup for VMware Shared Folders in a Linux VMs
-# Developer     : Sorathiya Viral (Sileosec)
-# Version       : v1.0
-# Date          : 12-Dec-2025
-
 set -euo pipefail
 
-# CONFIG
+# Configuration (must match installer)
 MOUNT_POINT="/mnt/hgfs"
-SYSTEMD_UNIT="/etc/systemd/system/vmhgfs-mount.service"
-BACKUP_DIR="/var/backups/automnt-undo"
-LOG_PREFIX="automnt-undo"
+SYSTEMD_UNIT_NAME="hgfs-mount.service"
+SYSTEMD_UNIT_PATH="/etc/systemd/system/${SYSTEMD_UNIT_NAME}"
+HELPER_SCRIPT="/usr/local/sbin/hgfs-mount.sh"
+INSTALLER_SCRIPT="/usr/local/sbin/install-hgfs-autofs.sh"
+FUSE_CONF="/etc/fuse.conf"
+FUSE_OPTION_LINE="user_allow_other"
 
-log(){ printf '%s\n' "$*"; }
-step(){ printf '%s: %s\n' "$LOG_PREFIX" "$*"; }
+err(){ echo "ERROR: $*" >&2; exit 1; }
+info(){ echo "INFO: $*"; }
 
+# Require root
 if [ "$(id -u)" -ne 0 ]; then
-  echo "Run as root (sudo)." >&2
-  exit 1
+  err "Run as root."
 fi
 
-mkdir -p "$BACKUP_DIR"
-
-step "Stopping and disabling systemd unit (if exists)..."
-if systemctl list-unit-files | grep -q '^vmhgfs-mount.service'; then
-  systemctl stop vmhgfs-mount.service 2>/dev/null || true
-  systemctl disable vmhgfs-mount.service 2>/dev/null || true
-  step "Unit stopped and disabled."
+# 1) Stop and disable systemd service (if present)
+if systemctl list-unit-files --type=service | grep -q "^${SYSTEMD_UNIT_NAME}"; then
+  info "Stopping ${SYSTEMD_UNIT_NAME}..."
+  systemctl stop "${SYSTEMD_UNIT_NAME}" || true
+  info "Disabling ${SYSTEMD_UNIT_NAME}..."
+  systemctl disable "${SYSTEMD_UNIT_NAME}" || true
 else
-  step "No vmhgfs-mount.service present; skipping stop/disable."
+  info "Systemd unit ${SYSTEMD_UNIT_NAME} not found or already removed."
 fi
 
-step "Attempting to unmount ${MOUNT_POINT} (if mounted)..."
-if mount | grep -q " ${MOUNT_POINT} "; then
-  umount "${MOUNT_POINT}" || {
-    step "Forced lazy unmount attempt..."
-    umount -l "${MOUNT_POINT}" || true
-  }
-  step "Unmounted ${MOUNT_POINT}."
-else
-  step "${MOUNT_POINT} not mounted; skipping unmount."
-fi
-
-step "Removing systemd unit file (backup first if present)..."
-if [ -f "$SYSTEMD_UNIT" ]; then
-  ts=$(date +%Y%m%d-%H%M%S)
-  cp -a "$SYSTEMD_UNIT" "${BACKUP_DIR}/vmhgfs-mount.service.bak.$ts"
-  rm -f "$SYSTEMD_UNIT"
-  systemctl daemon-reload
-  step "Unit file backed up to ${BACKUP_DIR} and removed."
-else
-  step "No unit file at ${SYSTEMD_UNIT}; nothing to remove."
-fi
-
-step "Restoring /etc/fuse.conf default comment (ensure user_allow_other remains commented)..."
-if [ -f /etc/fuse.conf ]; then
-  # Comment any user_allow_other line
-  sed -i.bak -e 's/^[[:space:]]*user_allow_other/#user_allow_other/' /etc/fuse.conf || true
-  cp -a /etc/fuse.conf "${BACKUP_DIR}/fuse.conf.bak.$(date +%Y%m%d-%H%M%S)"
-  step "/etc/fuse.conf updated and backup saved to ${BACKUP_DIR}."
-else
-  step "/etc/fuse.conf not present; nothing to change."
-fi
-
-step "Cleaning up mount point directory if it is empty and owned by root..."
-if [ -d "${MOUNT_POINT}" ]; then
-  # only remove if empty and root-owned to avoid deleting user data
-  if [ "$(ls -A "${MOUNT_POINT}" 2>/dev/null | wc -l)" -eq 0 ] && [ "$(stat -c %u "${MOUNT_POINT}")" -eq 0 ]; then
-    rmdir "${MOUNT_POINT}" && step "Removed empty mount point ${MOUNT_POINT}."
+# 2) Unmount mount point if mounted
+if mountpoint -q "${MOUNT_POINT}"; then
+  info "Unmounting ${MOUNT_POINT}..."
+  # Prefer fusermount for FUSE mounts
+  if command -v fusermount >/dev/null 2>&1; then
+    fusermount -u "${MOUNT_POINT}" || true
+  fi
+  umount "${MOUNT_POINT}" || true
+  sleep 1
+  # ensure no stale mount
+  if mountpoint -q "${MOUNT_POINT}"; then
+    err "Failed to unmount ${MOUNT_POINT}. Check mounts and try again."
   else
-    step "${MOUNT_POINT} not empty or not root-owned; leaving in place."
+    info "Unmounted ${MOUNT_POINT}."
   fi
 else
-  step "Mount point ${MOUNT_POINT} does not exist; nothing to do."
+  info "${MOUNT_POINT} not mounted."
 fi
 
-step "Final notes:"
-step "- Packages (open-vm-tools, fuse) were NOT removed to avoid breaking other functionality."
-step "- Backups saved to ${BACKUP_DIR} for unit and fuse.conf."
-step "- To fully remove packages, run appropriate package manager commands manually."
+# 3) Remove systemd unit file
+if [ -f "${SYSTEMD_UNIT_PATH}" ]; then
+  info "Removing systemd unit file ${SYSTEMD_UNIT_PATH}..."
+  rm -f "${SYSTEMD_UNIT_PATH}"
+  systemctl daemon-reload || true
+else
+  info "No systemd unit file at ${SYSTEMD_UNIT_PATH}."
+fi
 
-exit 0
+# 4) Remove helper script(s)
+for f in "${HELPER_SCRIPT}" "${INSTALLER_SCRIPT}"; do
+  if [ -f "${f}" ]; then
+    info "Removing ${f}..."
+    rm -f "${f}"
+  else
+    info "Not found: ${f}"
+  fi
+done
+
+# 5) Remove mount point directory if empty
+if [ -d "${MOUNT_POINT}" ]; then
+  if [ -z "$(ls -A -- "${MOUNT_POINT}")" ]; then
+    info "Removing empty mount point ${MOUNT_POINT}..."
+    rmdir "${MOUNT_POINT}" || true
+  else
+    info "Mount point ${MOUNT_POINT} not empty; left in place."
+  fi
+else
+  info "Mount point ${MOUNT_POINT} does not exist."
+fi
+
+# 6) Remove FUSE config line (user_allow_other) if it exactly matches and was added by installer
+if [ -f "${FUSE_CONF}" ]; then
+  if grep -qE "^\s*${FUSE_OPTION_LINE}\s*$" "${FUSE_CONF}"; then
+    # Backup first
+    cp -a "${FUSE_CONF}" "${FUSE_CONF}.bak.$(date +%s)"
+    # Remove all matching lines
+    sed -i.bak "/^\s*${FUSE_OPTION_LINE}\s*$/d" "${FUSE_CONF}" || true
+    info "Removed '${FUSE_OPTION_LINE}' from ${FUSE_CONF}; backup saved as ${FUSE_CONF}.bak.$(date +%s)"
+  else
+    info "No '${FUSE_OPTION_LINE}' line in ${FUSE_CONF}."
+  fi
+else
+  info "${FUSE_CONF} not present."
+fi
+
+# 7) Final systemd reload
+systemctl daemon-reload || true
+
+info "Undo complete."
+echo
+info "Summary of removed items (if present):"
+echo " - Systemd unit: ${SYSTEMD_UNIT_PATH}"
+echo " - Helper script(s): ${HELPER_SCRIPT}, ${INSTALLER_SCRIPT}"
+echo " - Mount point (removed if empty): ${MOUNT_POINT}"
+echo " - FUSE config line '${FUSE_OPTION_LINE}' removed (with backup)"
+echo
+info "If you created additional resources (groups, users), remove them manually."
