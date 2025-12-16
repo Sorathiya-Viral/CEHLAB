@@ -14,4 +14,5 @@ g++ -shared -o netscan_plugin.dll malicious_plugin.cpp -static-libgcc -static-li
 
 # 5. Run Hijacked Scanner
 .\netscanner_vuln.exe
+
 # POPUP + Fake scan results!

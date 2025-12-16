@@ -1,13 +1,4 @@
-# import ldap3
-# target = '10.10.1.22'
-# server = ldap3.Server(target, get_info=ldap3.ALL , port=389)
-# connection = ldap3.Connection(server)
-# print(f"\nConnection Bind Status :\n {connection.bind()}")
-# print(f"\nServer Information {target} :\n\n {server.info}")
-# print("\n")
-# connection.search(search_base='DC=CEH,DC=com', search_filter='(&(objectClass=*))', search_scope='SUBTREE', attributes='*')
-# print(connection.entries)
-
+import ldap3
 from ldap3 import Server, Connection, ALL, SUBTREE
 
 # Step 1: Define target server and base DN
