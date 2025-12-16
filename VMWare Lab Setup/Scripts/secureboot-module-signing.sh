@@ -1,11 +1,13 @@
 #!/bin/bash
-# secureboot-module-manager.sh
 
+# ====================================================================================================
 # Description   : Enterprise Secure Boot + VMware Module Signer & Manager
 # OS            : Ubuntu 20.04/22.04 LTS Host Only
+# VMWare        : VMWare Workstation Pro 25H2 ( Supported Version : >16.5 )
 # Developer     : Sorathiya Viral (Sileosec)
 # Version       : v3.0 (High-UX, Space-Efficient, Color-Safe)
 # Date          : 12-Sep-2025
+# ====================================================================================================
 
 set -euo pipefail
 

@@ -4,7 +4,7 @@
 
   + Machine name          = WINDOWS10/11
   + Username              = Admin
-  + Password              = Pa$$w0rd  
+  + Password              = Pa$$w0rd
   + IP address            = 10.10.4.64
   + Subnet mask           = 255.255.255.0
   + Default gateway       = 10.10.4.2
@@ -27,6 +27,13 @@
     + Access  = Everyone
     + Name    = CEH-Tools
     + Path    = `\\WINDOWSENT\CEH-Tools`
+
+4. Required tools & software
+
+  - Wireshark
+  - Namp
+  - Powershell 7.5.4
+  - Python
 
 
 

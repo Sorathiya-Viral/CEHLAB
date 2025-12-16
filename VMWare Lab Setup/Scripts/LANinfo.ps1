@@ -1,4 +1,12 @@
-# Final Professional LAN Discovery Script for PowerShell 7+
+# ====================================================================================================
+# Description   : LAN Discovery Script
+# Tools         : Powershell version 7+
+# OS            : Windows
+# Developer     : Sorathiya Viral (Sileosec)
+# Version       : v1.0
+# Date          : 12-Sep-2025
+# ====================================================================================================
+
 
 # Set your LAN subnet here (modify as needed)
 $Subnet = "10.10.1."

@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+
+# ====================================================================================================
+# Description   : VMWare Shared Folder Mount Manager
+# OS            : Support Linux VMs ( Tested : Kali, Parrot, Ubuntu )
+# Developer     : Sorathiya Viral (Sileosec)
+# Version       : v2.0
+# Date          : 4-Dec-2025
+# ====================================================================================================
+
+
 set -euo pipefail
 
 # CONFIGURATION (change if needed)

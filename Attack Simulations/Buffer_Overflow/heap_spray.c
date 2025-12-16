@@ -10,20 +10,21 @@
 int main(int argc, char **argv)
 {
     /* ---------- parameters (identical to the Linux demo) ---------- */
-    int NOPSize      = 192;                     // length of NOP sled
-    int ShellcodeSize = 64;                     // placeholder size
-    int PayloadSize  = NOPSize + ShellcodeSize;
+    int NOPSize = 192;      // length of NOP sled
+    int ShellcodeSize = 64; // placeholder size
+    int PayloadSize = NOPSize + ShellcodeSize;
     char Payload[PayloadSize];
-    char Shellcode[] = "";                      // put real shellcode here if you want
+    char Shellcode[] = ""; // put real shellcode here if you want
 
     /* ---------- allocate 100 MiB (RW only) ----------------------- */
-    SIZE_T heapSize = 0x6400000;                // 100 MiB
+    SIZE_T heapSize = 0x6400000; // 100 MiB
     char *HeapBuf = (char *)VirtualAlloc(
-                        NULL,                 // let OS choose address
-                        heapSize,
-                        MEM_COMMIT | MEM_RESERVE,
-                        PAGE_READWRITE);      // RW – we will change it later
-    if (!HeapBuf) {
+        NULL, // let OS choose address
+        heapSize,
+        MEM_COMMIT | MEM_RESERVE,
+        PAGE_READWRITE); // RW – we will change it later
+    if (!HeapBuf)
+    {
         fprintf(stderr, "VirtualAlloc failed (error %lu)\n", GetLastError());
         return 1;
     }
@@ -31,18 +32,20 @@ int main(int argc, char **argv)
     /* ---------- make the region RWX (equivalent of mprotect) ---- */
     DWORD oldProtect;
     if (!VirtualProtect(HeapBuf, heapSize,
-                        PAGE_EXECUTE_READWRITE, &oldProtect)) {
+                        PAGE_EXECUTE_READWRITE, &oldProtect))
+    {
         fprintf(stderr, "VirtualProtect failed (error %lu)\n", GetLastError());
         VirtualFree(HeapBuf, 0, MEM_RELEASE);
         return 1;
     }
 
     /* ---------- build the payload (NOP sled + filler) ---------- */
-    for (int x = 0; x <= PayloadSize; x++) {
+    for (int x = 0; x <= PayloadSize; x++)
+    {
         if (x <= NOPSize)
-            Payload[x] = '\x90';                // NOP
+            Payload[x] = '\x90'; // NOP
         else
-            Payload[x] = '\x41';                // 'A' (placeholder)
+            Payload[x] = '\x41'; // 'A' (placeholder)
     }
 
     /* ---------- spray the heap -------------------------------- */

@@ -1,8 +1,17 @@
 #!/bin/bash
 
+# ====================================================================================================
+# Description   : SMB Enumerator / General Port Scanner across subnet
+# Tools         : Nmap with NSE Engine
+# Developer     : Sorathiya Viral (Sileosec)
+# Version       : v1.0
+# Date          : 16-Dec-2025
+# ====================================================================================================
+
+
 # Configuration
 TARGET_RANGE="10.10.4.0/24"
-OUTPUT_DIR="enum_results"
+OUTPUT_DIR="$HOME/enum_results"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 LOG_FILE="${OUTPUT_DIR}/enum_${TIMESTAMP}.log"
 PORTS="21,22,23,80,443,445,3389,8080"
