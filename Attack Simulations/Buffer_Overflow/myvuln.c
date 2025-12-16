@@ -1,5 +1,4 @@
-// myvuln.c - vulnerable DLL with JMP ESP gadget and buffer overflow functions
-
+// myvuln.c - UNIVERSAL MinGW64 + ALL gadgets preserved as DATA BYTES
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
@@ -12,46 +11,51 @@ __declspec(dllexport) void EssentialFunc1()
     printf("Called essential function dll version %s\n", VERSION);
 }
 
-// JMP ESP gadget function to guarantee JMP ESP presence
+// JMP ESP gadget - RAW BYTES (searchable: FF E4)
 __declspec(dllexport) void JMP_ESP_Gadget()
 {
-    __asm__(".byte 0xFF, 0xE4"); // Opcode for JMP ESP
+    unsigned char jmp_esp[] = {0xFF, 0xE4}; // JMP ESP - EXACT OPCODE
 }
 
-// Several JMP reg gadgets similar to essfunc.dll (inline asm)
+// EssentialFunc2 - ALL GADGETS as RAW BYTES (mona.py finds them)
 __declspec(dllexport) void EssentialFunc2()
 {
-    __asm__("jmp *%esp\n\t"
-            "jmp *%eax\n\t"
-            "pop %eax\n\t"
-            "pop %eax\n\t"
-            "ret");
+    unsigned char gadgets2[] = {
+        0xFF, 0xE4, // jmp esp
+        0xFF, 0x20, // jmp dword ptr [eax]
+        0x58,       // pop eax
+        0x58,       // pop eax
+        0xC3        // ret
+    };
 }
 
+// EssentialFunc3 - ALL GADGETS as RAW BYTES
 __declspec(dllexport) void EssentialFunc3()
 {
-    __asm__("jmp *%esp\n\t"
-            "jmp *%ecx\n\t"
-            "pop %ebx\n\t"
-            "pop %ebx\n\t"
-            "ret");
+    unsigned char gadgets3[] = {
+        0xFF, 0xE4, // jmp esp
+        0xFF, 0x21, // jmp dword ptr [ecx]
+        0x5B,       // pop ebx
+        0x5B,       // pop ebx
+        0xC3        // ret
+    };
 }
 
-// Vulnerable buffer overflow function for testing
+// Vulnerable buffer overflow function (140 bytes)
 __declspec(dllexport) void EssentialFunc10(char *Input)
 {
     char Buffer2S[140];
-    strcpy(Buffer2S, Input); // unsafe copy, deliberately vulnerable
+    strcpy(Buffer2S, Input);
 }
 
-// Another vulnerable function
+// Vulnerable buffer overflow function (60 bytes)
 __declspec(dllexport) void EssentialFunc11(char *Input)
 {
     char Buffer2S[60];
     strcpy(Buffer2S, Input);
 }
 
-// DLL entry point, standard
+// DLL entry point
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserved)
 {
     switch (ul_reason_for_call)
