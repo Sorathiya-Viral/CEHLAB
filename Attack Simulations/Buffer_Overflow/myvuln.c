@@ -4,6 +4,7 @@
 #include <string.h>
 
 #define VERSION "1.00"
+#define SAFE_INPUT 140
 
 // Simple version output function
 __declspec(dllexport) void EssentialFunc1()
@@ -44,7 +45,7 @@ __declspec(dllexport) void EssentialFunc3()
 // Vulnerable buffer overflow function (140 bytes)
 __declspec(dllexport) void EssentialFunc10(char *Input)
 {
-    char Buffer2S[140];
+    char Buffer2S[SAFE_INPUT];
     strcpy(Buffer2S, Input);
 }
 

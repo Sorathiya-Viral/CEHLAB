@@ -1,41 +1,44 @@
-#!/usr/bin/python3
-import socket, sys, time
+import socket
+import time
 
-TARGET_IP   = '10.10.4.64'  # Your vulnserver IP
-TARGET_PORT = 9999          # Your vulnserver Port
-STEP        = 50            # Smaller steps for precision
-MAX_LEN     = 1000          # Increase if needed
+TARGET_IP = "10.10.4.64"   # CHANGE: IP of target running vulnserver.exe
+TARGET_PORT = 9999
 
-payload_len = 0
-
-while payload_len < MAX_LEN:
-    payload_len += STEP
-    buff = b'A' * payload_len  # RAW BUFFER - NO "TRUN" prefix!
-
+def send_payload(length):
+    """Send length 'A' bytes and return True if server responded cleanly."""
+    data = b"A" * length
     try:
-        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        s = socket.socket()
         s.settimeout(3)
         s.connect((TARGET_IP, TARGET_PORT))
-
-        # SEND RAW BUFFER (matches vulnserver recv -> EssentialFunc10)
-        s.send(buff)
-
-        # Wait for "OK\n" response or crash
+        s.sendall(data)
+        # Try to read response; OK if we get something, crash if connection dies
         try:
-            response = s.recv(1024)
-            if b"OK" not in response:
-                print(f"[WARNING] Unexpected response at {payload_len} bytes")
+            _ = s.recv(1024)
         except socket.timeout:
-            print(f"[TIMEOUT] Server slow at {payload_len} bytes")
             pass
-
         s.close()
-        print(f"[OK] {payload_len} bytes sent successfully")
-        time.sleep(0.5)
+        return True
+    except Exception as e:
+        print(f"[!] Exception at length {length}: {e}")
+        return False
 
-    except (socket.error, ConnectionResetError, ConnectionAbortedError) as e:
-        print(f"CRASH DETECTED at {payload_len} bytes!")
-        print(f"    Exception: {e}")
-        sys.exit(0)
+def main():
+    print("[*] FUZZING: increasing buffer size until server crashes...")
+    length = 10
+    step   = 10
+    max_len = 512
 
-print("No crash found - increase MAX_LEN")
+    while length <= max_len:
+        print(f"[*] Sending {length} bytes...")
+        alive = send_payload(length)
+        if not alive:
+            print(f"[+] Possible crash detected around length: {length}")
+            break
+        length += step
+        time.sleep(0.2)
+    else:
+        print("[-] No crash detected up to max_len.")
+
+if __name__ == "__main__":
+    main()
