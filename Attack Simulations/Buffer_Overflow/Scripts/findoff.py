@@ -31,7 +31,7 @@ def main():
     print("[*] Now:")
     print("  1) Look at the crash in Immunity or vulnserver console.")
     print("  2) Copy the EIP value (4 bytes).")
-    print("  3) Use pattern offset (e.g. mona.py) OR vulnserver's AUTO‑DETECT output")
+    print("  3) Use pattern offset (e.g. mona.py) OR vulnserver's AUTO-DETECT output")
     print("     to find the exact EIP offset.")
     print("  4) Store that offset in overwrite.py / badchars.py / exploit.py as OFFSET_EIP.")
 
