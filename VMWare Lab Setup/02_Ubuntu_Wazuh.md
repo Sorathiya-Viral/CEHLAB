@@ -68,7 +68,7 @@
 
 2. **Wazuh indexer nodes installation**
 
-    - Installing package dependencies : `apt-get install debconf adduser procps`
+    - Installing package dependencies : `sudo apt-get install debconf adduser procps`
     - Adding the Wazuh repository
 
         ```bash
@@ -228,11 +228,12 @@
 
 
 
+
 ## Download, Install & Config Wazuh server
 
 1. **Adding the Wazuh repository** : Skip if already done in/for Wazuh indexer
-2. **Installing the Wazuh manager** : `apt-get -y install wazuh-manager`
-3. **Installing Filebeat** : `apt-get -y install filebeat`
+2. **Installing the Wazuh manager** : `sudo apt-get -y install wazuh-manager`
+3. **Installing Filebeat** : `sudo apt-get -y install filebeat`
 
 4. **Configuring Filebeat**
 
@@ -420,7 +421,7 @@
             | hidden    | It shows or hides the cluster information in the generated alerts                                                                                 |
             | disabled  | It indicates whether the node is enabled or disabled in the cluster. This option must be set to no.                                               |
         
-        + Restart the Wazuh manager : `systemctl restart wazuh-manager`
+        + Restart the Wazuh manager : `sudo systemctl restart wazuh-manager`
 
 
     - Configuring the Wazuh server worker nodes (Repeat for every Wazuh server worker node in your cluster)
@@ -454,7 +455,7 @@
             | nodes     | It has to contain the address of the master node and can be either an IP or a DNS             |
             | disabled  | It indicates whether the node is enabled or disabled in the cluster. It has to be set to no.  |
         
-        + Restart the Wazuh manager : `systemctl restart wazuh-manager`
+        + Restart the Wazuh manager : `sudo systemctl restart wazuh-manager`
 
 
 12. **Testing Wazuh server cluster**
@@ -467,3 +468,132 @@
      worker-node1 worker  4.12.0   10.10.2.48
      worker-node2 worker  4.12.0   10.10.2.96
     ```
+
+
+
+
+## Download, Install & Config Wazuh Dashboard
+
+1. **Install package dependencies** : `sudo apt-get install debhelper tar curl libcap2-bin #debhelper version 9 or later`
+2. **Adding the Wazuh repository** : Skip if already done in/for Wazuh indexer or server manager
+3. **Installing the Wazuh Dashboard** : `sudo apt-get -y install wazuh-dashboard`
+
+4. **Configuring the Wazuh dashboard by editing `/etc/wazuh-dashboard/opensearch_dashboards.yml`**
+
+    - `server.host` : This setting specifies the host of the Wazuh dashboard server. To allow remote users to connect, set the value to the IP address or DNS name of the Wazuh dashboard server. The value `0.0.0.0` will accept all the available IP addresses of the host.
+
+    - `opensearch.hosts` : The URLs of the Wazuh indexer instances to use for all your queries. The Wazuh dashboard can be configured to connect to multiple Wazuh indexer nodes in the same cluster. The addresses of the nodes can be separated by commas. For example, `["https://10.0.0.2:9200", "https://10.0.0.3:9200","https://10.0.0.4:9200"]`
+
+    ```
+    server.host: 0.0.0.0
+    server.port: 443
+    opensearch.hosts: https://localhost:9200
+    opensearch.ssl.verificationMode: certificate
+    ```
+
+5. **Deploying certificates**
+
+    - Replace `<DASHBOARD_NODE_NAME>` with your Wazuh dashboard node name, the same one used in `config.yml` to create the certificates, and move the certificates to their corresponding location.
+
+        `NODE_NAME=<DASHBOARD_NODE_NAME>`
+
+        ```bash
+        mkdir /etc/wazuh-dashboard/certs
+        tar -xf ./wazuh-certificates.tar -C /etc/wazuh-dashboard/certs/ ./$NODE_NAME.pem ./$NODE_NAME-key.pem ./root-ca.pem
+        mv -n /etc/wazuh-dashboard/certs/$NODE_NAME.pem /etc/wazuh-dashboard/certs/dashboard.pem
+        mv -n /etc/wazuh-dashboard/certs/$NODE_NAME-key.pem /etc/wazuh-dashboard/certs/dashboard-key.pem
+        chmod 500 /etc/wazuh-dashboard/certs
+        chmod 400 /etc/wazuh-dashboard/certs/*
+        chown -R wazuh-dashboard:wazuh-dashboard /etc/wazuh-dashboard/certs
+        ```
+
+    > Note Make sure that a copy of the wazuh-certificates.tar file, created during the initial configuration step, is placed in your working directory.
+
+6. **Start the Wazuh dashboard**
+
+    ```bash
+    systemctl daemon-reload
+    systemctl enable wazuh-dashboard
+    systemctl start wazuh-dashboard
+    ```
+
+    - Edit the `/usr/share/wazuh-dashboard/data/wazuh/config/wazuh.yml` file and replace `<WAZUH_SERVER_IP_ADDRESS>` with the IP address or hostname of the Wazuh server master node
+
+        ```yml
+        hosts:
+        - default:
+            url: https://<WAZUH_SERVER_IP_ADDRESS>
+            port: 55000
+            username: wazuh-wui
+            password: wazuh-wui
+            run_as: false
+        ```
+
+
+    - Access the Wazuh web interface with your admin user credentials. This is the default administrator account for the Wazuh indexer and it allows you to access the Wazuh dashboard.
+
+        + URL       : `https://<WAZUH_DASHBOARD_IP_ADDRESS>`
+        + Username  : `admin`
+        + Password  : `admin`
+
+
+    - When you access the Wazuh dashboard for the first time, the browser shows a warning message stating that the certificate was not issued by a trusted authority. An exception can be added in the advanced options of the web browser. For increased security, the root-ca.pem file previously generated can be imported to the certificate manager of the browser. Alternatively, you can configure a certificate from a trusted authority.
+
+7. Securing your Wazuh installation
+
+    - For All-in-one deployment follow the instructions to change the default passwords for both the Wazuh API and the Wazuh indexer users
+
+        ```bash
+        /usr/share/wazuh-indexer/plugins/opensearch-security/tools/wazuh-passwords-tool.sh --api --change-all --admin-user wazuh --admin-password wazuh
+
+        INFO: The password for user admin is yWOzmNA.?Aoc+rQfDBcF71KZp?1xd7IO
+        INFO: The password for user kibanaserver is nUa+66zY.eDF*2rRl5GKdgLxvgYQA+wo
+        INFO: The password for user kibanaro is 0jHq.4i*VAgclnqFiXvZ5gtQq1D5LCcL
+        INFO: The password for user logstash is hWW6U45rPoCT?oR.r.Baw2qaWz2iH8Ml
+        INFO: The password for user readall is PNt5K+FpKDMO2TlxJ6Opb2D0mYl*I7FQ
+        INFO: The password for user snapshotrestore is +GGz2noZZr2qVUK7xbtqjUup049tvLq.
+        WARNING: Wazuh indexer passwords changed. Remember to update the password in the Wazuh dashboard and Filebeat nodes if necessary, and restart the services.
+        INFO: The password for Wazuh API user wazuh is JYWz5Zdb3Yq+uOzOPyUU4oat0n60VmWI
+        INFO: The password for Wazuh API user wazuh-wui is +fLddaCiZePxh24*?jC0nyNmgMGCKE+2
+        INFO: Updated wazuh-wui user password in wazuh dashboard. Remember to restart the service.
+        ```
+
+
+
+
+## Download, Install & Config Wazuh Agent
+
+1. **Linux**
+
+    - Add the Wazuh repository
+    - Deploy a Wazuh agent by following command and replace IP with actuall Wauzuh manager IP
+
+        `WAZUH_MANAGER="10.10.2.24" apt-get install wazuh-agent`
+
+    - Start Wazuh Agent
+    
+        ```bash
+        systemctl daemon-reload
+        systemctl enable wazuh-agent
+        systemctl start wazuh-agent
+        ```
+    - Disable Wazuh updates
+
+2. **Windows**
+
+    - Download windows installer from `https://packages.wazuh.com/4.x/windows/wazuh-agent-4.14.1-1.msi`
+    - Using CMD
+
+        ```batch
+        wazuh-agent-4.14.1-1.msi /q WAZUH_MANAGER="10.0.0.2"
+        NET START WazuhSvc
+        ```
+
+    - Using PowerShell
+
+        ```ps1
+        .\wazuh-agent-4.14.1-1.msi /q WAZUH_MANAGER="10.0.0.2"
+        Start-Service wazuhsvc
+        ```
+
+    - By default, all agent files are stored in C:\Program Files (x86)\ossec-agent after the installation
