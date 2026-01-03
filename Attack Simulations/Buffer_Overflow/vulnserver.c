@@ -1,4 +1,15 @@
-// vulnserver.c (Immunity Debugger Free Edition, Event Analysis Edition)
+// ===============================================================================================================
+// Description : vulnserver.c - Vulnerable server with built-in crash analysis for buffer overflow labs
+//               Listens on TCP port 9999, loads myvuln.dll, and calls EssentialFunc10() with received data
+//               On crash, prints register/memory state and attempts automatic EIP offset detection
+//
+// Category     : Attack Simulations - Buffer Overflow
+// Platform     : Windows OS
+// Tools        : GCC / MinGW-w32 / MSYS2
+// Developer    : Sorathiya Viral(Sileosec)
+// Version      : v2.0 ( Immunity Debugger Free Edition compatible )
+// Date         : 3-Jan-2026
+// ===============================================================================================================
 
 #include <winsock2.h>
 #include <windows.h>

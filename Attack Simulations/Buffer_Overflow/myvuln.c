@@ -1,4 +1,13 @@
-// myvuln.c - UNIVERSAL MinGW64 + ALL gadgets preserved as DATA BYTES
+// ===============================================================================================================
+// Description  : myvuln.c - Vulnerable DLL for buffer overflow labs being used by vulnserver.c
+// Category     : Attack Simulations - Buffer Overflow
+// Platform     : Windows OS
+// Tools        : GCC / MinGW-w32 / MSYS2
+// Developer    : Sorathiya Viral(Sileosec)
+// Version      : v1.0
+// Date         : 3-Jan-2026
+// ===============================================================================================================
+
 #include <windows.h>
 #include <stdio.h>
 #include <string.h>
