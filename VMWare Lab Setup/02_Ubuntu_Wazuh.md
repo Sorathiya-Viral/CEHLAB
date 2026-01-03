@@ -9,6 +9,8 @@
 | Subnet mask           | 255.255.255.0         |
 | Default gateway       | 10.10.2.2             |
 | Preferred DNS server  | 10.10.2.2, 8.8.8.8    |
+| Disk Space            | >= 80.0 GB            |
+| Ram                   | >= 4.0 GB             |
 
 ## Download, Install & Config Wazuh indexer
 
@@ -25,28 +27,28 @@
 
         ```yml
         nodes:
-        # Wazuh indexer nodes
-        indexer:
-            - name: ubuntu-server
-            ip: "10.10.2.24"
-            #- name: node-2
-            #  ip: "<indexer-node-ip>"
+            # Wazuh indexer nodes
+            indexer:
+                - name: ubuntu-server-indexer
+                ip: "10.10.2.24"
+                #- name: node-2
+                #  ip: "<indexer-node-ip>"
 
-        # Wazuh server nodes
-        # If there is more than one Wazuh server
-        # node, each one must have a node_type
-        server:
-            - name: ubuntu-server
-            ip: "10.10.2.24"
-            #  node_type: master
-            #- name: wazuh-2
-            #  ip: "<wazuh-manager-ip>"
-            #  node_type: worker
+            # Wazuh server nodes
+            # If there is more than one Wazuh server
+            # node, each one must have a node_type
+            server:
+                - name: ubuntu-server-manager
+                ip: "10.10.2.24"
+                #  node_type: master
+                #- name: wazuh-2
+                #  ip: "<wazuh-manager-ip>"
+                #  node_type: worker
 
-        # Wazuh dashboard nodes
-        dashboard:
-            - name: ubuntu-server
-            ip: "10.10.2.24"
+            # Wazuh dashboard nodes
+            dashboard:
+                - name: ubuntu-server-dashboard
+                ip: "10.10.2.24"
 
         ```
 
@@ -68,24 +70,24 @@
 
 2. **Wazuh indexer nodes installation**
 
-    - Installing package dependencies : `sudo apt-get install debconf adduser procps`
+    - Installing package dependencies : `sudo apt-get install debconf adduser procps gnupg apt-transport-https`
     - Adding the Wazuh repository
 
         ```bash
-        # Install the following packages if missing.
-        apt-get install gnupg apt-transport-https
-
         # Install the GPG key.
-        curl -s https://packages.wazuh.com/key/GPG-KEY-WAZUH | gpg --no-default-keyring --keyring gnupg-ring:/usr/share/keyrings/wazuh.gpg --import && chmod 644 /usr/share/keyrings/wazuh.gpg
-        
+        curl -s https://packages.wazuh.com/key/GPG-KEY-WAZUH | sudo gpg --no-default-keyring --keyring gnupg-ring:/usr/share/keyrings/wazuh.gpg --import && sudo chmod 644 /usr/share/keyrings/wazuh.gpg
+            
         # Add the repository.
-        echo "deb [signed-by=/usr/share/keyrings/wazuh.gpg] https://packages.wazuh.com/4.x/apt/ stable main" | tee -a /etc/apt/sources.list.d/wazuh.list
-        
+        echo "deb [signed-by=/usr/share/keyrings/wazuh.gpg] https://packages.wazuh.com/4.x/apt/ stable main" | sudo tee -a /etc/apt/sources.list.d/wazuh.list
+            
         # Update the packages information.
-        apt-get updat
-        
+        apt-get update
+            
         # Install the Wazuh indexer package.
         apt-get -y install wazuh-indexer
+
+        # Add current user to group wazuh-indexer then only we can access config files and directories 
+        sudo usermod -aG wazuh-indexer "$USER"
         ```
 
 3. **Configuring the Wazuh indexer by editing `/etc/wazuh-indexer/opensearch.yml`**
@@ -97,27 +99,43 @@
     
         ```yml
         cluster.initial_master_nodes:
-        - "node-1"
-        - "node-2"
-        - "node-3"
+        "node-1"
+        "node-2"
+        "node-3"
         ```
         
     - `discovery.seed_hosts`: List of the addresses of the master-eligible nodes. Each element can be either an IP address or a hostname. You may leave this setting commented if you are configuring the Wazuh indexer as a single node. For multi-node configurations, uncomment this setting and set the IP addresses of each master-eligible node.
 
         ```yml
         discovery.seed_hosts:
-        - "10.0.0.1"
-        - "10.0.0.2"
-        - "10.0.0.3"
+        "10.0.0.1"
+        "10.0.0.2"
+        "10.0.0.3"
         ```
         
     - `plugins.security.nodes_dn`: List of the Distinguished Names of the certificates of all the Wazuh indexer cluster nodes. Uncomment the lines for node-2 and node-3 and change the common names (CN) and values according to your settings and your `config.yml` definitions.
 
+        + If want to see details that generated certificates going to use then do run following..
+
+            ```bash
+            mkdir -p /tmp/wazuh-certs
+            tar -xvf ./wazuh-certificates.tar -C /tmp/wazuh-certs
+
+            for f in /tmp/wazuh-certs/*.pem; do
+                printf "\n== %s ==\n" "$(basename "$f")"
+                openssl x509 -in "$f" -noout -subject -dates
+            done
+
+            # Following prints details that you want
+            # After confirm details clear extraction
+            rm -rf /tmp/wazuh-certs
+            ```
+        
         ```yml
         plugins.security.nodes_dn:
-        - "CN=node-1,OU=Wazuh,O=Wazuh,L=California,C=US"
-        - "CN=node-2,OU=Wazuh,O=Wazuh,L=California,C=US"
-        - "CN=node-3,OU=Wazuh,O=Wazuh,L=California,C=US"
+        "CN=node-1,OU=Wazuh,O=Wazuh,L=California,C=US"
+        "CN=node-2,OU=Wazuh,O=Wazuh,L=California,C=US"
+        "CN=node-3,OU=Wazuh,O=Wazuh,L=California,C=US"
         ```
     
     <br>
@@ -141,17 +159,16 @@
 4. **Deploying certificates**
 
     - Run the following commands, replacing `<INDEXER_NODE_NAME>` with the name of the Wazuh indexer node you are configuring as defined in `config.yml`
-    
-        `NODE_NAME=<INDEXER_NODE_NAME>`
 
         ```bash
-        mkdir /etc/wazuh-indexer/certs
-        tar -xf ./wazuh-certificates.tar -C /etc/wazuh-indexer/certs/ ./$NODE_NAME.pem ./$NODE_NAME-key.pem ./admin.pem ./admin-key.pem ./root-ca.pem
-        mv -n /etc/wazuh-indexer/certs/$NODE_NAME.pem /etc/wazuh-indexer/certs/indexer.pem
-        mv -n /etc/wazuh-indexer/certs/$NODE_NAME-key.pem /etc/wazuh-indexer/certs/indexer-key.pem
-        chmod 500 /etc/wazuh-indexer/certs
+        NODE_NAME=<INDEXER_NODE_NAME>
+        sudo mkdir /etc/wazuh-indexer/certs
+        sudo tar -xf ./wazuh-certificates.tar -C /etc/wazuh-indexer/certs/ ./$NODE_NAME.pem ./$NODE_NAME-key.pem ./admin.pem ./admin-key.pem ./root-ca.pem
+        sudo mv -n /etc/wazuh-indexer/certs/$NODE_NAME.pem /etc/wazuh-indexer/certs/indexer.pem
+        sudo mv -n /etc/wazuh-indexer/certs/$NODE_NAME-key.pem /etc/wazuh-indexer/certs/indexer-key.pem
         chmod 400 /etc/wazuh-indexer/certs/*
-        chown -R wazuh-indexer:wazuh-indexer /etc/wazuh-indexer/certs
+        sudo chmod 500 /etc/wazuh-indexer/certs
+        sudo chown -R wazuh-indexer:wazuh-indexer /etc/wazuh-indexer/certs
         ```
 
     - Recommended action: If no other Wazuh components will be installed on this node, run `rm -f ./wazuh-certificates.tar` to remove the `wazuh-certificates.tar` file
@@ -165,15 +182,15 @@
 
     ```bash
     # Enable and start the Wazuh indexer service
-    systemctl daemon-reload
-    systemctl enable wazuh-indexer
-    systemctl start wazuh-indexer
+    sudo systemctl daemon-reload
+    sudo systemctl enable wazuh-indexer
+    sudo systemctl start wazuh-indexer
     ```
 
 6. **Disable Wazuh updates**
 
-    - Disabling the Wazuh package repositories after installing all components on this server to prevent accidental upgrades by executing the following command only after completing all installations..
-
+    - Disabling the Wazuh package repositories after installing all components on this server to prevent accidental upgrades by executing the following command only after completing all installations...
+    
         ```bash
         sed -i "s/^deb /#deb /" /etc/apt/sources.list.d/wazuh.list
         apt update
@@ -185,7 +202,7 @@
     - Run the Wazuh indexer `indexer-security-init.sh` script on any Wazuh indexer node to load the new certificates information and start the single-node or multi-node cluster
     - We only have to initialize the cluster once, there is no need to run this command on every node
 
-        `/usr/share/wazuh-indexer/bin/indexer-security-init.sh`
+        `sudo /usr/share/wazuh-indexer/bin/indexer-security-init.sh`
 
 8. **Testing the cluster installation**
 
@@ -250,50 +267,45 @@
         + If you have more than one Wazuh indexer node, you can separate the addresses using commas. For example, `hosts: ["10.0.0.1:9200", "10.0.0.2:9200", "10.0.0.3:9200"]`
 
             ```yml
-            # Wazuh - Filebeat configuration file
             output.elasticsearch:
-            hosts: ["10.0.0.1:9200"]
-            protocol: https
-            username: ${username}
-            password: ${password}
+            hosts: ["10.10.2.24:9200"]
             ```
 
-    - Create a Filebeat keystore to securely store authentication credentials : `filebeat keystore create`
+    - Create a Filebeat keystore to securely store authentication credentials : `sudo filebeat keystore create`
 
     - Add the default username and password `admin`:`admin` to the secrets keystore
 
         ```bash
-        echo admin | filebeat keystore add username --stdin --force
-        echo admin | filebeat keystore add password --stdin --force
+        echo admin | sudo filebeat keystore add username --stdin --force
+        echo admin | sudo filebeat keystore add password --stdin --force
         ```
     
     - Download the alerts template for the Wazuh indexer
 
         ```bash
-        curl -so /etc/filebeat/wazuh-template.json https://raw.githubusercontent.com/wazuh/wazuh/v4.14.1/extensions/elasticsearch/7.x/wazuh-template.json
-        chmod go+r /etc/filebeat/wazuh-template.json
+        sudo curl -so /etc/filebeat/wazuh-template.json https://raw.githubusercontent.com/wazuh/wazuh/v4.14.1/extensions/elasticsearch/7.x/wazuh-template.json
+        sudo chmod go+r /etc/filebeat/wazuh-template.json
         ```
 
     - Install the Wazuh module for Filebeat
 
         ```bash
-        curl -s https://packages.wazuh.com/4.x/filebeat/wazuh-filebeat-0.4.tar.gz | tar -xvz -C /usr/share/filebeat/module
+        curl -s https://packages.wazuh.com/4.x/filebeat/wazuh-filebeat-0.4.tar.gz | sudo tar -xvz -C /usr/share/filebeat/module
         ```
 
 5. **Deploying certificates**
 
     - Replace `<SERVER_NODE_NAME>` with your Wazuh server node certificate name, the same one used in `config.yml` when creating the certificates. Then, move the certificates to their corresponding location.
 
-        `NODE_NAME=<SERVER_NODE_NAME>`
-
         ```bash
-        mkdir /etc/filebeat/certs
-        tar -xf ./wazuh-certificates.tar -C /etc/filebeat/certs/ ./$NODE_NAME.pem ./$NODE_NAME-key.pem ./root-ca.pem
-        mv -n /etc/filebeat/certs/$NODE_NAME.pem /etc/filebeat/certs/filebeat.pem
-        mv -n /etc/filebeat/certs/$NODE_NAME-key.pem /etc/filebeat/certs/filebeat-key.pem
-        chmod 500 /etc/filebeat/certs
-        chmod 400 /etc/filebeat/certs/*
-        chown -R root:root /etc/filebeat/certs
+        NODE_NAME=<SERVER_NODE_NAME>
+        sudo mkdir /etc/filebeat/certs
+        sudo tar -xf ./wazuh-certificates.tar -C /etc/filebeat/certs/ ./$NODE_NAME.pem ./$NODE_NAME-key.pem ./root-ca.pem
+        sudo mv -n /etc/filebeat/certs/$NODE_NAME.pem /etc/filebeat/certs/filebeat.pem
+        sudo mv -n /etc/filebeat/certs/$NODE_NAME-key.pem /etc/filebeat/certs/filebeat-key.pem
+        sudo chmod 400 /etc/filebeat/certs/*
+        sudo chmod 500 /etc/filebeat/certs
+        sudo chown -R root:root /etc/filebeat/certs
         ```
 
     > **Note** : Make sure that a copy of the `wazuh-certificates.tar` file, created during the initial configuration step, is placed in your working directory
@@ -304,8 +316,8 @@
     - Save the Wazuh indexer username and password into the Wazuh manager keystore using the wazuh-keystore tool. Replace `<WAZUH_INDEXER_USERNAME>` and `<WAZUH_INDEXER_PASSWORD>` with the Wazuh indexer username and password..
 
         ```bash
-        echo '<INDEXER_USERNAME>' | /var/ossec/bin/wazuh-keystore -f indexer -k username
-        echo '<INDEXER_PASSWORD>' | /var/ossec/bin/wazuh-keystore -f indexer -k password
+        echo '<INDEXER_USERNAME>' | sudo /var/ossec/bin/wazuh-keystore -f indexer -k username
+        echo '<INDEXER_PASSWORD>' | sudo /var/ossec/bin/wazuh-keystore -f indexer -k password
         ```
 
     - The default step-by-step installation credentials are `admin`:`admin`
@@ -339,8 +351,8 @@
 
         ```xml
         <hosts>
-        <host>https://10.0.0.1:9200</host>
-        <host>https://10.0.0.2:9200</host>
+            <host>https://10.0.0.1:9200</host>
+            <host>https://10.0.0.2:9200</host>
         </hosts>
         ```
 
@@ -352,20 +364,21 @@
 7. **Starting the Wazuh manager, Filebeat & Verify the Wazuh manager, Filebeat status**
 
     ```bash
-    systemctl daemon-reload
-    systemctl enable wazuh-manager
-    systemctl start wazuh-manager
-    systemctl status wazuh-manager
-    systemctl enable filebeat
-    systemctl start filebeat
-    systemctl status filebeat
+    sudo systemctl daemon-reload
+    sudo systemctl enable wazuh-manager
+    sudo systemctl start wazuh-manager
+    sudo systemctl enable filebeat
+    sudo systemctl start filebeat
+    sudo systemctl status filebeat
+    sudo systemctl status wazuh-manager
+    sudo systemctl status wazuh-indexer
     ```
 
 8. **Verify that Filebeat is successfully installed**
 
     `filebeat test output`
 
-    ```
+    ```text
     // Output
     elasticsearch: https://127.0.0.1:9200...
     parse url... OK
@@ -484,27 +497,26 @@
 
     - `opensearch.hosts` : The URLs of the Wazuh indexer instances to use for all your queries. The Wazuh dashboard can be configured to connect to multiple Wazuh indexer nodes in the same cluster. The addresses of the nodes can be separated by commas. For example, `["https://10.0.0.2:9200", "https://10.0.0.3:9200","https://10.0.0.4:9200"]`
 
-    ```
-    server.host: 0.0.0.0
-    server.port: 443
-    opensearch.hosts: https://localhost:9200
-    opensearch.ssl.verificationMode: certificate
-    ```
+        ```text
+        server.host: 0.0.0.0
+        server.port: 443
+        opensearch.hosts: https://localhost:9200
+        opensearch.ssl.verificationMode: certificate
+        ```
 
 5. **Deploying certificates**
 
     - Replace `<DASHBOARD_NODE_NAME>` with your Wazuh dashboard node name, the same one used in `config.yml` to create the certificates, and move the certificates to their corresponding location.
 
-        `NODE_NAME=<DASHBOARD_NODE_NAME>`
-
         ```bash
-        mkdir /etc/wazuh-dashboard/certs
-        tar -xf ./wazuh-certificates.tar -C /etc/wazuh-dashboard/certs/ ./$NODE_NAME.pem ./$NODE_NAME-key.pem ./root-ca.pem
-        mv -n /etc/wazuh-dashboard/certs/$NODE_NAME.pem /etc/wazuh-dashboard/certs/dashboard.pem
-        mv -n /etc/wazuh-dashboard/certs/$NODE_NAME-key.pem /etc/wazuh-dashboard/certs/dashboard-key.pem
-        chmod 500 /etc/wazuh-dashboard/certs
-        chmod 400 /etc/wazuh-dashboard/certs/*
-        chown -R wazuh-dashboard:wazuh-dashboard /etc/wazuh-dashboard/certs
+        NODE_NAME=<DASHBOARD_NODE_NAME>
+        sudo mkdir /etc/wazuh-dashboard/certs
+        sudo tar -xf ./wazuh-certificates.tar -C /etc/wazuh-dashboard/certs/ ./$NODE_NAME.pem ./$NODE_NAME-key.pem ./root-ca.pem
+        sudo mv -n /etc/wazuh-dashboard/certs/$NODE_NAME.pem /etc/wazuh-dashboard/certs/dashboard.pem
+        sudo mv -n /etc/wazuh-dashboard/certs/$NODE_NAME-key.pem /etc/wazuh-dashboard/certs/dashboard-key.pem
+        sudo chmod 400 /etc/wazuh-dashboard/certs/*
+        sudo chmod 500 /etc/wazuh-dashboard/certs
+        sudo chown -R wazuh-dashboard:wazuh-dashboard /etc/wazuh-dashboard/certs
         ```
 
     > Note Make sure that a copy of the wazuh-certificates.tar file, created during the initial configuration step, is placed in your working directory.
@@ -512,21 +524,22 @@
 6. **Start the Wazuh dashboard**
 
     ```bash
-    systemctl daemon-reload
-    systemctl enable wazuh-dashboard
-    systemctl start wazuh-dashboard
+    sudo systemctl daemon-reload
+    sudo systemctl enable wazuh-dashboard
+    sudo systemctl start wazuh-dashboard
+    sudo systemctl status wazuh-dashboard
     ```
 
     - Edit the `/usr/share/wazuh-dashboard/data/wazuh/config/wazuh.yml` file and replace `<WAZUH_SERVER_IP_ADDRESS>` with the IP address or hostname of the Wazuh server master node
 
         ```yml
         hosts:
-        - default:
-            url: https://<WAZUH_SERVER_IP_ADDRESS>
-            port: 55000
-            username: wazuh-wui
-            password: wazuh-wui
-            run_as: false
+            default:
+                url: https://<WAZUH_SERVER_IP_ADDRESS>
+                port: 55000
+                username: wazuh-wui
+                password: wazuh-wui
+                run_as: false
         ```
 
 
@@ -544,7 +557,7 @@
     - For All-in-one deployment follow the instructions to change the default passwords for both the Wazuh API and the Wazuh indexer users
 
         ```bash
-        /usr/share/wazuh-indexer/plugins/opensearch-security/tools/wazuh-passwords-tool.sh --api --change-all --admin-user wazuh --admin-password wazuh
+        sudo /usr/share/wazuh-indexer/plugins/opensearch-security/tools/wazuh-passwords-tool.sh --api --change-all --admin-user wazuh --admin-password wazuh
 
         INFO: The password for user admin is yWOzmNA.?Aoc+rQfDBcF71KZp?1xd7IO
         INFO: The password for user kibanaserver is nUa+66zY.eDF*2rRl5GKdgLxvgYQA+wo
