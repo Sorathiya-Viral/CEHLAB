@@ -1,5 +1,6 @@
 // PipeClient.c
-// gcc PipeClient.c -o PipeClient.exe
+// Connects to the named pipe server and sends a request to perform actions that require impersonation
+
 #include <windows.h>
 #include <stdio.h>
 #include <sddl.h>

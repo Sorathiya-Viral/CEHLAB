@@ -1,5 +1,6 @@
 // PipeServer.c
-// gcc PipeServer.c -o PipeServer.exe
+// Implements a named pipe server that impersonates connected clients to perform actions on their behalf
+
 #include <windows.h>
 #include <stdio.h>
 #include <sddl.h>
