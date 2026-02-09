@@ -26,6 +26,12 @@ OPTIONS
 
     -h          --help              Show this help message and exit
 
+VALID ARGUMENTS
+    IP          : valid IPv4 format (xxx.xxx.xxx.xxx)
+    PORT        : 1-65535
+    CRASH_LEN   : 16-10000 (approx length where crash occurs from fuzz.py)
+    EIP_VALUE   : 8-character hex value (e.g., 41343341)
+          
 AUTHOR
     Sorathiya Viral - https://github.com/Sorathiya-Viral
 
@@ -33,6 +39,42 @@ VERSION
     2.0 (2026-02-07) - EIP offset Analyzer added to original script
     """)
     sys.exit(0)
+
+
+def validate_args(ip, port, crash_len, eip_value):
+    """
+    Standalone argument validator - returns True/False only.
+    Note: This is a basic validation and can be enhanced with more robust checks
+    """
+    # IP validation (basic IPv4 format check)
+    ip_parts = ip.strip().split('.')
+    if len(ip_parts) != 4:
+        return False
+    for part in ip_parts:
+        if not part.isdigit():
+            return False
+        num = int(part)
+        if num < 0 or num > 255:
+            return False
+    
+    # Port validation
+    if not isinstance(port, int) or not (1 <= port <= 65535):
+        return False
+    
+    # Length validations
+    if not isinstance(crash_len, int) or crash_len < 16 or crash_len > 10000:
+        return False
+    
+    # EIP value validation (if provided)
+    if eip_value is not None:
+        if not isinstance(eip_value, str) or len(eip_value) != 8:
+            return False
+        try:
+            int(eip_value, 16)  # Check if it's a valid hex string
+        except ValueError:
+            return False
+    
+    return True
 
 
 def create_cyclic_pattern(length):
@@ -61,8 +103,8 @@ def analyze_eip_offset(eip_value_hex, pattern):
         return offset
     except ValueError:
         print(f"\n[!] EIP value '{eip_value_hex}' not found in pattern!")
-        print("- Verify EIP value from debugger")
-        print("- Check for bad characters filtering")
+        print("   [!] Verify EIP value from debugger")
+        print("   [!] Check for bad characters filtering")
         return None
     except Exception as e:
         print(f"\n[!] Analysis error: {e}")
@@ -71,6 +113,11 @@ def analyze_eip_offset(eip_value_hex, pattern):
 
 
 def main(TARGET_IP, TARGET_PORT, PATTERN_LENGTH, EIP_VALUE=None):
+
+    if not validate_args(TARGET_IP, TARGET_PORT, PATTERN_LENGTH, EIP_VALUE):
+        print("\n[!] Invalid arguments provided. Please check the help manual for correct usage.\n")
+        sys.exit(1)
+
     pattern = create_cyclic_pattern(PATTERN_LENGTH)
     print(f"[*] Generating cyclic pattern of length {PATTERN_LENGTH}...")
     

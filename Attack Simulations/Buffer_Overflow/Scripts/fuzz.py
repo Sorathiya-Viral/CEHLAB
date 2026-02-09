@@ -3,6 +3,88 @@ import time
 import argparse
 import sys
 
+def print_help():
+    print("""
+Fuzzer for Buffer Overflow Vulnerability Detection
+---------------------------------------------------------------------
+
+SYNOPSIS
+    python3 fuzz.py [-i IP] [-p PORT] [-ml MAX_LEN] [-sl STEP_LEN] [-sf START_FROM]
+    python3 fuzz.py [--ip IP] [--port PORT] [--max-len MAX_LEN] [--step-len STEP_LEN]
+            [--start-from START_FROM] [-h] [--help]
+
+DESCRIPTION
+    Designed to identify buffer overflow vulnerabilities in TCP services
+    by incrementally increasing payload size until a crash is detected. Ideal for testing vulnserver by Sorathiya Viral.
+
+    Tested with vulnserver only, but can be adapted for other TCP services by modifying the payload and response handling logic.
+
+OPTIONS
+    -i IP       --ip IP             Target IP address (REQUIRED)
+    -p PORT     --port PORT         Target TCP port (REQUIRED) [1-65535]
+    -ml N       --max-len N         Maximum payload length (default: 512)
+    -sl N       --step-len N        Payload increment step (default: 10)
+    -sf N       --start-from N      Starting payload length (default: 10)
+
+    -h          --help              Show this help message and exit
+
+VALID ARGUMENTS
+    IP          : valid IPv4 format (xxx.xxx.xxx.xxx)
+    PORT        : 1-65535
+    MAX_LEN     : 16-10000
+    STEP_LEN    : 1-1000
+    START_FROM  : 1-1000 (must be < MAX_LEN)
+          
+AUTHOR
+    Sorathiya Viral - https://github.com/Sorathiya-Viral
+
+VERSION
+    1.0 (2026-02-07)
+    """)
+    sys.exit(0)
+
+
+def validate_args(ip, port, max_len, step_len, start_from):
+    """
+    Standalone argument validator - returns True/False only.
+    Note: This is a basic validation and can be enhanced with more robust checks
+    """
+    # IP validation (basic IPv4 format check)
+    ip_parts = ip.strip().split('.')
+    if len(ip_parts) != 4:
+        return False
+    for part in ip_parts:
+        if not part.isdigit():
+            return False
+        num = int(part)
+        if num < 0 or num > 255:
+            return False
+    
+    # Port validation
+    if not isinstance(port, int) or not (1 <= port <= 65535):
+        return False
+    
+    # Length validations
+    if not isinstance(max_len, int) or max_len < 16 or max_len > 10000:
+        return False
+    
+    if not isinstance(step_len, int) or step_len < 1 or step_len > 1000:
+        return False
+    
+    if not isinstance(start_from, int) or start_from < 1 or start_from > 1000:
+        return False
+    
+    # Logical validation
+    if start_from >= max_len:
+        return False
+    
+    if step_len <= 0:
+        return False
+    
+    return True
+
+
+
 def send_payload(length, TARGET_IP, TARGET_PORT):
     """Send length 'A' bytes and return True only if server responds normally."""
     data = b"A" * length
@@ -39,56 +121,23 @@ def send_payload(length, TARGET_IP, TARGET_PORT):
 
 
 def main(TARGET_IP, TARGET_PORT, max_len, step_len, start_from):
-    print("[*] FUZZING: Increasing buffer size until server crashes...\n")
-    
-    length = start_from or 10  # Default starting length if not provided
-    step   = step_len or 10  # Default step length if not provided
-    max_len = max_len or 512  # Default max length if not provided
 
-    while length <= max_len:
-        print(f"[*] Sending {length} bytes...")
-        alive = send_payload(length, TARGET_IP, TARGET_PORT)
+    if not validate_args(TARGET_IP, TARGET_PORT, max_len, step_len, start_from):
+        print("\n[!] Invalid arguments provided. Please check the help manual for correct usage.\n")
+        sys.exit(1)
+
+    print("[*] FUZZING: Increasing buffer size until server crashes...\n")
+
+    while start_from <= max_len:
+        print(f"[*] Sending {start_from} bytes...")
+        alive = send_payload(start_from, TARGET_IP, TARGET_PORT)
         if not alive:
-            print(f"[+] Possible crash detected around length: {length}")
+            print(f"[+] Possible crash detected around length: {start_from}")
             break
-        length += step
+        start_from += step_len
         time.sleep(1)
     else:
         print("\n[-] No crash detected up to max_len.")
-
-
-def print_help():
-    print("""
-Fuzzer for Buffer Overflow Vulnerability Detection
----------------------------------------------------------------------
-
-SYNOPSIS
-    python3 fuzz.py [-i IP] [-p PORT] [-ml MAX_LEN] [-sl STEP_LEN] [-sf START_FROM]
-    python3 fuzz.py [--ip IP] [--port PORT] [--max-len MAX_LEN] [--step-len STEP_LEN]
-            [--start-from START_FROM] [-h] [--help]
-
-DESCRIPTION
-    Designed to identify buffer overflow vulnerabilities in TCP services
-    by incrementally increasing payload size until a crash is detected. Ideal for testing vulnserver by Sorathiya Viral.
-
-    Tested with vulnserver only, but can be adapted for other TCP services by modifying the payload and response handling logic.
-
-OPTIONS
-    -i IP       --ip IP             Target IP address (REQUIRED)
-    -p PORT     --port PORT         Target TCP port (REQUIRED) [1-65535]
-    -ml N       --max-len N         Maximum payload length (default: 512)
-    -sl N       --step-len N        Payload increment step (default: 10)
-    -sf N       --start-from N      Starting payload length (default: 10)
-
-    -h          --help              Show this help message and exit
-
-AUTHOR
-    Sorathiya Viral - https://github.com/Sorathiya-Viral
-
-VERSION
-    1.0 (2026-02-07)
-    """)
-    sys.exit(0)
 
 
 if __name__ == "__main__":
