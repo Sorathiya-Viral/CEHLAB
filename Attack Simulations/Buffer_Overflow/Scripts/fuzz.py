@@ -39,7 +39,7 @@ AUTHOR
     Sorathiya Viral - https://github.com/Sorathiya-Viral
 
 VERSION
-    1.0 (2026-02-07)
+    2.0 (2026-02-15)
     """)
     sys.exit(0)
 

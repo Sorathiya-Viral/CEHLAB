@@ -8,8 +8,8 @@ EIP Overwrite Checker for Buffer Overflow Vulnerability Detection
 ---------------------------------------------------------------------
 
 SYNOPSIS
-    python3 overwrite.py [-i IP] [-p PORT] [-off OFFSET] [-eval] [-h] [--help]
-    python3 overwrite.py [--ip IP] [--port PORT] [--offset OFFSET] [-h] [--help]
+    python3 overwrite.py [-i IP] [-p PORT] [-off OFFSET] [-eval VAL] [-h] [--help]
+    python3 overwrite.py [--ip IP] [--port PORT] [--offset OFFSET] [--eip-value VAL] [-h] [--help]
 
 DESCRIPTION
     Designed to check Overwrite Capability to EIP in buffer overflow vulnerabilities by sending a fixed pattern at offset.
@@ -35,7 +35,7 @@ AUTHOR
     Sorathiya Viral - https://github.com/Sorathiya-Viral
 
 VERSION
-    1.0 (2026-02-07) - Added command-line options for IP, PORT, and OFFSET to make the script more flexible and reusable.
+    2.0 (2026-02-15)
     """)
     sys.exit(0)
 
