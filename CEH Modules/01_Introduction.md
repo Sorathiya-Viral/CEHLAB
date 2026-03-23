@@ -209,15 +209,13 @@
 
         + Risk matrix
 
-            | Impact \ Likelihood | Rare (1) | Unlikely (2) | Possible (3) | Likely (4) | Almost Certain (5) |
-            |---|---:|---:|---:|---:|---:|
-            | Catastrophic (5) | Low ⚪ | Medium 🟡 | High 🔴 | Critical 🔴 | Critical 🔴 |
-            | Major (4)        | Low ⚪ | Medium 🟡 | High 🔴 | High 🔴 | Critical 🔴 |
-            | Moderate (3)     | Low ⚪ | Medium 🟡 | Medium 🟡 | High 🔴 | High 🔴 |
-            | Minor (2)        | Low ⚪ | Low ⚪ | Medium 🟡 | Medium 🟡 | High 🔴 |
-            | Insignificant (1)| Low ⚪ | Low ⚪ | Low ⚪ | Medium 🟡 | Medium 🟡 |
-
-            Legend: ⚪ Low, 🟡 Medium, 🔴 High/Critical
+            | Impact \ Likelihood   | Rare (1)  | Unlikely (2)  | Possible (3)  | Likely (4)    | Almost Certain (5)    |
+            |-----------------------|----------:|--------------:|--------------:|--------------:|----------------------:|
+            | Catastrophic (5)      | Low ⚪    | Medium 🟡     | High 🔴       | Critical 🔴   | Critical 🔴           |
+            | Major (4)             | Low ⚪    | Medium 🟡     | High 🔴       | High 🔴       | Critical 🔴           |
+            | Moderate (3)          | Low ⚪    | Medium 🟡     | Medium 🟡     | High 🔴       | High 🔴               |
+            | Minor (2)             | Low ⚪    | Low ⚪        | Medium 🟡     | Medium 🟡     | High 🔴               |
+            | Insignificant (1)     | Low ⚪    | Low ⚪        | Low ⚪        | Medium 🟡     | Medium 🟡             |
         
     - Risk management
 
@@ -334,30 +332,30 @@
     
     - ISO/IEC standards
 
-        | Standard (year) | Key point (very short) |
-        |---|---|
-        | ISO/IEC 15408 (2009) | Common Criteria — evaluation of IT product security (security assurance) |
-        | ISO/IEC 27000 (2018) | Overview and vocabulary for the ISMS family |
-        | ISO/IEC 27001 (2022) | Requirements for establishing and certifying an ISMS |
-        | ISO/IEC 27002 (2022) | Code of practice — security controls guidance |
-        | ISO/IEC 27003 (2017) | Implementation guidance for an ISMS |
-        | ISO/IEC 27004 (2016) | Measurement, metrics and performance of ISMS |
-        | ISO/IEC 27005 (2018) | Information security risk management guidance |
-        | ISO/IEC 27011 (2008) | Telecom sector guidance for information security management |
-        | ISO/IEC 27017 (2015) | Cloud-specific security controls and shared-responsibility guidance |
-        | ISO/IEC 27018 (2014) | PII protection guidelines for public cloud processors |
-        | ISO/IEC 27019 (2017) | Energy sector security controls (process control/SCADA context) |
-        | ISO/IEC 27031 (2011) | ICT readiness for business continuity — availability/resilience guidance |
-        | ISO/IEC 27033 (series; parts 2010–2015) | Network security design, implementation and operation guidance |
-        | ISO/IEC 27034 (2011) | Application security — integrating security into SDLC |
-        | ISO/IEC 27035 (2016) | Incident management — detection, response, lessons learned |
-        | ISO/IEC 27036 (series; 2013–2014) | Supplier/vendor relationships and supply-chain security |
-        | ISO/IEC 27701 (2019) | PIMS extension — privacy controls and requirements |
-        | ISO/IEC 27799 (2016) | Health sector — information security guidelines for health informatics |
-        | ISO/IEC 29100 (2011) | Privacy framework — principals and high-level guidance |
-        | ISO/IEC 29147 (2018) | Vulnerability disclosure — processes for reporting and handling vulns |
-        | ISO/IEC 30111 (2019) | Vulnerability handling and remediation processes |
-        | ISO/IEC 20000-1 (2018) | IT service management system requirements (ITSM) |
+        | Standard (year)                           | Key point (very short)                                                    |
+        |-------------------------------------------|---------------------------------------------------------------------------|
+        | ISO/IEC 15408 (2009)                      | Common Criteria — evaluation of IT product security (security assurance)  |
+        | ISO/IEC 27000 (2018)                      | Overview and vocabulary for the ISMS family                               |
+        | ISO/IEC 27001 (2022)                      | Requirements for establishing and certifying an ISMS                      |
+        | ISO/IEC 27002 (2022)                      | Code of practice — security controls guidance                             |
+        | ISO/IEC 27003 (2017)                      | Implementation guidance for an ISMS                                       |
+        | ISO/IEC 27004 (2016)                      | Measurement, metrics and performance of ISMS                              |
+        | ISO/IEC 27005 (2018)                      | Information security risk management guidance                             |
+        | ISO/IEC 27011 (2008)                      | Telecom sector guidance for information security management               |
+        | ISO/IEC 27017 (2015)                      | Cloud-specific security controls and shared-responsibility guidance       |
+        | ISO/IEC 27018 (2014)                      | PII protection guidelines for public cloud processors                     |
+        | ISO/IEC 27019 (2017)                      | Energy sector security controls (process control/SCADA context)           |
+        | ISO/IEC 27031 (2011)                      | ICT readiness for business continuity — availability/resilience guidance  |
+        | ISO/IEC 27033 (series; parts 2010–2015)   | Network security design, implementation and operation guidance            |
+        | ISO/IEC 27034 (2011)                      | Application security — integrating security into SDLC                     |
+        | ISO/IEC 27035 (2016)                      | Incident management — detection, response, lessons learned                |
+        | ISO/IEC 27036 (series; 2013–2014)         | Supplier/vendor relationships and supply-chain security                   |
+        | ISO/IEC 27701 (2019)                      | PIMS extension — privacy controls and requirements                        |
+        | ISO/IEC 27799 (2016)                      | Health sector — information security guidelines for health informatics    |
+        | ISO/IEC 29100 (2011)                      | Privacy framework — principals and high-level guidance                    |
+        | ISO/IEC 29147 (2018)                      | Vulnerability disclosure — processes for reporting and handling vulns     |
+        | ISO/IEC 30111 (2019)                      | Vulnerability handling and remediation processes                          |
+        | ISO/IEC 20000-1 (2018)                    | IT service management system requirements (ITSM)                          |
     
     - Health insurance portability and accountability act (HIPAA)
 
@@ -369,49 +367,49 @@
     
     - Sarbanes oxley acts (SOX)
 
-        | Title | Key point (very short) |
-        |---|---|
-        | I — Public Company Accounting Oversight Board (PCAOB) | Creates PCAOB to oversee, inspect, and discipline public company auditors. |
-        | II — Auditor Independence | Limits non‑audit services, requires audit partner rotation, strengthens auditor independence. |
-        | III — Corporate Responsibility | CEO/CFO certification of reports and personal accountability for internal controls. |
-        | IV — Enhanced Financial Disclosures | Requires timely, transparent disclosures (off‑balance‑sheet, pro‑forma, material events). |
-        | V — Analyst Conflicts of Interest | Rules to manage and disclose analysts’ conflicts of interest. |
-        | VI — Commission Resources & Authority | Increases SEC authority, funding, and enforcement powers. |
-        | VII — Studies & Reports | Mandates GAO/SEC studies on accounting firm consolidation, credit agencies, enforcement, etc. |
-        | VIII — Corporate & Criminal Fraud Accountability | Criminal penalties for record tampering; whistleblower protections. |
-        | IX — White‑Collar Crime Penalty Enhancements | Harsher penalties and sentencing guidelines for financial and corporate crimes. |
-        | X — Corporate Tax Returns | Senate “sense” that CEOs should sign corporate tax returns (CEO accountability). |
-        | XI — Corporate Fraud & Accountability | Further fraud/obstruction offences, SEC freeze authority, stronger penalties and bans. |
+        | Title                                                 | Key point (very short)                                                                        |
+        |-------------------------------------------------------|-----------------------------------------------------------------------------------------------|
+        | I — Public Company Accounting Oversight Board (PCAOB) | Creates PCAOB to oversee, inspect, and discipline public company auditors.                    |
+        | II — Auditor Independence                             | Limits non‑audit services, requires audit partner rotation, strengthens auditor independence. |
+        | III — Corporate Responsibility                        | CEO/CFO certification of reports and personal accountability for internal controls.           |
+        | IV — Enhanced Financial Disclosures                   | Requires timely, transparent disclosures (off‑balance‑sheet, pro‑forma, material events).     |
+        | V — Analyst Conflicts of Interest                     | Rules to manage and disclose analysts’ conflicts of interest.                                 |
+        | VI — Commission Resources & Authority                 | Increases SEC authority, funding, and enforcement powers.                                     |
+        | VII — Studies & Reports                               | Mandates GAO/SEC studies on accounting firm consolidation, credit agencies, enforcement, etc. |
+        | VIII — Corporate & Criminal Fraud Accountability      | Criminal penalties for record tampering; whistleblower protections.                           |
+        | IX — White‑Collar Crime Penalty Enhancements          | Harsher penalties and sentencing guidelines for financial and corporate crimes.               |
+        | X — Corporate Tax Returns                             | Senate “sense” that CEOs should sign corporate tax returns (CEO accountability).              |
+        | XI — Corporate Fraud & Accountability                 | Further fraud/obstruction offences, SEC freeze authority, stronger penalties and bans.        |
     
     - Digital millennium copyright act (DMCA)
 
-        | Title / Section | Key point (very short) |
-        |---|---|
-        | Title I — 512 (Safe Harbors) | Limits ISP liability if notice-and-takedown, repeat-infringer policy, and designated agent requirements met. |
-        | 512(a) | Transitory communications (mere conduit). |
-        | 512(b) | Caching. |
-        | 512(c) | Hosting/user‑uploaded content safe harbor with takedown. |
-        | 512(d) | Search engines/links safe harbor. |
-        | Title II — 1201 (Anti‑Circumvention) | Prohibits bypassing TPMs and trafficking in circumvention tools (with exemptions). |
-        | Title III — 1202 (Copyright Management Info) | Prohibits removal/alteration of CMI and false CMI. |
-        | Title IV — Miscellaneous Provisions | Misc. rules (enforcement, interstate aspects, effective dates). |
-        | Title V — Protection of Copyright Management Systems | Criminalizes tampering with access-control/CMI systems and strengthens penalties.
-        | Notice & Takedown | Formal notice/counter‑notice procedures and repeat‑infringer termination. |
-        | Remedies | Civil/statutory damages and criminal penalties for willful violations. |
+        | Title / Section                                       | Key point (very short)                                                                                        |
+        |-------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|
+        | Title I — 512 (Safe Harbors)                          | Limits ISP liability if notice-and-takedown, repeat-infringer policy, and designated agent requirements met.  |
+        | 512(a)                                                | Transitory communications (mere conduit).                                                                     |
+        | 512(b)                                                | Caching.                                                                                                      |
+        | 512(c)                                                | Hosting/user‑uploaded content safe harbor with takedown.                                                      |
+        | 512(d)                                                | Search engines/links safe harbor.                                                                             |
+        | Title II — 1201 (Anti‑Circumvention)                  | Prohibits bypassing TPMs and trafficking in circumvention tools (with exemptions).                            |
+        | Title III — 1202 (Copyright Management Info)          | Prohibits removal/alteration of CMI and false CMI.                                                            |
+        | Title IV — Miscellaneous Provisions                   | Misc. rules (enforcement, interstate aspects, effective dates).                                               |
+        | Title V — Protection of Copyright Management Systems  | Criminalizes tampering with access-control/CMI systems and strengthens penalties.                             |
+        | Notice & Takedown                                     | Formal notice/counter‑notice procedures and repeat‑infringer termination.                                     |
+        | Remedies                                              | Civil/statutory damages and criminal penalties for willful violations.                                        |
 
     - Federal information security management act (FISMA)
 
-        | Area | Key point (very short) |
-        |---|---|
-        | Core requirement | Federal agencies must implement agency-wide information security programs. |
-        | Risk-based controls | Use risk management to select and apply security controls. |
-        | NIST guidance | Follow NIST SP 800-series (RMF, controls, assessments). |
-        | Continuous monitoring | Ongoing monitoring, scanning, and reporting. |
-        | Authorization (A&A/RMF) | Security authorization using Risk Management Framework. |
-        | Incident reporting | Mandatory incident handling and federal reporting. |
-        | Annual reporting | Agencies report security posture to OMB/Congress. |
-        | Contractor/cloud oversight | Ensure contractors/clouds meet federal security requirements. |
-        | Independent assessment | Regular audits/assessments (IG, auditors). |
+        | Area                          | Key point (very short)                                                        |
+        |-------------------------------|-------------------------------------------------------------------------------|
+        | Core requirement              | Federal agencies must implement agency-wide information security programs.    |
+        | Risk-based controls           | Use risk management to select and apply security controls.                    |
+        | NIST guidance                 | Follow NIST SP 800-series (RMF, controls, assessments).                       |
+        | Continuous monitoring         | Ongoing monitoring, scanning, and reporting.                                  |
+        | Authorization (A&A/RMF)       | Security authorization using Risk Management Framework.                       |
+        | Incident reporting            | Mandatory incident handling and federal reporting.                            |
+        | Annual reporting              | Agencies report security posture to OMB/Congress.                             |
+        | Contractor/cloud oversight    | Ensure contractors/clouds meet federal security requirements.                 |
+        | Independent assessment        | Regular audits/assessments (IG, auditors).                                    |
     
     - General data protection regulation (GDPR) principles
 
