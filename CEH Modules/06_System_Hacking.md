@@ -432,6 +432,7 @@
         + Buffer overflow
             
             - Why are programs vulnerable to buffer overflow ?
+            
             - Types of buffer overflow
 
                 1. Stack-based
@@ -441,9 +442,11 @@
                         + Buffer space
                         + EBP
                         + EIP - return address
+                
                 2. Heap-based
             
             - Buffer overflow simulation using C - Stack, Heap
+            
             - Windows buffer overflow exploitation
                 + Perform spiking
                 + Perform fuzzing
@@ -453,14 +456,334 @@
                 + Identify right modules / vulnerable modules
                 + Generate shellcode
                 + Gain access / root access
+            
+            - Buffer overflow detection tools
+                + OllyDbg
+                + Veracode
+                + Flawfinder
+                + Kiuwan
+                + Splint
+                + Valgrind
+            
+            - Defend against buffer overflow countermeasures
         
         + Return-oriented programming (ROP) attack
+        
         + Heap spraying - bypassing ASLR & DEP
             - Steps
                 1. Vulnerability identification
                 2. Filling up the heap space
                 3. Overwriting pointers to heap
                 4. Malicious code execution
+        
         + JIT spraying - bypassing ASLR & DEP
         + Exploit chaining
         + Create payload using Ai & metasploit
+
+        + Domain mapping & exploitation with Bloodhound
+        
+        + Post AD enumeration using PowerView
+
+            - Enumerating domains
+
+            | Command | Description (to the point) | Important args / notes |
+            |---|---:|---|
+            | Get-NetDomain | Return domain name and basic domain info | -Domain, -Verbose |
+            | Get-NetForest | Return forest info (domain list, config) | -Domain |
+            | Get-NetForestDomain | List all domains in the forest | -Forest |
+            | Get-NetForestTrustAccount | List trust account info for forest trusts | -Forest |
+            | Get-NetDomainController | Enumerate domain controllers | -Domain, -LDAP, -Ping, -FullData |
+            | Get-NetSite | List AD sites (domain topology) | -Domain |
+            | Get-NetSubnet | List AD subnets | -Site, -Domain |
+
+            - Enumerating domain policy
+
+            | Command | Description (to the point) | Important args / notes |
+            |---|---:|---|
+            | Get-DomainPolicy | Retrieve domain policies (Kerberos, SystemAccess, etc.) | -Domain, -Policy, -Verbose |
+            | Get-NetGPO | Enumerate GPO objects | -DisplayName, -GUID, -ADSPath, -ComputerName, -Verbose |
+            | Get-NetGPOGroup | List restricted groups / GPO group mappings | -GPOName, -ComputerName |
+            | Find-GPOLocation | Find where a user/group/GPO is applied | -Identity, -GPO, -Recurse |
+            | Find-GPODelegation | Find GPO delegation and permissions | -GPOName, -Domain |
+            | Invoke-FileFinder | Search SYSVOL/GPO paths for files (GPP, scripts) | -Path, -Pattern, -Recurse |
+            | Get-NetDomainController (policy-related) | DCs often host policy; use -FullData to get SYSVOL paths | -FullData |
+
+            - Enumerating domain controllers
+
+            | Command | Description (to the point) | Important args / notes |
+            |---|---:|---|
+            | Get-NetDomainController | Enumerate domain controllers | -Domain, -LDAP, -Ping, -FullData |
+            | Get-NetForestCatalog | List Global Catalog servers | -Forest |
+            | Get-NetSite | Map DCs to AD sites | -Domain |
+            | Get-NetSubnet | Map subnets to sites (helps locate DCs) | -Site |
+            | Get-NetDomain | Shows domain-level DC info | -Domain |
+            | Test-Server | Connectivity/port tests against DCs (LDAP, Kerberos) | -Server, -Port, -Timeout |
+
+            - Enumerating domain users
+
+            | Command | Description (to the point) | Important args / notes |
+            |---|---:|---|
+            | Get-NetUser | Enumerate users with many filters | -UserName, -SPN, -AdminCount, -Domain, -FullData, -LDAP |
+            | Get-UserProperty | Show available user properties or specific property | -UserName, -Property |
+            | Invoke-UserHunter / Invoke-UserHunter2 | Hunt where user accounts are logged on across hosts | -UserName, -Domain, -Verbose, -Noisy, -Threaded |
+            | Get-NetLoggedon | Find users logged on to a host | -ComputerName, -IncludeRemote, -NoPing |
+            | Get-UserEvent | Query event logs for user logon/TGT events | -ComputerName, -EventID, -Since |
+            | Convert-NameToSid | Convert username to SID | -Name |
+            | Convert-SidToName | Convert SID to name | -Sid |
+            | Get-ADObject | Query AD for specific user objects by filter | -LDAPFilter, -SearchBase, -Properties |
+            | Get-NetGroupMember | Show groups for a user (via group membership queries) | -UserName, -GroupName |
+
+            - Enumerating domain computers
+
+            | Command | Description (to the point) | Important args / notes |
+            |---|---:|---|
+            | Get-NetComputer | Enumerate computer objects | -ComputerName, -FullData, -Unconstrained, -Ping, -LDAP |
+            | Get-NetFileServer | List file servers used by domain users | -Domain, -Verbose |
+            | Get-NetLoggedon | Find which users are logged onto computers | -ComputerName, -IncludeRemote |
+            | Get-NetSession | List SMB sessions on a target host | -ComputerName, -Verbose |
+            | Get-NetProcess | List processes and owners on remote host | -ComputerName, -ProcessName |
+            | Invoke-ShareFinder | Discover shares across the domain (host-focused) | -Domain, -ComputerName, -ShareName |
+            | Find-LocalAdminAccess | Check where an account has local admin on computers | -Account, -ComputerName, -Threaded |
+            | Invoke-EnumerateLocalAdmin | Enumerate local admins across hosts | -ComputerList, -Threaded |
+
+            - Enumerating domain groups
+
+            | Command | Description (to the point) | Important args / notes |
+            |---|---:|---|
+            | Get-NetGroup | Enumerate domain groups | -GroupName, -Domain, -AdminCount, -LDAP |
+            | Get-NetGroupMember | List members of a group | -GroupName, -Domain, -Recurse, -Verbose |
+            | Get-NetLocalGroup | Enumerate local groups on remote host(s) | -ComputerName, -Domain |
+            | Get-NetLocalGroupMember | List members of local group on remote host | -ComputerName, -GroupName |
+            | Get-NetGPOGroup | Map GPO to groups (restricted groups) | -GPOName, -Domain |
+            | Get-NetUser (group-focused) | Query users with group membership filters | -GroupName |
+
+            - Enumerating domain shares
+
+            | Command | Description (to the point) | Important args / notes |
+            |---|---:|---|
+            | Get-NetShare | List SMB shares on a server | -ComputerName, -Domain, -ShareName |
+            | Invoke-ShareFinder | Find shares across domain hosts | -Domain, -ShareName, -Threaded |
+            | Find-DomainShare | Search domain shares with optional access checks | -Domain, -ShareName, -CheckAccess |
+            | Get-DFSshare | Enumerate DFS shares and referrals | -Domain, -Server |
+            | Invoke-FileFinder | Search files within shares / SYSVOL / Netlogon | -Path, -Pattern, -Recurse |
+            | Get-NetSession | Show active SMB sessions (helps infer share use) | -ComputerName |
+
+            - Enumerating group policies and OUs
+
+            | Command | Description (to the point) | Important args / notes |
+            |---|---:|---|
+            | Get-NetGPO | Enumerate GPOs and basic GPO attributes | -DisplayName, -GUID, -ADSPath, -ComputerName |
+            | Get-NetGPOGroup | Enumerate GPO group / restricted groups entries | -GPOName |
+            | Find-GPOLocation | Find where a GPO, user, or group is applied | -GPO, -User, -Group, -Recurse |
+            | Find-GPODelegation | Enumerate GPO delegations/permissions | -GPOName |
+            | Get-NetOU | Enumerate Organizational Units | -OUName, -FullData, -LDAP |
+            | Get-ADObject | Query OUs and objects with LDAP filter | -SearchBase, -LDAPFilter, -Properties |
+            | Invoke-FileFinder | Search SYSVOL/Netlogon for GPO scripts/GPP | -Path, -Pattern |
+            | Get-GUIDMap | Map GPO/AD GUIDs to display names | -GUID |
+
+            - Enumerating ACLs
+
+            | Command | Description (to the point) | Important args / notes |
+            |---|---:|---|
+            | Get-ObjectAcl | Retrieve ACLs on an AD object | -DistinguishedName, -ResolveGUIDs, -Verbose |
+            | Get-DomainObjectAcl | Retrieve ACLs across domain objects (specialized) | -Domain, -Identity, -ResolveGUIDs |
+            | Invoke-ACLScanner | Scan domain to find interesting/modifiable ACLs | -Domain, -IncludeSids, -Verbose, -OutFile |
+            | Get-PathAcl | Get filesystem ACLs for a file path (local/remote) | -Path, -ComputerName |
+            | Get-NetShare (ACL-related) | Inspect share ACLs/permissions on shares | -ComputerName, -ShareName |
+            | Get-ADObject | Pull object attributes including ntSecurityDescriptor | -LDAPFilter, -Properties ntSecurityDescriptor |
+            | Get-GPO / Find-GPODelegation | Check GPO delegation ACLs | -GPOName |
+
+            - Enumerating domain trust and forests
+
+            | Command | Description (to the point) | Important args / notes |
+            |---|---:|---|
+            | Get-NetForest | Return forest information (domains, schema) | -Forest |
+            | Get-NetForestDomain | List domains in the forest | -Forest |
+            | Get-NetDomainTrust | Enumerate domain trust relationships | -Domain, -All |
+            | Get-NetForestCatalog | List Global Catalog servers (cross-domain info) | -Forest |
+            | Get-NetDomainController | Enumerate DCs across trusted domains | -Domain |
+            | Get-NetDomainSID / Get-NetDomainSID (alias) | Return domain SID (useful when mapping trusts) | -Domain |
+            | Get-NetSite / Get-NetSubnet | View topology across trusts/forest boundaries | -Domain |
+
+            - Identifying insecurities using ghostpack seatbelt
+
+                | Command | Description (to the point) |
+                |---|---|
+                | Seatbelt.exe -group=all | Run all checks (default groups aggregated) |
+                | Seatbelt.exe -group=system | Run system-level checks (services, patches, firewall, LSA) |
+                | Seatbelt.exe -group=user | Run user-level checks (browsers, creds, history) |
+                | Seatbelt.exe -group=network | Run network-related checks (shares, network profiles, SMB) |
+                | Seatbelt.exe -group=sec | Run security-related checks (AV, UAC, Windows Defender) |
+                | Seatbelt.exe -module=OSInfo -full | Run only OSInfo with full output |
+                | Seatbelt.exe -module=LocalUsers -computername=HOST -username=USER -password=PASS | Enumerate local users on remote host with creds |
+                | Seatbelt.exe -module=LocalGroups -computername=HOST | Enumerate local groups on remote host |
+                | Seatbelt.exe -module=Services -full -outputfile=services.json -format=json | Full service enumeration and save JSON output |
+                | Seatbelt.exe -module=AutoRuns -full | Enumerate autoruns (registry, services, scheduled tasks) |
+                | Seatbelt.exe -module=UnquotedServicePaths -outputfile=unquoted.txt | Detect unquoted service path issues and export |
+                | Seatbelt.exe -module=WeakServicePermissions -computername=HOST | Find services with weak ACLs on HOST |
+                | Seatbelt.exe -module=ScheduledTasks -full -computername=HOST | List scheduled tasks (full) on HOST |
+                | Seatbelt.exe -module=ProcessOwners -computername=HOST -outputfile=procs.csv -format=csv | List processes with owners and save CSV |
+                | Seatbelt.exe -module=LoggedOnUsers -include-local | Show currently logged-on users including local sessions |
+                | Seatbelt.exe -module=LogonSessions -since=48h | Show recent logon sessions in last 48 hours |
+                | Seatbelt.exe -module=RDPsettings -module=RDPSessions | Dump RDP config and active RDP sessions |
+                | Seatbelt.exe -module=NetworkShares -computername=HOST -checkwrite | Enumerate shares and test write access |
+                | Seatbelt.exe -module=MappedDrives -userprofile=C:\Users\USER | List mapped drives for specified profile |
+                | Seatbelt.exe -module=BrowserPasswords -userprofile=C:\Users\USER -outputfile=browsers.json | Attempt to enumerate browser-stored credentials and save |
+                | Seatbelt.exe -module=ChromiumBookmarks -userprofile=C:\Users\USER | Extract Chromium bookmarks from profile |
+                | Seatbelt.exe -module=WiFiPasswords -outputfile=wifi.txt | Export saved Wi-Fi profiles and keys |
+                | Seatbelt.exe -module=CredentialManager -full | Enumerate Windows credential manager entries |
+                | Seatbelt.exe -module=LSASettings -full | Dump LSA configuration and check risky settings |
+                | Seatbelt.exe -module=DPAPI -userprofile=C:\Users\USER -collectMasterKeys | Collect DPAPI masterkey artifacts for offline analysis |
+                | Seatbelt.exe -module=PowerShellEvents -since=7d -outputfile=ps_events.json | Export PowerShell event logs from last 7 days |
+                | Seatbelt.exe -module=WindowsFirewall -full -computername=HOST | Dump firewall rules and status on HOST |
+                | Seatbelt.exe -module=GetBrowsers -group=chromium -outputfile=browsers.json | Enumerate browser artifacts for Chromium family |
+                | Seatbelt.exe -list | Show available groups/modules and usage help |
+
+2. Escalating privileges
+
+    - Privilege escalation explained
+        + Types - Horizontal, Vertical privilege escalation
+    
+    - Privilege escalation using DLL hijacking - Spartacus
+        + Defend - Dependency walker
+    - Privilege escalation by exploiting vulnerabilities
+    - Privilege escalation using DyLib hijacking
+        + Defend - DyLib hijack scanner
+    - Privilege escalation using spectre & meltdown vulnerabilities
+        + Defend - InSpectre, Spectre & maltdown checker
+    - Privilege escalation using named pipe impersonation
+    
+    - Privilege escalation by exploiting misconfigured services
+        
+        + Unquoted service paths
+        + Service object permissions
+        
+        + Unattended installs
+
+            - Windows
+
+            | Path | What it commonly contains |
+            |---|---|
+            | C:\unattend.xml | Answer file placed at root (autounattend on USB) |
+            | C:\Windows\unattend.xml | Leftover answer file |
+            | C:\Windows\Panther\unattend.xml | Primary Windows Setup answer file location |
+            | C:\Windows\Panther\Unattend\unattend.xml | Variant/subfolder copy |
+            | C:\Windows\Panther\Unattended.xml | Variant filename (legacy/typo) |
+            | C:\Windows\Panther\Unattend\* (any .xml/.xml.*) | Setup copies/backups (unattend-original.xml, etc.) |
+            | C:\Windows\Panther\Rollback\* | Rollback copies of setup/unattend artifacts |
+            | C:\Windows\Panther\Setuperr.log, Setupact.log, C:\$Windows.~BT\Sources\Panther\* | Setup logs referencing answer-file processing |
+            | C:\Windows\System32\Sysprep\unattend.xml | Sysprep answer file inside sysprep folder |
+            | C:\Windows\System32\Sysprep\Panther\unattend.xml | Sysprep/Panther area |
+            | C:\Windows\sysprep.inf | Legacy sysprep/answer file |
+            | C:\sysprep.inf | Legacy/alternate location |
+            | X:\Windows\Panther\unattend.xml (WinPE) | WinPE-mounted Winsetup during boot (X: is WinPE) |
+            | <USB root>\autounattend.xml or \unattend.xml | Autounattend on installation media (USB/DVD) |
+            | %WINDIR%\Setup\Scripts\* (e.g., Wifi.xml) | Setup script artifacts referenced by answer files |
+            | <mounted image>\Windows\Panther\unattend.xml | Unattend files embedded in images (WIM/OS images) |
+
+
+            - Linux (common distros / installer systems)
+
+            | Path | What it commonly contains |
+            |---|---|
+            | /root/anaconda-ks.cfg | Kickstart file saved by Anaconda after install (RHEL/CentOS/Fedora) |
+            | /tmp/ks.cfg | Kickstart file placed temporarily during installation |
+            | /var/log/anaconda/ks.cfg | Copy of kickstart used by Anaconda installer |
+            | /var/log/anaconda/* | Anaconda logs referencing kickstart and install actions |
+            | /root/ks.cfg | Alternate location admins place kickstart for later use |
+            | /mnt/sysimage/root/anaconda-ks.cfg | Kickstart embedded in chrooted installs (installer target) |
+            | /preseed.cfg | Debian preseed file on media root (live/CD installs) |
+            | /cdrom/preseed.cfg | Preseed file on installation media (Debian/Ubuntu) |
+            | /var/log/installer/ | Debian/Ubuntu installer logs and used preseed snippets |
+            | /etc/locale.alias or /var/lib/dpkg/info/* | Installer-affiliated files referenced by preseeds (varies) |
+            | /var/lib/cloud/seed/nocloud/user-data | cloud-init user-data (Autoinstall / NoCloud seed) |
+            | /var/lib/cloud/seed/nocloud/meta-data | cloud-init metadata for NoCloud (used with user-data) |
+            | /var/lib/cloud/instances/*/user-data.txt | Cloud-init instance user-data captured after install |
+            | /etc/cloud/cloud.cfg.d/*.cfg | cloud-init configuration snippets (autoinstall/customizations) |
+            | /var/log/cloud-init.log | cloud-init runtime log (records autoinstall actions) |
+            | /var/log/installer/syslog | Autoinstall/syslog for Ubuntu server autoinstall |
+            | /var/log/ubuntu-release-upgrader/ | Upgrade/install logs with autoinstall traces |
+            | /boot/grub/* or kernel cmdline (e.g., ks=, preseed/file=) | Kickstart/preseed passed via kernel cmdline (PXE/ISO boot options) |
+            | /srv/tftp/ or /var/lib/tftpboot/ (PXE servers) | Common TFTP/PXE root locations where unattended configs are served (ks.cfg, preseed.cfg, user-data) |
+            | /var/www/html/ or /srv/ (HTTP server) | HTTP-served unattended files referenced by kernel cmdline (e.g., http://server/ks.cfg) |
+        
+    - Pivoting & relaying to hack external machines
+        + Pivoting steps
+            1. Discover live hosts in the network
+            2. Set up routing rules
+            3. Scan ports of live systems
+            4. Exploit vulnerable services
+        + Relaying steps
+            1. Set up port forwarding rules
+            2. Access the system resources
+
+    - Privilege escalation using misconfigured NFS
+    - Privilege escalation by bypassing user account control (UAC)
+        + Bypassing UAC protection
+        + Bypassing UAC protection via memory injection
+        + Bypassing UAC protection through FodHelper registry key
+        + Bypassing UAC protection through Eventvwr registry key
+        + Bypassing UAC protection through COM handler hijack
+    
+    - Privilege escalation by abusing boot or logon initialization scripts
+        + Logon scripts (windows)
+        + Logon scripts (Mac)
+        + Network logon scripts
+        + RC scripts
+        + Startup items
+    
+    - Privilege escalation by modifying domain policy - Group policy modification, Domain trust modification
+    - DCSync attack
+        + Stages
+            1. Performs external reconnaissance
+            2. Compromises the targeted machine
+            3. Performs internal reconnaissance
+            4. Escalates local privileges
+            5. Compromises credentials by sending commands to DC
+            6. Performs admin-level reconnaissance
+            7. Performs malicious remote code execution
+            8. Gains domain admin credentials
+        + Required access rights
+            - Replicating directory changes
+            - Replicating directory changes all
+            - Replicating directory changes in filtered set
+    
+    - Privilege escalation by abusing active directory certificate services (ADCS)
+    - Other privilege escalation techniques
+        + Access token manipulation
+        + Parent PID spoofing
+        + Application shimming
+        + Filesystem permission weakness
+        + Path interception
+        + Abusing accessibility features
+        + SID history injection
+        + COM hijacking
+        + Scheduled task in windows & linux
+        + Launch daemon
+        + Plist modification
+        + Setuid & Setgid
+        + Web shell
+        + Abusing sudo rights
+        + Abusing SUID and SGID permissions
+        + Kernel exploits
+        + Abusing '.' in the path
+        + Abusing elevation control mechanism on macOS
+        + Process injection via Ptrace system calls
+        + Abusing microsoft software installer (MSI)
+        + Abusing windows filtering platform (WFP) - noFilter attack
+            - Token duplication via WfpAle component
+            - Token duplication via IPsec connection
+    
+    - Tools
+        + BeRoot
+        + pwncat
+        + PowerSploit
+        + Traitor
+        + PEASS-ng
+        + FullPowers
+    
+    - Defend against privilege escalation
+        + Defend against abuse of sudo rights
+        + Defend against DCSync attacks
+        + Defend against PPID spoofing
+        + Defend against exploiting ADCS
