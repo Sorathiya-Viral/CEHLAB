@@ -1,0 +1,466 @@
+# System Hacking
+
+1. Gaining access
+
+    - Cracking password
+        
+        + Microsoft authentication
+            
+            - Security account manager (SAM) database - How hash passwords stored in windows SAM ?
+            - NTLM authentication process - Challenge-response
+            
+            - Kerberos authentication
+                + Key distribution center (KDC) - Authentication server (AS), Ticket granting server (TGS), Ticket granting ticket (TGT)
+                + Application server
+        
+        + Types of password attacks
+            
+            - Non-electronic
+                
+                + Social engineering
+                + Shoulder surfing
+                + Dumpster diving
+            
+            - Active online
+                
+                + Dictionary attacks
+                + Brute-force attacks
+                
+                + Rule-based attacks - Hybrid & Syllable attack
+                
+                + Password spraying attack
+                + Mask attack - hashcat
+                
+                + Password guessing
+                    
+                    - Manual password-cracking algorithm
+                    - Default passwords
+                        + Sources - fortypoundhead.com, cirt.net, routerpasswords.com, default-password.info, 192-168-1-1ip.mobi
+                
+                + Trojans / Spyware / Keyloggers
+                + Hash injection attacks
+                + Pass-the-hash (PtH) attacks
+                
+                + LLMNR/NBT-NS poisoning using responder
+                    - Detection tools - Vindicate, Respounder, Got-responded
+                + Internal monologue attack
+                
+                + Crackng kerberos password
+                    
+                    - AS-REP roasting / Cracking TGT
+                        + Prerequisites - Absense of kerberos pre-authentication, Domain controller access, optional domain account
+                    
+                    - Kerberosting / Cracking TGS
+                
+                + Pass-the-ticket attack using Mimikatz
+                
+                + NTLM relay attack
+                + SSH brute-force attack
+                + Combinator attack
+                + Fingerprint attack
+                + PRINCE attack
+                + Toggle-case attack
+                + Markov-chain attack
+                + GPU-based attack
+                + SMB attack
+            
+            - Passive online - Wire-sniffing, MITM, Relay attacks
+            
+            - Offline
+                
+                + Rainbow table attack
+                    - Rainbow table
+                    - Pre-Computed hashes
+                        + Countermeasures technique - Password salting mechanism
+                    - Compare the hashes
+                    - Tools to create rainbow tables - rtgen
+                
+                + Distributed network attack
+                    - DNA server interface module
+                    - DNA client interface module
+        
+        + Password recovery tools
+            - Elcomsoft distributed password recovery
+            - Passware kit forensic
+            - hashcat
+            - PCUnlocker
+            - Lazesoft recover my password
+            - Passper WinSenior
+        
+        + Password spraying tools
+            - thc-hydra
+            - Metasploit
+            - Rubeus
+            - adfsbrute
+            - CrackMapExec
+
+        + Tools to extract password hashes
+            - pwdump7
+            - Mimikatz
+            - DSInternals
+            - hashcat
+            - PyCrack
+
+        + Password cracking tools
+            - John the ripper
+            - thc-hydra
+            - LOphtCrack
+            - RainbowCrack
+            - hashID
+            - Patator
+            - Brutus
+            - BruteX
+            - Secure shell bruteforcer
+    
+    - Vulnerability exploitation
+
+        + Steps
+            1. Identify vulnerability
+            2. Determine risk associated with the vulnerability
+            3. Determine capability of vulnerability
+            4. Develop / Choose / modify exploit
+            5. Select method for delivering - local, remote
+            6. Generate & deliver payload
+            7. Gain remote access
+            8. PoC development
+        
+        + Exploit sites
+            - Exploit-DB
+            - VulDB
+            - OSV
+            - MITRE CVE
+        
+        + Windows exploit suggester - next generation (WES-NG)
+
+        + Metasploit framework
+            
+            + Metasploit architecture
+                
+                - Libraries
+                    
+                    + Rex
+                        - Protocol tools
+                    
+                    + Framework-Core
+                    
+                    + Framework-Base
+                        
+                        - Custom plug-ins
+                        
+                        - Interfaces
+                            + msfconsole
+                            + msfvenom
+                            + msfrpc
+                            + msfrpcd
+                            + Armitage
+                        
+                        - Modules
+                            
+                            + Auxiliary
+                            
+                            + Encoders
+                                - Functions - Obfuscation, Bypass signature detection, Polymorphism
+                            
+                            + Evasion
+                            + Exploits
+                            + NOPs
+                            
+                            + Payloads - Singles, Stagers, Stages
+                            
+                            + Post / Post-exploitation
+                                - Important modules - Windows gather, Linux gather, Network pivoting modules
+        
+        + Important metasploit moduels
+
+            | ### | Module path                                             | Type / Typical use                                                                |
+            |-----|---------------------------------------------------------|-----------------------------------------------------------------------------------|
+            | 001 | exploit/multi/handler                                   | Exploit — generic payload handler (multi/handler)                                 |
+            | 002 | exploit/windows/smb/ms17_010_eternalblue                | Exploit — EternalBlue SMB RCE                                                     |
+            | 003 | exploit/windows/smb/psexec                              | Exploit — authenticated remote command execution via SMB (PsExec)                 |
+            | 004 | auxiliary/scanner/ssh/ssh_login                         | Auxiliary — brute-force/credential testing for SSH                                |
+            | 005 | auxiliary/scanner/smb/smb_version                       | Auxiliary — SMB version/fingerprint scanner                                       |
+            | 006 | auxiliary/scanner/http/http_version                     | Auxiliary — HTTP server/version fingerprinting                                    |
+            | 007 | payload/windows/meterpreter/reverse_tcp                 | Payload — Windows Meterpreter reverse TCP                                         |
+            | 008 | payload/windows/meterpreter/reverse_https               | Payload — Windows Meterpreter reverse HTTPS                                       |
+            | 009 | payload/linux/x86/meterpreter/reverse_tcp               | Payload — Linux Meterpreter reverse TCP                                           |
+            | 010 | post/windows/gather/credentials/windows_autologin       | Post — gather stored Windows credentials                                          |
+            | 011 | post/windows/manage/persistence                         | Post — establish persistence on Windows                                           |
+            | 012 | post/multi/gather/enum_chrome                           | Post — extract Chrome credentials/bookmarks (example multi/gather)                |
+            | 013 | auxiliary/scanner/http/dir_scanner                      | Auxiliary — directory brute-force / discovery                                     |
+            | 014 | auxiliary/scanner/http/http_login                       | Auxiliary — web login brute-force                                                 |
+            | 015 | exploit/multi/browser/adobe_flash_hack                  | Exploit — client-side browser exploits (representative)                           |
+            | 016 | exploit/windows/smb/ms08_067_netapi                     | Exploit — MS08-067 (legacy but common example)                                    |
+            | 017 | exploit/unix/ftp/vsftpd_234_backdoor                    | Exploit — vsftpd backdoor (classic)                                               |
+            | 018 | auxiliary/scanner/rdp/rdp_scanner                       | Auxiliary — RDP service scanning/fingerprinting                                   |
+            | 019 | auxiliary/scanner/smtp/smtp_enum                        | Auxiliary — SMTP user enumeration                                                 |
+            | 020 | auxiliary/scanner/mysql/mysql_version                   | Auxiliary — MySQL version and auth checks                                         |
+            | 021 | exploit/multi/http/struts_dmi_rce                       | Exploit — representative widely used web RCE (Struts-like)                        |
+            | 022 | post/windows/gather/hashdump                            | Post — dump Windows SAM/hash database                                             |
+            | 023 | auxiliary/scanner/imap/imap_login                       | Auxiliary — IMAP credential brute-force                                           |
+            | 024 | exploit/linux/samba/trans2open                          | Exploit — Samba/trans2/related RCE (representative)                               |
+            | 025 | auxiliary/scanner/snmp/snmp_enum                        | Auxiliary — SNMP enumeration                                                      |
+            | 026 | encoder/x86/shikata_ga_nai                              | Encoder — common payload encoder                                                  |
+            | 027 | exploit/windows/http/icecast_header_exec                | Exploit — example HTTP service exploit (representative)                           |
+            | 028 | exploit/multi/ftp/proftpd_modcopy_exec                  | Exploit — ProFTPD mod_copy RCE (example)                                          |
+            | 029 | auxiliary/server/socks_proxy                            | Auxiliary — run SOCKS proxy for pivoting                                          |
+            | 030 | exploit/multi/http/tomcat_jsp_upload_bypass             | Exploit — Apache/Tomcat upload/RCE patterns                                       |
+            | 031 | post/linux/gather/enum_linux                            | Post — common Linux enumeration (example multi)                                   |
+            | 032 | auxiliary/scanner/redis/redis_unauth_exec               | Auxiliary — Redis unauthenticated checks/exploitation                             |
+            | 033 | exploit/windows/smb/eternalromance                      | Exploit — other SMB-family exploits (representative)                              |
+            | 034 | exploit/multi/http/wordpress_auth_bypass                | Exploit — WordPress plugin/core RCE/auth bypass (representative)                  |
+            | 035 | auxiliary/scanner/ftp/anonymous_login                   | Auxiliary — check anonymous FTP access                                            |
+            | 036 | auxiliary/scanner/portscan/tcp                          | Auxiliary — TCP port scanner                                                      |
+            | 037 | post/multi/manage/autoroute                             | Post — create routes/pivoting through sessions                                    |
+            | 038 | post/windows/gather/enum_logged_on_users                | Post — enumerate logged-on users                                                  |
+            | 039 | exploit/windows/local/ms16_032_token_impersonation      | Exploit — local privilege escalation (example)                                    |
+            | 040 | exploit/multi/mysql/mysql_payload_exec                  | Exploit — MySQL-related payload execution (representative)                        |
+            | 041 | auxiliary/scanner/http/vhosts                           | Auxiliary — virtual host discovery                                                |
+            | 042 | exploit/windows/smb/execute_cmd_via_wmi                 | Exploit/auxiliary — remote command via WMI/WinRM (representative)                 |
+            | 043 | auxiliary/scanner/http/dir_scanner_modsec_bypass        | Auxiliary — directory discovery with evasion variants                             |
+            | 044 | post/windows/manage/enable_rdp                          | Post — enable RDP for lateral access                                              |
+            | 045 | exploit/multi/handler (alias)                           | Exploit — commonly referenced handler entry (same as #1)                          |
+            | 046 | auxiliary/scanner/ssh/ssh_version                       | Auxiliary — SSH version/fingerprint scanner                                       |
+            | 047 | auxiliary/scanner/http/sitemap                          | Auxiliary — sitemap discovery / crawling                                          |
+            | 048 | exploit/multi/misc/java_deserialization_rce             | Exploit — Java deserialization RCE families (representative)                      |
+            | 049 | post/linux/manage/ssh_keys                              | Post — collect/add SSH keys for persistence                                       |
+            | 050 | auxiliary/scanner/netbios/nbname                        | Auxiliary — NetBIOS name scanning/enumeration                                     |
+            | 051 | auxiliary/scanner/http/nikto                            | Auxiliary — run Nikto web scanner                                                 |
+            | 052 | auxiliary/scanner/http/dir_bruteforce                   | Auxiliary — directory brute-force (alternate)                                     |
+            | 053 | auxiliary/scanner/http/robots_txt                       | Auxiliary — check robots.txt for disclosure                                       |
+            | 054 | auxiliary/scanner/http/headers                          | Auxiliary — HTTP header fingerprinting                                            |
+            | 055 | auxiliary/scanner/http/trace                            | Auxiliary — HTTP TRACE method testing                                             |
+            | 056 | auxiliary/scanner/http/options                          | Auxiliary — HTTP OPTIONS method testing                                           |
+            | 057 | auxiliary/scanner/ftp/ftp_version                       | Auxiliary — FTP version fingerprinting                                            |
+            | 058 | auxiliary/scanner/ftp/ftp_login                         | Auxiliary — FTP credential brute-force                                            |
+            | 059 | auxiliary/scanner/mssql/mssql_login                     | Auxiliary — MSSQL credential brute-force                                          |
+            | 060 | auxiliary/scanner/mssql/mssql_version                   | Auxiliary — MSSQL version detection                                               |
+            | 061 | auxiliary/scanner/oracle/oracle_version                 | Auxiliary — Oracle DB version detection                                           |
+            | 062 | auxiliary/scanner/postgres/postgres_login               | Auxiliary — PostgreSQL credential checks                                          |
+            | 063 | auxiliary/scanner/http/wordpress_scanner                | Auxiliary — WordPress discovery/scanning                                          |
+            | 064 | auxiliary/scanner/http/joomla_version                   | Auxiliary — Joomla version detection                                              |
+            | 065 | auxiliary/scanner/http/struts2_content_type_ognl        | Auxiliary — detect Struts2 vuln attempts                                          |
+            | 066 | auxiliary/scanner/http/ssl                              | Auxiliary — SSL/TLS version and cert checks                                       |
+            | 067 | auxiliary/scanner/ssl/openssl_heartbleed                | Auxiliary — Heartbleed check (legacy)                                             |
+            | 068 | auxiliary/scanner/http/http_put                         | Auxiliary — check HTTP PUT upload allowed                                         |
+            | 069 | auxiliary/scanner/http/shellshock                       | Auxiliary — Shellshock detection/scanner                                          |
+            | 070 | auxiliary/scanner/http/wordpress_login_enum             | Auxiliary — WordPress login enumeration                                           |
+            | 071 | auxiliary/scanner/smb/smb_login                         | Auxiliary — SMB credential testing                                                |
+            | 072 | auxiliary/scanner/smb/smb_enumshares                    | Auxiliary — enumerate SMB shares                                                  |
+            | 073 | auxiliary/scanner/smb/smb_ms17_010                      | Auxiliary — scan for MS17-010 vulnerability                                       |
+            | 074 | auxiliary/scanner/smb/psexec_ms17_010                   | Auxiliary — check for psexec/MS17-010 exploitability                              |
+            | 075 | auxiliary/scanner/smtp/smtp_open_relay                  | Auxiliary — test SMTP open relay                                                  |
+            | 076 | auxiliary/scanner/smtp/smtp_version                     | Auxiliary — SMTP server version fingerprint                                       |
+            | 077 | auxiliary/scanner/http/wordpress_upload                 | Auxiliary — test WP file upload vectors                                           |
+            | 078 | auxiliary/scanner/http/struts2_showcase                 | Auxiliary — Struts2 module scanner                                                |
+            | 079 | auxiliary/scanner/http/putdelscanner                    | Auxiliary — test PUT/DELETE methods broadly                                       |
+            | 080 | auxiliary/scanner/ssh/ssh_enumusers                     | Auxiliary — SSH user enumeration                                                  |
+            | 081 | auxiliary/scanner/ssh/ssh_login_pubkey                  | Auxiliary — test SSH public-key auth                                              |
+            | 082 | auxiliary/scanner/ssl/ssl_version                       | Auxiliary — TLS/SSL version probe                                                 |
+            | 083 | auxiliary/scanner/voip/sip_scanner                      | Auxiliary — SIP/VoIP enumeration                                                  |
+            | 084 | auxiliary/scanner/http/generic_find                     | Auxiliary — generic web content find/search                                       |
+            | 085 | auxiliary/scanner/http/http_screenshot                  | Auxiliary — capture webpage screenshots                                           |
+            | 086 | auxiliary/scanner/http/cookie_tamper                    | Auxiliary — test cookie handling/tampering                                        |
+            | 087 | auxiliary/scanner/dns/dns_enum                          | Auxiliary — DNS enumeration                                                       |
+            | 088 | auxiliary/scanner/dns/dns_bruteforce                    | Auxiliary — DNS brute-force subdomain discovery                                   |
+            | 089 | auxiliary/scanner/netbios/nbname                        | Auxiliary — NetBIOS name enumeration (alt)                                        |
+            | 090 | auxiliary/scanner/netbios/nbstat                        | Auxiliary — NetBIOS status enumeration                                            |
+            | 091 | auxiliary/scanner/imap/imap_version                     | Auxiliary — IMAP server version detection                                         |
+            | 092 | auxiliary/scanner/kerberos/kerb_login                   | Auxiliary — Kerberos auth testing                                                 |
+            | 093 | auxiliary/scanner/ike/ike_version                       | Auxiliary — IKE/IPsec fingerprinting                                              |
+            | 094 | auxiliary/scanner/http/saml_enabled                     | Auxiliary — detect SAML endpoints/config                                          |
+            | 095 | auxiliary/scanner/http/proxy_scanner                    | Auxiliary — detect open HTTP proxies                                              |
+            | 096 | auxiliary/scanner/telnet/telnet_login                   | Auxiliary — Telnet credential testing                                             |
+            | 097 | auxiliary/scanner/smb/smb_enumusers                     | Auxiliary — enumerate users via SMB                                               |
+            | 098 | auxiliary/scanner/smb/smb_enumdomains                   | Auxiliary — enumerate domain controllers                                          |
+            | 099 | auxiliary/scanner/rdp/rdp_login                         | Auxiliary — RDP credential checking                                               |
+            | 100 | auxiliary/scanner/rdp/rdp_version                       | Auxiliary — RDP version/fingerprint                                               |
+            | 101 | auxiliary/scanner/snmp/snmp_login                       | Auxiliary — SNMP community string checks                                          |
+            | 102 | auxiliary/scanner/snmp/snmp_login_default               | Auxiliary — test default SNMP community strings                                   |
+            | 103 | auxiliary/scanner/mysql/mysql_login                     | Auxiliary — MySQL credential brute-force                                          |
+            | 104 | auxiliary/scanner/oracle/oracle_login                   | Auxiliary — Oracle DB credential testing                                          |
+            | 105 | auxiliary/scanner/http/aspnet_debug                     | Auxiliary — detect ASP.NET debug endpoints                                        |
+            | 106 | auxiliary/scanner/http/trace_http                       | Auxiliary — HTTP TRACE diagnostics (alt)                                          |
+            | 107 | auxiliary/scanner/http/http_put_upload                  | Auxiliary — attempt HTTP PUT upload                                               |
+            | 108 | auxiliary/scanner/minecraft/minecraft_version           | Auxiliary — Minecraft server version probe                                        |
+            | 109 | auxiliary/scanner/netcraft/netcraft_lookup              | Auxiliary — Netcraft service lookup                                               |
+            | 110 | auxiliary/scanner/proxy/open_proxy_check                | Auxiliary — check for open proxies                                                |
+            | 111 | auxiliary/scanner/http/vulnscan                         | Auxiliary — generic web vuln scanning driver                                      |
+            | 112 | auxiliary/scanner/http/options_scanner                  | Auxiliary — test many HTTP methods                                                |
+            | 113 | exploit/multi/local/keyboard_hook_priv_esc              | Exploit — local privilege escalation example                                      |
+            | 114 | exploit/multi/handler_reverse_http                      | Exploit — alternate reverse HTTP handler                                          |
+            | 115 | exploit/multi/handler_reverse_https                     | Exploit — alternate reverse HTTPS handler                                         |
+            | 116 | exploit/unix/irc/unreal_ircd_backdoor                   | Exploit — UnrealIRCd backdoor RCE                                                 |
+            | 117 | exploit/windows/local/ms10_015_kmixer                   | Exploit — local Windows LPE example                                               |
+            | 118 | exploit/windows/local/ms10_015_wmi                      | Exploit — local WMI-related LPE (example)                                         |
+            | 119 | exploit/windows/browser/ie_cbutton_uaf                  | Exploit — IE client-side UAF (representative)                                     |
+            | 120 | exploit/multi/http/struts2_namespace_ognl               | Exploit — Struts2 OGNL RCE (variant)                                              |
+            | 121 | exploit/linux/local/dirtycow                            | Exploit — Dirty COW local privilege escalation                                    |
+            | 122 | exploit/multi/http/jenkins_script_console_rce           | Exploit — Jenkins script console RCE                                              |
+            | 123 | exploit/multi/http/jenkins_cli_exec                     | Exploit — Jenkins CLI execution vector                                            |
+            | 124 | exploit/multi/http/thinkphp_rce                         | Exploit — ThinkPHP RCE families                                                   |
+            | 125 | exploit/linux/http/php_fpm_rce                          | Exploit — PHP-FPM RCE examples                                                    |
+            | 126 | exploit/multi/http/atlassian_confluence_rce             | Exploit — Confluence RCE families                                                 |
+            | 127 | exploit/multi/http/sonatype_nexus_rce                   | Exploit — Nexus RCE examples                                                      |
+            | 128 | exploit/multi/http/phpmyadmin_piwik                     | Exploit — phpMyAdmin/phpMyAdmin-related RCEs                                      |
+            | 129 | exploit/multi/http/drupalgeddon2                        | Exploit — Drupalgeddon2 RCE                                                       |
+            | 130 | exploit/windows/http/joomla_component_rce               | Exploit — Joomla component RCE families                                           |
+            | 131 | exploit/multi/http/openssl_padding_oracle               | Exploit — SSL/TLS padding oracle example                                          |
+            | 132 | exploit/multi/http/strapi_rce                           | Exploit — Strapi RCE variant                                                      |
+            | 133 | exploit/multi/http/uuid_jboss_jmx_rce                   | Exploit — JBoss/JMX RCE example                                                   |
+            | 134 | exploit/multi/http/php_cgi_arg_injection                | Exploit — PHP CGI arg injection RCE                                               |
+            | 135 | exploit/multi/http/tomcat_mgr_deploy                    | Exploit — Tomcat manager JSP deploy RCE                                           |
+            | 136 | exploit/multi/http/rails_yaml_rce                       | Exploit — Rails YAML deserialization RCE                                          |
+            | 137 | exploit/multi/http/wordpress_revslider_rce              | Exploit — Slider Revolution RCE (WP plugin)                                       |
+            | 138 | exploit/multi/http/axis2_module_rce                     | Exploit — Axis2 module RCE example                                                |
+            | 139 | exploit/multi/http/elasticsearch_script_rce             | Exploit — Elasticsearch script RCEs                                               |
+            | 140 | exploit/multi/http/jenkins_plugin_rce                   | Exploit — Jenkins plugin RCE families                                             |
+            | 141 | post/multi/gather/enum_services                         | Post — enumerate services on compromised hosts                                    |
+            | 142 | post/windows/gather/credentials/gather_cached_creds     | Post — gather cached Windows credentials                                          |
+            | 143 | post/windows/gather/credentials/credential_collector    | Post — collect various creds from Windows                                         |
+            | 144 | post/multi/gather/sshkey_scanner                        | Post — find SSH keys on compromised systems                                       |
+            | 145 | post/multi/manage/socks_chain                           | Post — manage chained SOCKS pivoting                                              |
+            | 146 | post/multi/manage/ssh_pivot                             | Post — SSH-based pivoting helper                                                  |
+            | 147 | post/multi/gather/wlan                                  | Post — gather wireless configs (example)                                          |
+            | 148 | post/windows/escalate/getsystem                         | Post — attempt getsystem / privilege escalation helpers                           |
+            | 149 | post/windows/manage/migrate                             | Post — migrate Meterpreter to another process                                     |
+            | 150 | auxiliary/server/browser_autopwn2                       | Auxiliary — legacy client-side autopwn server (collector)                         |
+            | 151 | auxiliary/scanner/http/wordpress_xmlrpc_login           | Auxiliary — WP XML-RPC auth brute                                                 |
+            | 152 | auxiliary/scanner/http/wordpress_users                  | Auxiliary — WP user enumeration                                                   |
+            | 153 | auxiliary/scanner/http/joomla_users                     | Auxiliary — Joomla user enumeration                                               |
+            | 154 | auxiliary/scanner/http/wordpress_plugins                | Auxiliary — detect WP plugins                                                     |
+            | 155 | auxiliary/scanner/http/joomla_plugins                   | Auxiliary — detect Joomla extensions                                              |
+            | 156 | auxiliary/scanner/http/svn_scanner                      | Auxiliary — detect exposed SVN repositories                                       |
+            | 157 | auxiliary/scanner/http/git_scanner                      | Auxiliary — detect exposed Git repositories                                       |
+            | 158 | auxiliary/scanner/http/uploads_scanner                  | Auxiliary — discover uploadable endpoints                                         |
+            | 159 | auxiliary/scanner/http/struts_check                     | Auxiliary — generic Struts vulnerability probe                                    |
+            | 160 | auxiliary/scanner/http/jboss_vulnscan                   | Auxiliary — JBoss related checks                                                  |
+            | 161 | auxiliary/scanner/http/tomcat_mgr_bruteforce            | Auxiliary — Tomcat manager auth brute                                             |
+            | 162 | auxiliary/scanner/http/coldfusion_scan                  | Auxiliary — ColdFusion fingerprinting                                             |
+            | 163 | auxiliary/scanner/http/phpmyadmin_bruteforce            | Auxiliary — phpMyAdmin auth brute                                                 |
+            | 164 | auxiliary/scanner/http/joomla_com_cache_injection       | Auxiliary — check Joomla cache injection                                          |
+            | 165 | auxiliary/scanner/http/struts_payloads                  | Auxiliary — test Struts payloads                                                  |
+            | 166 | auxiliary/scanner/http/webdav_scanner                   | Auxiliary — WebDAV method discovery                                               |
+            | 167 | auxiliary/scanner/http/aspnet_version                   | Auxiliary — ASP.NET version detection                                             |
+            | 168 | auxiliary/scanner/http/iis_shortname_audit              | Auxiliary — IIS short name disclosure                                             |
+            | 169 | auxiliary/scanner/http/overlong_uri                     | Auxiliary — test overlong URI handling                                            |
+            | 170 | auxiliary/scanner/http/header_injection                 | Auxiliary — detect header injection                                               |
+            | 171 | auxiliary/scanner/http/put_upload_scanner               | Auxiliary — attempt PUT uploads broadly                                           |
+            | 172 | auxiliary/scanner/http/options_fuzzer                   | Auxiliary — fuzz HTTP methods/options                                             |
+            | 173 | auxiliary/scanner/http/scan_cms                         | Auxiliary — generic CMS detection                                                 |
+            | 174 | auxiliary/scanner/http/cve_2020_5902_check              | Auxiliary — F5 BIG-IP CVE checks (example)                                        |
+            | 175 | exploit/multi/http/f5_bigip_tmos_rce                    | Exploit — F5 TMOS arbitrary RCE families                                          |
+            | 176 | exploit/multi/http/shellshock_cgi                       | Exploit — Shellshock CGI RCE variants                                             |
+            | 177 | exploit/multi/http/jenkins_scriptler_exec               | Exploit — Jenkins Scriptler RCE variants                                          |
+            | 178 | exploit/multi/http/rails_shooter                        | Exploit — Rails remote code exec variants                                         |
+            | 179 | exploit/multi/http/thinkphp_5_rce                       | Exploit — ThinkPHP5 RCE variant                                                   |
+            | 180 | exploit/multi/http/struts2_dmi_rce                      | Exploit — Struts2 DMI/OGNL RCE variants                                           |
+            | 181 | exploit/multi/http/vbulletin_rce                        | Exploit — vBulletin RCE families                                                  |
+            | 182 | exploit/multi/http/ibm_tririga_rce                      | Exploit — IBM Tririga RCE (example)                                               |
+            | 183 | exploit/multi/http/wordpress_ajax_rce                   | Exploit — WP ajax endpoint RCE                                                    |
+            | 184 | exploit/multi/http/phpmyadmin_poc_exec                  | Exploit — phpMyAdmin and related RCEs                                             |
+            | 185 | exploit/multi/http/drupal_privilege_escalation          | Exploit — Drupal privilege / RCE variants                                         |
+            | 186 | exploit/linux/http/apache_mod_cgi_rce                   | Exploit — Apache mod_cgi related RCE                                              |
+            | 187 | exploit/linux/http/remote_code_exec_generic             | Exploit — generic web app RCE template                                            |
+            | 188 | exploit/windows/iis/iis_isapi_logexec                   | Exploit — IIS ISAPI log exec variants                                             |
+            | 189 | exploit/windows/http/asp_net_chunked_upload             | Exploit — ASP.NET chunked upload RCE variants                                     |
+            | 190 | exploit/windows/smb/ms17_010_eternalromance             | Exploit — EternalRomance/EternalSynergy variants                                  |
+            | 191 | exploit/windows/smb/ms09_050_smb2                       | Exploit — SMB-related RCE/LPE legacy variants                                     |
+            | 192 | auxiliary/scanner/smb/psexec_py                         | Auxiliary — PsExec-style SMB exec check (alt)                                     |
+            | 193 | exploit/windows/smb/ntlm_relay                          | Exploit/aux — NTLM relay related modules                                          |
+            | 194 | exploit/windows/smb/lsa_secrets_dump                    | Exploit/post — LSA secrets extraction vectors                                     |
+            | 195 | auxiliary/scanner/smb/smb_enumerauth                    | Auxiliary — enumerate SMB auth capabilities                                       |
+            | 196 | auxiliary/scanner/mssql/mssql_ping                      | Auxiliary — MSSQL service discovery                                               |
+            | 197 | auxiliary/scanner/mssql/mssql_payload_exec              | Auxiliary — MSSQL-based payload exec check                                        |
+            | 198 | auxiliary/scanner/oracle/oracle_tns_ping                | Auxiliary — Oracle TNS listener checks                                            |
+            | 199 | auxiliary/scanner/oracle/oracle_tns_listener_rce        | Auxiliary — TNS listener exploitation checks                                      |
+            | 200 | auxiliary/scanner/riak/riak_info                        | Auxiliary — Riak info/fingerprint scanner                                         |
+            | 201 | auxiliary/scanner/couchdb/couchdb_login                 | Auxiliary — CouchDB auth checks                                                   |
+            | 202 | auxiliary/scanner/elasticsearch/es_version              | Auxiliary — ES version and info probe                                             |
+            | 203 | exploit/multi/http/elasticsearch_rce                    | Exploit — Elasticsearch RCE families                                              |
+            | 204 | auxiliary/scanner/memcached/memcached_info              | Auxiliary — Memcached version/probe                                               |
+            | 205 | exploit/multi/mongodb/mongo_eval_rce                    | Exploit — MongoDB eval code execution variants                                    |
+            | 206 | auxiliary/scanner/docker/docker_api                     | Auxiliary — detect exposed Docker API                                             |
+            | 207 | exploit/multi/http/docker_api_rce                       | Exploit — remote code via Docker API (example)                                    |
+            | 208 | auxiliary/scanner/jenkins/jenkins_version               | Auxiliary — Jenkins version probe                                                 |
+            | 209 | auxiliary/scanner/jenkins/jenkins_script_console        | Auxiliary — access Jenkins script console check                                   |
+            | 210 | auxiliary/scanner/jenkins/crumb_bypass                  | Auxiliary — Jenkins CSRF/crumb checks                                             |
+            | 211 | exploit/multi/http/jenkins_authenticated_rce            | Exploit — authenticated Jenkins RCE variants                                      |
+            | 212 | auxiliary/scanner/http/spring4shell_check               | Auxiliary — Spring4Shell detection (example)                                      |
+            | 213 | exploit/multi/http/spring4shell_rce                     | Exploit — Spring4Shell (representative)                                           |
+            | 214 | auxiliary/scanner/redis/redis_info                      | Auxiliary — Redis info and config probe                                           |
+            | 215 | exploit/multi/redis/redis_unauth_exec                   | Exploit — Redis unauthenticated exec variants                                     |
+            | 216 | auxiliary/scanner/vmware/vmware_version                 | Auxiliary — VMware service fingerprinting                                         |
+            | 217 | exploit/multi/vmware/vmware_hgfs_rce                    | Exploit — VMware guest/host RCE families                                          |
+            | 218 | auxiliary/scanner/ipp/ipp_info                          | Auxiliary — IPP/printer info probe                                                |
+            | 219 | exploit/multi/printer/cups_rce                          | Exploit — CUPS/printer related RCEs                                               |
+            | 220 | auxiliary/scanner/http/soap_scanner                     | Auxiliary — SOAP endpoint scanning                                                |
+            | 221 | exploit/multi/http/soap_wsdl_rce                        | Exploit — SOAP/WSDL related RCE                                                   |
+            | 222 | auxiliary/scanner/zeroconf/avahi_scan                   | Auxiliary — Avahi/mDNS discovery                                                  |
+            | 223 | auxiliary/scanner/upnp/upnp_scanner                     | Auxiliary — UPnP device fingerprinting                                            |
+            | 224 | exploit/multi/upnp/upnp_callshell                       | Exploit — UPnP CallShell / command exec families                                  |
+            | 225 | auxiliary/scanner/bgp/bgp_info                          | Auxiliary — BGP speaker info probe (example)                                      |
+            | 226 | auxiliary/scanner/cms/cms_fingerprint                   | Auxiliary — generic CMS fingerprinting driver                                     |
+            | 227 | exploit/multi/http/ghostscript_pdf_rce                  | Exploit — Ghostscript/PDF processing RCEs                                         |
+            | 228 | exploit/multi/http/mime_multipart_parsing_rce           | Exploit — multipart parsing RCE families                                          |
+            | 229 | auxiliary/scanner/http/web_application_firewall_bypass  | Auxiliary — WAF detection/evasion checks                                          |
+            | 230 | exploit/multi/http/waf_bypass_exploit_template          | Exploit — exploit template with WAF evasion                                       |
+            | 231 | post/multi/gather/credentials/ssh_import_id             | Post — import SSH identities from host files                                      |
+            | 232 | post/multi/gather/credentials/collect_aws_keys          | Post — search for AWS credentials/keys on host                                    |
+            | 233 | post/multi/gather/credentials/collect_azure_tokens      | Post — find Azure tokens/configs (example)                                        |
+            | 234 | post/multi/gather/browser_history                       | Post — extract browser history from sessions                                      |
+            | 235 | post/multi/gather/crypto_keys                           | Post — search for crypto keys and secrets on host                                 |
+            | 236 | post/windows/gather/clipboard_grab                      | Post — capture clipboard contents                                                 |
+            | 237 | post/windows/manage/schtasks_persistence                | Post — create scheduled task for persistence                                      |
+            | 238 | post/linux/manage/systemd_persistence                   | Post — install systemd unit for persistence                                       |
+            | 239 | post/linux/gather/sudo_persistence                      | Post — find SUID/sudo misconfig persistence vectors                               |
+            | 240 | post/multi/escalate/local_exploit_suggester             | Post — suggest local LPEs for target                                              |
+            | 241 | post/windows/gather/rdp_sessions                        | Post — enumerate active RDP sessions                                              |
+            | 242 | post/multi/gather/aws_enumeration                       | Post — enumerate AWS metadata/credentials on host                                 |
+            | 243 | post/multi/gather/gce_enumeration                       | Post — enumerate Google Cloud credentials/metadata                                |
+            | 244 | auxiliary/scanner/azure/azure_instance_metadata         | Auxiliary — probe Azure instance metadata access                                  |
+            | 245 | auxiliary/scanner/gcp/gcp_metadata_scanner              | Auxiliary — probe GCP metadata access                                             |
+            | 246 | auxiliary/scanner/icinga/icinga_api                     | Auxiliary — Icinga/Nagios API fingerprinting                                      |
+            | 247 | exploit/multi/http/icinga_rce                           | Exploit — Icinga/Nagios RCE examples                                              |
+            | 248 | auxiliary/scanner/tomcat/tomcat_mgr_deploy              | Auxiliary — check Tomcat manager deploy access                                    |
+            | 249 | auxiliary/scanner/wordpress/xmlrpc_pingback             | Auxiliary — test WP xmlrpc pingback abuse                                         |
+            | 250 | auxiliary/scanner/http/open_redirect                    | Auxiliary — discover open redirect endpoints                                      |
+        
+        + Ai-powered vulnerability exploitation tools
+            - Nebula
+            - DeepExploit
+        
+        + Buffer overflow
+            
+            - Why are programs vulnerable to buffer overflow ?
+            - Types of buffer overflow
+
+                1. Stack-based
+                    - Registers - EBP, ESP, EIP, ESI, EDI
+                    - Representation of stack
+                        + ESP - Stack frame
+                        + Buffer space
+                        + EBP
+                        + EIP - return address
+                2. Heap-based
+            
+            - Buffer overflow simulation using C - Stack, Heap
+            - Windows buffer overflow exploitation
+                + Perform spiking
+                + Perform fuzzing
+                + Identify offset
+                + Overwite EIP register
+                + Identify bad character
+                + Identify right modules / vulnerable modules
+                + Generate shellcode
+                + Gain access / root access
+        
+        + Return-oriented programming (ROP) attack
+        + Heap spraying - bypassing ASLR & DEP
+            - Steps
+                1. Vulnerability identification
+                2. Filling up the heap space
+                3. Overwriting pointers to heap
+                4. Malicious code execution
+        + JIT spraying - bypassing ASLR & DEP
+        + Exploit chaining
+        + Create payload using Ai & metasploit
