@@ -3,21 +3,19 @@
 1. Information security concepts
 
     - Elements of information security - Confidentiality, Integrity, Availability, Authenticity, Not-repudiation
+    
     - Information security attacks - Motives, Goals, Objectives
-
         + Attack = Motives (Goals) + Method (TTPs) + Vulnerability
     
     - TTPs = Tactics, Techniques & Procedures
     
-    - Vulnerabilities
-            
+    - Vulnerabilities   
         1. Technological vulnerabilities - TCP/IP protocol, Operating systems, Network devices vulnerabilities
         2. Configuration vulnerabilities - User account & system account vulnerabilities, Internet service & network devices misconfiguration, Default password and settings
 
     - Classification of attacks - Passive, Active, Close-in, Insider, Distribution attacks
 
     - Information warfare - Martin Libicki (Command and control , Intelligence-based, Electronic, Psychological, Hacker, Economic, Cyberwarfare)
-
         1. Defensive warfare strategies - Prevention, Deterrence, Alerts, Detection, Emergency preparedness, Response
         2. Offensive warfare strategies - Web application & web server attacks, Malware attacks, MITM attacks, System hacking
         
@@ -27,7 +25,6 @@
     - Who is hacker ?
 
     - Types of hackers
-
         1. Script Kiddies
         2. White Hat
         3. Gray Hat
@@ -44,20 +41,16 @@
 
     - What is ethical hacking ?
     - Why ethical hacking is necessary ?
-
     - Scope & limitations of ethical hacking
     - Skills of ethical hacker - Technical, Non-technical
 
     - Ai-driven ethical hacking
-
         + Benefits - Efficiency, Accuracy, Scalability, Cost-effectiveness
     
     - How Ai-driven ethical hacking helps ethical hacker ?
-    
     - Myth = Ai will replace ethical hackers !
 
     - ChatGPT powered Ai tools
-
         + ShellGPT
         + ThreatGPT
         + XploitGPT
@@ -96,7 +89,6 @@
 4. Ethical hacking methodologies & frameworks
 
     - CEH ethical hacking framework
-
         1. Phase 1 - Reconnaissance
         2. Phase 2 - Vulnerability Scanning
         3. Phase 3 - Gaining Access
@@ -104,7 +96,6 @@
         5. Phase 5 - Clearing Tracks
     
     - Cyber kill chain methodology
-
         1. Reconnaissance
         2. Weaponization
         3. Delivery
@@ -114,7 +105,6 @@
         7. Actions on objectives
     
     - Adversary behavioral identification
-
         + Internal reconnaissance
         + Use of powershell
         + Unspecified proxy activities
@@ -128,14 +118,10 @@
     - Indicators of compromises - Email, Network, Host-based, Behavioral indicators
 
     - MITRE ATT&CK framework
-
         + Pre-ATT&CK
-
             1. Reconnaissance
             2. Weaponization
-
         + Enterprise-ATT&CK
-
             3. Deliver
             4. Exploit
             5. Control
@@ -150,7 +136,6 @@
         + Infrastructure = WHAT
 
         + Meta-features
-
             - Timestamp
             - Phase
             - Result
@@ -159,7 +144,6 @@
             - Resources
         
         + Extended-Model
-
             - Social-political meta-features
             - Technology meta-features
 
@@ -168,29 +152,20 @@
     - Information assurance - Assurance of CIAA
     
     - Continual/Adaptive security strategy
-
         + Protection
-
             - Defense-in-depth
-
         + Detection
-
             - Continuous threat monitoring
             - Security operation center
             - SIEM, SOAR, EDR, XDR
-
         + Responding
-
             - Incident response & management
-
         + Prediction
-
             - Risk & vulnerability sssessment
             - Attack surface analysis
             - Threat intelligence
     
     - Defense-in-Depth Layers
-
         + Policies, Procedures & Awareness
         + Physical
         + Perimeter
@@ -200,11 +175,9 @@
         + DATA
     
     - What is risk ?
-
         + RISK = Threats X Vulnerabilities X Impact
         + RISK = Threats X Vulnerabilities X Asset Value
         + Level of RISK = Concequences X Likelihood
-
         + Levels of RISK - Extreme/Sever/High, Medium, Low
 
         + Risk matrix
@@ -218,7 +191,6 @@
             | Insignificant (1)     | Low ⚪    | Low ⚪        | Low ⚪        | Medium 🟡     | Medium 🟡             |
         
     - Risk management
-
         1. Phase 1 - Risk identification
         2. Phase 2 - Risk assessment
         3. Phase 3 - Risk treatment
@@ -226,14 +198,12 @@
         5. Phase 5 - Risk review
     
     - Cyber threat intelligence
-
         + Strategic threat intelligence
         + Tactical threat intelligence
         + Operatinal threat intelligence
         + Technical threat intelligence
     
     - Threat intelligence lifecycle
-
         1. Planning & direction
         2. Collection
         3. Processing & exploitation
@@ -241,29 +211,23 @@
         5. Dissemination & integration
     
     - Threat modeling
-
         1. Identify security objectives
         2. Application overview
-
             - Identify roles
             - Identify key-usage scenario
             - Identify technologies
             - Identify application security mechanisms
-
         3. Decompose application
-
             - Identify trust boundries
             - Identify data flow
             - Identify entry points
             - Identify exit points
-
         4. Identify threat
         5. Identify vulnerabilities
     
     - Incident management
 
         + Incident management process
-
             1. Detect  
             2. Record  
             3. Classify  
@@ -284,22 +248,18 @@
             18. Review escalation & SLAs
         
         + Includes...
-
             - Vulnerability handling
             - Artifact handling
             - Announcement
             - Alerts
             - Incident handling
-                
                 + Triage
                 + Reporting & detection
                 + Incident response
                 + Analysis
-            
             - Other incident management services
         
         + Incident handling & response process
-
             1. Preparation
             2. Incident recording & assignment
             3. Incident triage
@@ -309,7 +269,6 @@
             7. Eradication
             8. Recovery
             9. Post-incident activities
-                
                 - Incident documentation
                 - Incident impact assessment
                 - Review & revise policies
@@ -322,7 +281,6 @@
 6. Information security laws and standards
 
     - Payment Card Industry Data Security Standard (PCIDSS)
-
         + Build and maintain a secure network
         + Protect card holders data
         + Maintain vulnerability management program
@@ -358,7 +316,6 @@
         | ISO/IEC 20000-1 (2018)                    | IT service management system requirements (ITSM)                          |
     
     - Health insurance portability and accountability act (HIPAA)
-
         + Electronic transaction and code set standards
         + Privacy rule
         + Security rule
@@ -412,7 +369,6 @@
         | Independent assessment        | Regular audits/assessments (IG, auditors).                                    |
     
     - General data protection regulation (GDPR) principles
-
         + Lawfulness, fairness & transperancy
         + Purpose limitation
         + Data minimization

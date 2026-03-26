@@ -4,8 +4,8 @@
 
     - What is enumeration ?
     - Information enumerated by attacker ?
+    
     - Techniques for enumeration
-        
         + Extract usernames using email IDs
         + Extract information using default password
         + Brute-force active directory
@@ -15,7 +15,7 @@
         + Extract network resources & topology using SNMP
     
     - Services and ports to enumerate
-
+        
         + TCP/UDP 53    - DNS Zone transfer
         + TCP/UDP 135   - Microsoft RPC endpoint mapper
         + UDP 137       - NetBIOS name service
@@ -40,7 +40,7 @@
 2. NetBIOS enumeration
 
     - NetBIOS name list
-        
+    
         | Name                              | NetBIOS code  | Type      | Information obtained (useful for blue team)                                                               |
         |-----------------------------------|---------------|-----------|-----------------------------------------------------------------------------------------------------------|
         | Workstation (computer)            | 00            | Unique    | Hostname; active SMB/CIFS endpoint; correlate to IPs and sessions.                                        |
@@ -58,7 +58,6 @@
         | Browser Election                  | 1E            | Group     | Browser service election messages — helps map browse roles and topology.                                  |
     
     - Tools
-
         + Nbtstat utility
         + NetBIOS enumerator
         + Nmap
@@ -93,24 +92,19 @@
 3. SNMP & LDAP enumeration
 
     - Working of SNMP
-        
         1. Initialization
         2. Discovery
-        
         3. Information exchange
-            
-            - Get request
-            - GetNext request
-            - Set request
-            - GetBulk request
-            - Response
-            - Inform request
-            - Trap
-        
+            + Get request
+            + GetNext request
+            + Set request
+            + GetBulk request
+            + Response
+            + Inform request
+            + Trap
         4. Monitoring & management
     
     - Management information base (MIB)
-
         + DHCP.MIB
         + HOSTMIB.MIB
         + LNMIB2.MIB
@@ -121,7 +115,6 @@
     - Enumerating SNMP using Nmap
     
     - SNMP enumeration tools
-
         + snmp-check (snmp_enum module)
         + SoftPerfect Network Scanner
         + Network performance monitor
@@ -130,12 +123,10 @@
         + Engineer's Toolset
     
     - SNMP enumeration using Ai
-
     - Manual LDAP enumeration - Python script using ldap3 library
     - Automated LDAP enumeration - Nmap using ldap-brute NSE script
     
     - LDAP enumeration tools
-        
         + Softerra LDAP administrator
         + ldapsearch
         + AD Explorer
@@ -146,14 +137,12 @@
 4. NTP & NFS enumeration
 
     - NTP enumeration commands
-        
         + ntpdate
         + ntptrace
         + ntpdc
         + ntpq
     
     - NTP enumeration tools
-
         + PRTG network monitor
         + Nmap
         + Wireshark
@@ -161,19 +150,16 @@
         + NTP server scanner
     
     - NFS enumeration commands
-
         + rpcinfo
         + showmount
     
     - NFS enumeration tools
-
         + RPCScan
         + SuperEnum
 
 5. SMTP & DNS enumeration
 
     - SMTP enumeration using built in commands
-        
         + SMTP VRFY
         + SMTP EXPN
         + SMTP RCPT
@@ -182,25 +168,21 @@
     - SMTP enumeration using Metasploit
     
     - SMTP enumeration tools
-        
         + NetScanTools Pro
         + smtp-user-enum
     
     - SMTP enumeration using Ai
-
+    
     - DNS enumeration using zone transfer
-        
         + dig
         + nslookup
         + DNSRecon
     
     - DNS cache snooping
-        
         + Non-recursive method
         + Recursive method
     
     - DNSSEC zone walking & tools
-
         + LDNS
         + DNSRecon
     
@@ -208,7 +190,6 @@
     - DNS & DNSSEC enumeration using Ai
     
     - DNS enumeration tools
-        
         + Knock
         + Raccoon
         + Subfinder
@@ -219,25 +200,21 @@
 6. IPsec, VoIP, RPC, Unix/Linux & SMB enumeration
 
     - IPsec enumeration
-        
         + Nmap
         + ike-scan
     
     - VoIP enumeration
-        
         + Svmap
         + Metasploit
     
     - RPC enumeration
     
     - Unix/Linux user enumeration cmd utils
-        
         + rusers
         + rwho
         + finger
     
     - SMB enumeration tools
-        
         + Nmap
         + SMBMap
         + enum4linux

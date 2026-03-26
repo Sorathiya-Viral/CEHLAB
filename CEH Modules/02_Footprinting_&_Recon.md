@@ -7,7 +7,6 @@
     - Objectives of footprinting
 
     - Footprinting threats
-
         + Social engineering
         + System & network attacks
         + Information leakage
@@ -20,7 +19,6 @@
         + Active
             
             - Footprinting through search engines
-                
                 + Google dorking
                 + Advance google dorking techniques
                 + Google hacking database
@@ -28,7 +26,6 @@
                 + Multiple search engine across surface, deep, dark web
             
             - Footprinting through internet research services
-                
                 + People search service
                 + Financial services and job sites
                 + Archive.org database
@@ -41,36 +38,30 @@
                 + Google alerts, earth, finance, groups
             
             - Footprinting through social networking sites
-                
                 + Social media sites
                 + Social network graphs
             
             - Whois footprinting
-                
                 + Whois lookup
                 + IP geolocation lookup
         
         + Passive
 
             - DNS footprinting
-                
                 + DNS interrogation
                 + Reverse dns lookup
             
             - Network & email footprinting
-                
                 + Traceroute
                 + Track email communication
             
             - Social engineering
-                
                 + Eavesdropping
                 + Shoulder surfing
                 + Dumpster diving
                 + Impersonation
             
             - Advance tools & Ai
-                
                 + Maltego
                 + Recon-ng
                 + FOCA
@@ -146,13 +137,13 @@
         + What attacker can achieve ?
     
     - Advance google hacking techniques / Google dorking using Ai
+    
     - Google hacking databse (GHDB) by Exploit database
-
         + FTP & VPN dorks
 
     - Shodan search engine
+    
     - Other techniques
-
         + Google advance search
         + Advance image search
         + Reverse image search
@@ -164,38 +155,33 @@
 3. Footprinting through internet research services (Passive reconnaissance)
 
     - Top level domains (TLDs) & sub-domains
-        
         + Netcraft
         + DNSdumpster
         + Pentest-tools
         + Sublist3r
     
     - Extracting website information from archive.org / Wayback machine
-        
         + Photon.py
     
     - People search services
-
         + Spokeo
         + Intelius
         + Pipl
 
     - Job sites
-
         + Dice
         + LinkedIn
         + Glassdoor
     
     - Dark web footprinting
-
         + Tor browser
         + Tor network
         + ExoneraTor
         + WWW virtual library
     
     - Advance dark web search parameters and queries
+    
     - Determine operating system
-
         + Netcraft
         + Shodan
         + Censys
@@ -203,7 +189,6 @@
     - Competitive intelligence gathering
 
         + Sources of competitive intelligence
-
             1. Company website & employment ads
             2. Search engines & online database
             3. Press releases & annual reports
@@ -216,7 +201,6 @@
             10. Agent, distributors & suppliers
         
         + Information resource sites
-
             1. EDGAR database
             2. D&B hoovers
             3. LexisNexis
@@ -236,7 +220,6 @@
 4. Footprinting through social networking sites (Passive reconnaissance)
 
     - Social networking sites people search services
-
         + LinkedIn
         + Instagram
         + Facebook
@@ -245,24 +228,20 @@
         + Twitter
 
     - Email harvesting
-
         + The Harvester
     
     - Analyze target social media presense
-
         + BuzzSumo
         + Google trend
         + Hashatit
     
     - Tools
-
         + Sherlock
         + Social searcher
 
 5. Whois footprinting (Passive reconnaissance)
     
     - Models
-
         + Thick whois
         + Thin whois
         + Decentralized whois
@@ -280,12 +259,10 @@
             | AFRINIC  | Africa                                         | 2004             |
         
         + Tools
-
             - Domaintools
             - MxToolBox
         
     - IP geolocation information
-
         + IP2Location
 
 6. DNS footprinting (Active reconnaissance)
@@ -317,7 +294,6 @@
     - Reverse dns lookup
     - DNS lookup/Reverse lookup using Ai
     - Tools
-
         + SecurityTrails
         + Fierce
         + dnsrecon
@@ -331,7 +307,6 @@
     - Track email communication
 
         + What can hacker get ?
-
             - Recipient's system ip address
             - Geolocation
             - Email received and read
@@ -342,9 +317,7 @@
             - Forward email
             - Device type
             - Path travelled
-
             - Email header
-
                 + Sender's mail server
                 + Date & time of receipt by the originator's email servers
                 + Authentication system used by the sender's mail server
@@ -354,7 +327,6 @@
                 + Sender's ip address & address from which message was sent
     
     - Tools
-
         + NetScanTools Pro
         + PingPlotter
         + Nmap
@@ -377,7 +349,6 @@
 9. Advance tools & Ai automationm (Active reconnaissance)
 
     - Tools
-
         + Maltego
         + Recon-ng
         + FOCA
@@ -394,7 +365,6 @@
         + OSINT.sh
 
     - Ai Tools
-
         + Taranis Ai
         + OSS insight
         + DorkGPT

@@ -3,14 +3,12 @@
 1. Network scanning concepts
 
     - Overview of network scanning
-
         + Types of scanning - Port, Network, Vulnerability
         + Objectives of network scanning
     
     - TCP communication
 
         + TCP header
-
             - Source port
             - Destination port
             - Sequence no
@@ -24,7 +22,6 @@
             - Options
         
         + TCP flags
-
             - PSH - push
             - RST - reset
             - ACK - acknowledgement
@@ -33,22 +30,18 @@
             - FIN - fish
         
         + TCP/IP communication
-
             - Session establishment / Threeway handshake
-                
                 1. SYN
                 2. SYN + ACK, ACK
                 3. ACK, ACK
             
             - Session termination
-                
                 1. FIN
                 2. ACK, ACK
                 3. FIN
                 4. ACK, ACK
     
     - Tools
-
         + Nmap
         + Zenmap
         + Hping3
@@ -63,7 +56,6 @@
 2. Host discovery
 
     - Host discovery techniques
-
         + ICMP ping scan
             - ICMP echo ping
             - ICMP echo ping sweep
@@ -79,7 +71,6 @@
     - Host discovery using Ai
 
     - Ping sweep tools
-
         + Angry IP scanner
         + Colasoft ping tools
         + Advanced IP scanner
@@ -88,7 +79,7 @@
 3. Ports & services discovery
 
     - List of common ports & services
-        
+
         | Name              | Port/Protocol         | Description                                   |
         |-------------------|-----------------------|-----------------------------------------------|
         | echo              | 7/tcp, udp            |                                               |
@@ -192,36 +183,27 @@
     - Port scanning techniques
 
         + TCP scanning
-            
             - Open TCP scanning methods
-                
                 + TCP connect / Full open scan
-            
-            - Stealth TCP scanning methods
-                
+            - Stealth TCP scanning methods 
                 + Half-open scan
-                
                 + Inverse tcp flag scan
                     - Xmas scan
                     - FIN scan
                     - NULL scan
                     - Maimon scan
-                
                 + ACK flag probe scan
                     - TTL based scan
                     - Window scan
             
             - Third party and spoofed TCP scanning methods
-                
                 + IDLE/IPID header scan / Zombie scan
         
         + UDP scanning
-
             - ICMP port unreachable scan
             - RECVFROM() & WRITE() scan
         
         + SCTP scanning
-            
             - SCTP INIT scan
             - SCTP COOKIE ECHO scan
         
@@ -233,7 +215,6 @@
     - Service version discovery using Ai
     
     - Nmap scan time reduction techniques
-        
         + Omit non-critical test
         + Optimize timeing parameters
         + Separate & optimize UDP scans
@@ -245,17 +226,13 @@
 4. OS discovery
 
     - Banner grabbing
-        
         + Active banner grabbing
-        
         + Passive banner grabbing
-            
             - Error messages
             - Sniffing network traffic
             - Page extension
     
     - Areas that determine OS
-
         + TTL - Time to live
         + Window size
         + DF Bit presense - Don't fragment
@@ -331,21 +308,17 @@
     - MAC address spoofing
     
     - Creating custom packets
-        
         + Colasoft Packet Builder
     
     - Randomizing host order
     - Bad checksum
     
     - Proxy server
-        
         + Whay attacker use proxy servers ?
         + Free proxy servers
         + How proxy servers works ?
         + Proxy chaining
-        
         + Proxy tools
-            
             - Proxy switcher
             - CyberGhost VPN
             - Burpsuite
@@ -355,33 +328,26 @@
             - IPRoyal Residential Proxy
     
     - Anonymizers
-        
         + Why use anonymizers ?
         + Types - Networked, Single-point anonymizers
-        
-        + Tools
-            
+        + Tools 
             - Whonix
             - Psiphon
             - TunnelBear
             - Invisible internet project (I2P)
             - Bright data proxy API
-        
         + Censorship circumvention tools
-            
             - AstrillVPN
             - Tails OS
 
 6. Network scanning countermeasures - Ping sweep, Port, Banner grabbing, IP spoofing, SYN flooding countermeasures
 
     - IP spoofing detection techniques
-
         + Direct TTL Probes
         + IP identification number
         + TCP flow control method
     
     - IP spoofing countermeasures
-
         + Avoid trust relationship
         + Use firewall & filtering mechanism
         + Use random initial sequence number
@@ -390,7 +356,6 @@
         + Use encryption
     
     - Scanning detection & prevension tools
-
         + ExtraHop
         + Splunk enterprise security
         + Scanlogd
