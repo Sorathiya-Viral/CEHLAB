@@ -726,6 +726,9 @@
             - Replicating directory changes all
             - Replicating directory changes in filtered set
     
+    - Living of the land (LOTL) attack explained
+    - Domain escalation
+    
     - Privilege escalation by abusing active directory certificate services (ADCS)
     
     - Other privilege escalation techniques
@@ -770,27 +773,149 @@
 3. Maintaining access
 
     - Executing applications - Keyloggers, Backdoors, Crackers, Spyware
-    
-    - Tools for executing applications
-        + Dameware remote support
-        + Ninja
-        + Pupy
-        + PDQ Deploy
-        + ManageEngine endpoint central
-        + PsExec
-    
-    - Remote code execution (RCE) techniques
         
-        + Exploitation for client execution
-            - Web browser based exploitation
-            - Office-application based exploitation
-            - Third party applications based exploitation
+        + Tools for executing applications
+            - Dameware remote support
+            - Ninja
+            - Pupy
+            - PDQ Deploy
+            - ManageEngine endpoint central
+            - PsExec
         
-        + Service execution
-        + Windows management instrumentation (WMI)
-        + Windows remote management (WinRM)
-    
-    - Keyloggers
-    - Spywares
-    - Backdoors
-    - Crackers
+        + Remote code execution (RCE) techniques
+            - Exploitation for client execution ( Objectives - Arbitrary code execution )
+                + Web browser based exploitation
+                + Office-application based exploitation
+                + Third party applications based exploitation            
+            - Service execution
+            - Windows management instrumentation (WMI)
+            - Windows remote management (WinRM)
+        
+        + Keyloggers
+            
+            - What a keyloggers can do ?
+            
+            - Types of keyloggers
+                
+                + Hardware keystroke loggers
+                    1. PC/BIOS embeded
+                    2. Keylogger keyboard
+                    3. External keylogger
+                        - PS/2 & USB keylogger
+                        - Acoustic/CAM keylogger
+                        - Bluetooth keylogger
+                        - Wi-fi Keylogger
+                
+                + Software keystroke loggers
+                    1. Application keylogger
+                    2. Kernel/RootKit/Device driver keylogger
+                    3. Hypervisor based keylogger - malware hypervisor
+                    4. Form grabbing based keylogger
+                    5. Javascript based keylogger
+                    6. Memory injection based keylogger
+            
+            - Remote keylogger attack using metasploit
+                + Keyscan_start, Keyscan_dump
+                + post/windows/capture/lockout_keylogger
+                + post/windows/capture/keylog_recorder
+            
+            - Hardware keyloggers
+                + KeyGrabber
+                + KeyGrabber Air USB
+                + KeyCarbon
+                + Keyboard logger
+                + KeyGhost
+                + KEYKatcher
+            
+            - Windows software keyloggers
+                + Spyrix personal monitor
+                + REFOG personal monitor
+                + All in one keylogger
+                + Revealer keylogger pro
+                + NetBull
+                + Spytector
+            
+            - MacOS software keyloggers
+                + Hoverwatch
+                + Spyrix keylogger for mac
+                + CleverControl
+                + FlexiSPY
+                + KidLogger
+                + Perfect keylogger for mac
+            
+            - How to defend against keyloggers ?
+                + Hardware keylogger countermeasures
+                + Anti-keyloggers / Software Anti-keyloggers
+                    - Zemana AntiLogger
+                    - GuardedID
+                    - KeyScrambler
+                    - Oxynger KeyShield
+                    - Ghostpress
+                    - SpyShelter
+        
+        + Spywares
+            
+            - Spyware propagation
+            - What does spyware do ?
+            
+            - Types of spywares
+                
+                1. Desktop spyware
+                    + CurrentWare
+                    + FlexiSPY
+                    + NetVizor
+                    + SoftActivity Monitor
+                    + SoftActivity TS Monitor
+                
+                2. Email spyware
+                3. Internet spyware
+                4. Child-Monitoring spyware
+                5. Screen-Capturing spyware
+                
+                6. USB spyware
+                    + USB Monitor
+                    + USBDeview
+                    + Advanced USB Port Monitor
+                    + Free USB Analyzer
+                
+                7. Audio spyware
+                    + TheOneSpy
+                    + Snooper
+                
+                8. Video spyware
+                    + iSpy
+                    + Perfect IP Camera Viewer
+                    + Optiview VMS
+                    + Eyeline Video Surveillance Software
+                
+                9. Print spyware
+                
+                10. Telephone/Cellphone spyware
+                    + mSpy
+                    + XNSPY
+                    + iKeyMonitor
+                    + ONESPY
+                    + Highster mobile
+                
+                11. GPS spyware
+                    + SPYERA
+                    + Snoopza
+                    + MobiStealth
+                    + FlexiSPY
+                    + Mobile Tracker Free
+            
+            - Spyware tools
+                + Spytech SpyAgent
+                + Spyrix personal monitor
+            
+            - How to defend against spyware ?
+                + Anti-spyware
+                    - SUPERAntiSpyware
+                    - Kaspersky Total Security 20
+                    - SecureAnywhere Internet Security Complete
+                    - Avast One
+                    - MacScan 3
+                    - Malwarebytes
+        
+        + Backdoors
+        + Crackers
