@@ -919,3 +919,13 @@
         
         + Backdoors
         + Crackers
+    
+    - Hiding files
+
+        + Rootkits
+            - What are rootkits ?
+            - How they works ?
+            - Rootkits entry pointa
+            - Objectives of rootkits
+            - Types of rootkits
+                1. 
