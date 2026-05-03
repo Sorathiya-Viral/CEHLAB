@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <title>WORKSPACE // OS</title>
+
+    <!-- Fonts: Space Grotesk for headings, JetBrains Mono for gamified/terminal data -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* NORD THEME COLOR PALETTE */
+        :root {
+            --bg-base: #2e3440;
+            --bg-surface: #3b4252;
+            --bg-surface-hover: #434c5e;
+            --border-color: #4c566a;
+
+            --text-main: #ECEFF4;
+            --text-muted: #D8DEE9;
+            --text-dark: #81A1C1;
+
+            --accent-primary: #88c0d0;
+            /* Frost Blue */
+            --accent-secondary: #8fbcbb;
+            /* Frost Teal */
+            --accent-success: #a3be8c;
+            /* Aurora Green */
+            --accent-warning: #ebcb8b;
+            /* Aurora Yellow */
+            --accent-danger: #bf616a;
+            /* Aurora Red */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'Space Grotesk', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            /* Gamified Dot Matrix Background */
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        /* Container Layout */
+        .dashboard {
+            max-width: 1100px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+            z-index: 10;
+        }
+
+        /* Base Card Style */
+        .card {
+            background: rgba(46, 52, 64, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 20px rgba(136, 192, 208, 0.05);
+        }
+
+        /* Card Header Tags (Gamified look) */
+        .card-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            box-shadow: 0 0 8px var(--accent-primary);
+        }
+
+        .status-dot.green {
+            background: var(--accent-success);
+            box-shadow: 0 0 8px var(--accent-success);
+        }
+
+        .status-dot.yellow {
+            background: var(--accent-warning);
+            box-shadow: 0 0 8px var(--accent-warning);
+        }
+
+        .status-dot.red {
+            background: var(--accent-danger);
+            box-shadow: 0 0 8px var(--accent-danger);
+        }
+
+        /* --- SPECIFIC GRID AREAS --- */
+
+        /* 1. Main Hero / Profile (Spans 8 columns) */
+        .hero-card {
+            grid-column: span 8;
+            justify-content: center;
+        }
+
+        .hero-card h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-card p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border: 1px solid var(--accent-success);
+            color: var(--accent-success);
+            border-radius: 4px;
+            background: rgba(163, 190, 140, 0.1);
+            margin-top: 1rem;
+        }
+
+        /* 2. Clock & Date (Spans 4 columns) */
+        .clock-card {
+            grid-column: span 4;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .time-display {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            letter-spacing: -2px;
+        }
+
+        .date-display {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.2rem;
+        }
+
+        /* 3. System Stats (Spans 4 columns) */
+        .stats-card {
+            grid-column: span 4;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .stat-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: var(--bg-surface);
+            border-radius: 3px;
+            margin-bottom: 1.2rem;
+            overflow: hidden;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            background: var(--accent-secondary);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        /* 4. Weather Data (Spans 4 columns) */
+        .weather-card {
+            grid-column: span 4;
+        }
+
+        .weather-info {
+            display: flex;
+            align-items: flex-end;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .weather-temp {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1;
+        }
+
+        .weather-desc {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-warning);
+            font-size: 0.85rem;
+            padding-bottom: 4px;
+        }
+
+        /* 5. GitHub Widget (Spans 4 columns) */
+        .github-card {
+            grid-column: span 4;
+        }
+
+        .gh-user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .gh-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            border: 1px solid var(--accent-primary);
+            background: var(--bg-surface);
+        }
+
+        .gh-stats {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .gh-stat-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .gh-stat-label {
+            font-size: 0.65rem;
+            color: var(--text-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .gh-stat-value {
+            font-size: 1rem;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        /* 6. Modules / Links (Spans 12 columns) */
+        .links-container {
+            grid-column: span 12;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .link-module {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.2rem;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-module::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--accent-primary);
+            transform: scaleY(0);
+            transition: transform 0.2s ease;
+            transform-origin: bottom;
+        }
+
+        .link-module:hover {
+            background: var(--bg-surface-hover);
+            transform: translateY(-2px);
+        }
+
+        .link-module:hover::before {
+            transform: scaleY(1);
+        }
+
+        .link-title {
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        .link-desc {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .dashboard {
+                grid-template-columns: repeat(8, 1fr);
+            }
+
+            .hero-card,
+            .clock-card,
+            .stats-card,
+            .weather-card,
+            .github-card {
+                grid-column: span 8;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Hero Section -->
+        <div class="card hero-card">
+            <div class="card-tag">
+                <div class="status-dot green"></div> 01 - ENVIRONMENT ACTIVE
+            </div>
+            <h1>Sorathiya Viral</h1>
+            <p>Local Development Server & Workspace Directory.</p>
+            <div><span class="badge" id="host-badge">[ HOST: LOADING... ]</span></div>
+        </div>
+
+        <!-- Live Clock (12 Hour Format) -->
+        <div class="card clock-card">
+            <div class="card-tag" style="justify-content: center;">
+                <div class="status-dot"></div> 02 - CHRONOS
+            </div>
+            <div class="time-display" id="clock">00:00:00</div>
+            <div class="date-display" id="date">Day, Month 00, 0000</div>
+        </div>
+
+        <!-- Live System Stats -->
+        <div class="card stats-card">
+            <div class="card-tag">
+                <div class="status-dot"></div> 03 - SYSTEM DIAGNOSTICS
+            </div>
+
+            <div class="stat-row">
+                <span>OS</span>
+                <span style="color: var(--text-muted)">Ubuntu 26.04 LTS</span>
+            </div>
+
+            <div class="stat-row">
+                <span>EST_MEMORY</span>
+                <span id="sys-mem" style="color: var(--text-muted)">-- GB</span>
+            </div>
+            <div class="stat-bar-bg">
+                <div class="stat-bar-fill" id="mem-fill" style="width: 50%;"></div>
+            </div>
+
+            <div class="stat-row">
+                <span>POWER_CELL</span>
+                <span id="bat-level" style="color: var(--text-muted)">--%</span>
+            </div>
+            <div class="stat-bar-bg">
+                <div class="stat-bar-fill" id="bat-fill" style="width: 0%; background: var(--accent-success);"></div>
+            </div>
+        </div>
+
+        <!-- Local Weather (Live API) -->
+        <div class="card weather-card">
+            <div class="card-tag">
+                <div class="status-dot yellow"></div> 04 - LOCAL TELEMETRY
+            </div>
+            <div class="stat-row" style="margin-bottom: 0;">
+                <span style="color: var(--text-muted)">LOC // SURAT, IN</span>
+            </div>
+            <div class="weather-info">
+                <div class="weather-temp" id="w-temp">--°C</div>
+                <div class="weather-desc" id="w-desc">Fetching...</div>
+            </div>
+        </div>
+
+        <!-- Live GitHub Widget -->
+        <div class="card github-card">
+            <div class="card-tag">
+                <div class="status-dot" style="background: #ffffff; box-shadow: 0 0 8px #ffffff;"></div> 05 - GITHUB
+                METRICS
+            </div>
+            <div id="gh-profile">
+                <div style="font-family: 'JetBrains Mono'; font-size: 0.8rem; color: var(--text-muted);">INITIALIZING
+                    CONNECTION...</div>
+            </div>
+        </div>
+
+        <!-- Quick Links Modules -->
+        <div class="links-container">
+            <a href="https://duck.ai" target="_blank" class="link-module">
+                <div class="link-title">Duck AI</div>
+                <div class="link-desc">~ /ai/duck-assistant</div>
+            </a>
+            <a href="https://perplexity.ai" target="_blank" class="link-module">
+                <div class="link-title">Perplexity</div>
+                <div class="link-desc">~ /ai/research-engine</div>
+            </a>
+            <a href="https://gemini.google.com/app" target="_blank" class="link-module">
+                <div class="link-title">Gemini AI</div>
+                <div class="link-desc">~ /ai/gemini-advanced</div>
+            </a>
+            <a href="https://github.com/Sorathiya-Viral/" target="_blank" class="link-module">
+                <div class="link-title">GitHub</div>
+                <div class="link-desc">~ /dev/repositories</div>
+            </a>
+            <a href="http://localhost:5173/" target="_blank" class="link-module">
+                <div class="link-title">Quick Invoice</div>
+                <div class="link-desc">~ /local/port-5173</div>
+            </a>
+            <a href="https://htmlcolorcodes.com/" target="_blank" class="link-module">
+                <div class="link-title">Color Picker</div>
+                <div class="link-desc">~ /tools/design-color</div>
+            </a>
+            <a href="https://svgrepo.com/" target="_blank" class="link-module">
+                <div class="link-title">SVG Repo</div>
+                <div class="link-desc">~ /tools/vector-assets</div>
+            </a>
+            <a href="https://fonts.google.com/icons?icon.set=Material+Icons&icon.style=Rounded" target="_blank"
+                class="link-module">
+                <div class="link-title">Material Icons</div>
+                <div class="link-desc">~ /tools/ui-icons</div>
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // 1. Hostname Badge
+            const host = window.location.hostname || "localhost";
+            document.getElementById("host-badge").textContent = `[ HOST: ${host.toUpperCase()} ]`;
+
+            // 2. Real-Time Chronos (12-Hour AM/PM Clock)
+            const clockEl = document.getElementById("clock");
+            const dateEl = document.getElementById("date");
+
+            const updateTime = () => {
+                const now = new Date();
+                // 12-Hour format setting
+                clockEl.textContent = now.toLocaleTimeString('en-US', { hour12: true, hour: 'numeric', minute: '2-digit', second: '2-digit' });
+                dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: '2-digit', year: 'numeric' }).toUpperCase();
+            };
+            setInterval(updateTime, 1000);
+            updateTime();
+
+            // 3. System Diagnostics (Live Browser APIs)
+            // Estimate Memory (RAM)
+            const mem = navigator.deviceMemory;
+            if (mem) {
+                document.getElementById("sys-mem").textContent = `~${mem} GB`;
+                // Visualize 8GB as standard 100% cap for the bar visualization
+                const memPercent = Math.min((mem / 8) * 100, 100);
+                document.getElementById("mem-fill").style.width = `${memPercent}%`;
+            } else {
+                document.getElementById("sys-mem").textContent = "RESTRICTED";
+            }
+
+            // Battery Status
+            if ('getBattery' in navigator) {
+                navigator.getBattery().then(battery => {
+                    const updateBattery = () => {
+                        const level = Math.round(battery.level * 100);
+                        document.getElementById("bat-level").textContent = `${level}% ${battery.charging ? '⚡' : ''}`;
+                        document.getElementById("bat-fill").style.width = `${level}%`;
+                        // Change color based on status
+                        if (battery.charging) {
+                            document.getElementById("bat-fill").style.background = 'var(--accent-success)';
+                        } else if (level <= 20) {
+                            document.getElementById("bat-fill").style.background = 'var(--accent-danger)';
+                        } else {
+                            document.getElementById("bat-fill").style.background = 'var(--accent-secondary)';
+                        }
+                    };
+                    updateBattery();
+                    battery.addEventListener('levelchange', updateBattery);
+                    battery.addEventListener('chargingchange', updateBattery);
+                });
+            } else {
+                document.getElementById("bat-level").textContent = "AC_POWER";
+                document.getElementById("bat-fill").style.width = "100%";
+            }
+
+            // 4. Weather Fetch (Open-Meteo for Surat)
+            const fetchWeather = async () => {
+                try {
+                    const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=21.1702&longitude=72.8311&current_weather=true');
+                    const data = await res.json();
+                    if (data && data.current_weather) {
+                        document.getElementById("w-temp").textContent = `${Math.round(data.current_weather.temperature)}°C`;
+                        const code = data.current_weather.weathercode;
+                        let desc = "CLEAR_SKY";
+                        if (code > 0 && code <= 3) desc = "PARTLY_CLOUDY";
+                        if (code >= 45 && code <= 48) desc = "FOG_DETECTED";
+                        if (code >= 51 && code <= 67) desc = "PRECIPITATION";
+                        if (code >= 71 && code <= 77) desc = "SNOWFALL";
+                        if (code >= 80) desc = "STORMS_DETECTED";
+                        document.getElementById("w-desc").textContent = `STATUS: ${desc}`;
+                    }
+                } catch (error) {
+                    document.getElementById("w-temp").textContent = "ERR";
+                    document.getElementById("w-desc").textContent = "API_OFFLINE";
+                }
+            };
+            fetchWeather();
+            setInterval(fetchWeather, 1800000);
+
+            // 5. GitHub Live Widget
+            const fetchGitHub = async () => {
+                const ghContainer = document.getElementById("gh-profile");
+                try {
+                    const res = await fetch('https://api.github.com/users/Sorathiya-Viral');
+                    if (!res.ok) throw new Error("Network response was not ok");
+                    const data = await res.json();
+
+                    ghContainer.innerHTML = `
+            <div class="gh-user-info">
+              <img src="${data.avatar_url}" class="gh-avatar" alt="GH Avatar">
+              <div>
+                <div style="font-weight: 700; color: var(--text-main); line-height: 1.2;">${data.name || data.login}</div>
+                <a href="${data.html_url}" target="_blank" style="font-family: 'JetBrains Mono'; font-size: 0.75rem; color: var(--accent-primary); text-decoration: none;">@${data.login}</a>
+              </div>
+            </div>
+            <div class="gh-stats">
+              <div class="gh-stat-col">
+                <span class="gh-stat-label">REPOS</span>
+                <span class="gh-stat-value">${data.public_repos}</span>
+              </div>
+              <div class="gh-stat-col">
+                <span class="gh-stat-label">FOLLOWERS</span>
+                <span class="gh-stat-value">${data.followers}</span>
+              </div>
+              <div class="gh-stat-col">
+                <span class="gh-stat-label">FOLLOWING</span>
+                <span class="gh-stat-value">${data.following}</span>
+              </div>
+            </div>
+          `;
+                } catch (error) {
+                    ghContainer.innerHTML = `<span style="font-family: 'JetBrains Mono'; color: var(--accent-danger); font-size: 0.8rem;">ERR_CONNECTION_REFUSED</span>`;
+                }
+            };
+            fetchGitHub();
+
+        });
+    </script>
+</body>
+
+</html>

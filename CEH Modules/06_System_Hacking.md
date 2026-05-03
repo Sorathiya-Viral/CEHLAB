@@ -924,8 +924,124 @@
 
         + Rootkits
             - What are rootkits ?
+            
             - How they works ?
-            - Rootkits entry pointa
+                + System hooking
+                + Inline function hooking
+                + Direct kernel object manipulation (DKOM)
+            
+            - Rootkits comprises of ...
+                + backdoor programs
+                + DDoS programs
+                + Packet sniffer
+                + Log-wiping utilities
+                + IRC bots and much more
+            
+            - Rootkits entry points
             - Objectives of rootkits
+            
             - Types of rootkits
-                1. 
+                1. Hypervisor-level rootkits
+                2. Hardware/Firmware rootkits
+                3. Kernel-level rootkits
+                4. Boot-loader-level rootkits (bootkits)
+                5. Application-level/User-mode rootkits
+                6. Library-level rootkits
+                7. Memory rootkits
+            
+            - Popular rootkits
+                + FudModule Rootkit
+                + Fire Chili Rootkit
+                + CopperStealer
+                + Syslogk
+                + Stealthy Universal Rootkit
+                + Reptile Rootkit
+                + CosmicStrand
+            
+            - Detecting rootkits
+                + Integrity-based
+                + Signature-based
+                + Heuristic/Behaviour-based
+                + Runtime execution path profiling
+                + Cross-view-based
+                + Alternative trusted medium
+                + Analyzing memory dumps
+                + Virtualization-based analysis
+            
+            - Manual detection steps
+                + Steps to detect rootkits by examining the filesystem are as follows ...
+                    1. Run `dir /s /b /ah` and `dir /s b /a-h` inside the potentially infected OS and save the results.
+                    2. Boot into a clean USB, run `dir /s /b /ah` and `dir /s b /a-h` on same drive, and save the obtained results.
+                    3. Run the latest version of the `WinMerge` tool on the two sets of results to detect file hiding ghostware (i.e., invisible inside, but visible from the outside).
+
+                + Steps to detect rootkits by examining the registry are as follows ...
+                    1. Run `regedit.exe` from inside the potentially infected OSs.
+                    2. Export `HKEY_LOCAL_MACHINE\SOFTWARE` and `HKEY_LOCAL_MACHINE\SYSTEM` hives in text file format.
+                    3. Boot into a clean USB (such as WinPE).
+                    4. Run `regedit.exe`.
+                    5. Create a new key, such as `HKEY_LOCAL_MACHINE\Temp`.
+                    6. Load the registry hives named Software and System from the suspect OS. The default location will be `c:\windows\system32\config\software` and `c:\windows\system32\config\system`.
+                    7. Export these registry hives in text file format. (The registry hives are stored in binary format and Steps 6 and 7 convert the files to text.)
+                    8. Launch the WinMerge tool from the USB and compare the two sets of results to detect file-hiding malware (i.e., invisible inside, but visible from the outside).
+            
+            - How to defend against rootkits ?
+            - Anti-Rootkits
+                + GMER (http://www.gmer.net)
+                + Stinger (https://www.trellix.conm)
+                + Avast One (https://www.avast.com)
+                + TDSSKiller (https://usa.kaspersky.com)
+                + Malwarebytes Anti-Rootkit (https://www.malwarebytes.com)
+                + AVG Rootkit Scanner (https://www.avg.com)
+        
+        + NTFS data stream & ADS
+            
+            - How to create NTFS streams ?
+                1. Launch `c:\>notepad myfile.txt:lion.txt`, click `Yes` to create the new file, enter some data, and Save the file
+                2. Launch `c:\>notepad myfile.txt:tiger.txt`, click `Yes` to create the new file, enter some data, and Save the file
+                3. View the file size of `myfile.txt` (It should be zero)
+                
+                > Note: Notepad is a stream-compliant application. Youshould not use alternate streams to store critical information.
+            
+            - NTFS stream manipulation
+                1. Hide Trojan.exe inside Readme.txt as an ADS - `type C:\Trojan.exe > C:\Readme.txt:Trojan.exe`
+                2. Create a link (shortcut) that points to the ADS - `mklink C:\backdoor.exe C:\Readme.txt:Trojan.exe`
+                3. Execute the hidden payload via the link - `C:\>backdoor.exe`
+                4. Read the ADS with Notepad (example) - `notepad C:\Readme.txt:Trojan.exe`
+            
+            - How to defend against NTFS streams ?
+            - NTFS streams detectors
+                + Stream armor (https://securityxploded.com)
+                + Stream Detector (https://wwwnovirusthanks. org)
+                + GMER (http://www.gmer.net)
+                + ADS Scanner (https://www.pointstone.com)
+                + Streams (https://learn.microsoft.com)
+                + AlternateStreamView (https://www.nirsoft.net)
+        
+        + Steganography
+            - Steganography explained
+            - Classification of steganography
+                + Technical steganography
+                    1. Invisible ink
+                        - Applications of invisible ink are as follows ...
+                            + Espionage
+                            + Anti-counterfeiting
+                            + Property marking
+                            + Hand stamping for venue readmission
+                            + Identification marking in manufacturing
+                    2. Microdots
+                    3. Computer-based methods
+                        - Substitution techniques
+                        - Transform domain techniques
+                        - Spread spectrum techniques
+                        - Statistical techniques
+                        - Distortion techniques
+                        - Cover generation techniques
+                + Linguistic steganography
+                    1. Semagrams
+                        - Visual semagrams
+                        - Text semagrams
+                    2. Open codes
+                        - Jargon codes
+                        - Covered ciphers
+                            + Null ciphers
+                            + Grille ciphers
