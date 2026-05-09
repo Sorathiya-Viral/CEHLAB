@@ -7,15 +7,14 @@
     <link rel="icon" type="image/png" href="/favicon.png">
     <title>WORKSPACE // OS</title>
 
-    <!-- Fonts: Space Grotesk for headings, JetBrains Mono for gamified/terminal data -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&family=Space+Grotesk:wght@300..700&display=swap"
         rel="stylesheet">
 
     <style>
-        /* NORD THEME COLOR PALETTE */
+        /* NORD THEME */
         :root {
             --bg-base: #2e3440;
             --bg-surface: #3b4252;
@@ -27,15 +26,10 @@
             --text-dark: #81A1C1;
 
             --accent-primary: #88c0d0;
-            /* Frost Blue */
             --accent-secondary: #8fbcbb;
-            /* Frost Teal */
             --accent-success: #a3be8c;
-            /* Aurora Green */
             --accent-warning: #ebcb8b;
-            /* Aurora Yellow */
             --accent-danger: #bf616a;
-            /* Aurora Red */
         }
 
         * {
@@ -44,21 +38,25 @@
             padding: 0;
         }
 
+        /* Responsiveness - Horizontal Scroll below 1024px */
+        html {
+            overflow-x: auto;
+        }
+
         body {
             background-color: var(--bg-base);
             color: var(--text-main);
             font-family: 'Space Grotesk', sans-serif;
             min-height: 100vh;
+            min-width: 1024px;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 2rem;
-            /* Gamified Dot Matrix Background */
             background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
             background-size: 32px 32px;
         }
 
-        /* Container Layout */
         .dashboard {
             max-width: 1100px;
             width: 100%;
@@ -85,13 +83,12 @@
             box-shadow: 0 0 20px rgba(136, 192, 208, 0.05);
         }
 
-        /* Card Header Tags (Gamified look) */
         .card-tag {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Google Sans Code', monospace;
             font-size: 0.75rem;
             color: var(--text-dark);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.4px;
             margin-bottom: 1rem;
             display: flex;
             align-items: center;
@@ -121,9 +118,7 @@
             box-shadow: 0 0 8px var(--accent-danger);
         }
 
-        /* --- SPECIFIC GRID AREAS --- */
-
-        /* 1. Main Hero / Profile (Spans 8 columns) */
+        /* 01. Hero */
         .hero-card {
             grid-column: span 8;
             justify-content: center;
@@ -143,7 +138,7 @@
 
         .badge {
             display: inline-block;
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Google Sans Code', monospace;
             font-size: 0.75rem;
             padding: 4px 8px;
             border: 1px solid var(--accent-success);
@@ -153,7 +148,7 @@
             margin-top: 1rem;
         }
 
-        /* 2. Clock & Date (Spans 4 columns) */
+        /* 02. Digital Clock */
         .clock-card {
             grid-column: span 4;
             align-items: center;
@@ -162,81 +157,115 @@
         }
 
         .time-display {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 2.5rem;
-            font-weight: 700;
+            font-family: 'Space Grotesk', monospace;
+            font-size: 3rem;
+            font-weight: 600;
             color: var(--accent-primary);
-            letter-spacing: -2px;
+            letter-spacing: 3px;
         }
 
         .date-display {
             color: var(--text-muted);
             font-size: 0.9rem;
             margin-top: 0.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
-        /* 3. System Stats (Spans 4 columns) */
-        .stats-card {
+        /* 03. Gamified System Info HUD */
+        .sys-info-card {
             grid-column: span 4;
         }
 
-        .stat-row {
+        .sys-hud {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        .sys-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            margin-bottom: 0.8rem;
+            font-family: 'Google Sans Code', monospace;
+            font-size: 0.7rem;
         }
 
-        .stat-bar-bg {
-            width: 100%;
-            height: 6px;
-            background: var(--bg-surface);
-            border-radius: 3px;
-            margin-bottom: 1.2rem;
+        .sys-label {
+            color: var(--accent-secondary);
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        .sys-value {
+            color: var(--text-main);
+            text-align: right;
+            white-space: nowrap;
             overflow: hidden;
+            text-overflow: ellipsis;
+            padding-left: 1rem;
         }
 
-        .stat-bar-fill {
-            height: 100%;
-            background: var(--accent-secondary);
-            border-radius: 3px;
-            transition: width 0.5s ease;
+        .sys-divider {
+            border-bottom: 1px dashed var(--border-color);
+            margin: 0.2rem 0;
         }
 
-        /* 4. Weather Data (Spans 4 columns) */
-        .weather-card {
+        .text-success {
+            color: var(--accent-warning);
+        }
+
+        /* 04 & 05. Stacked Weather/GitHub */
+        .stacked-container {
             grid-column: span 4;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
         }
 
+        .stacked-card {
+            background: rgba(46, 52, 64, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: border-color 0.3s ease;
+        }
+
+        .stacked-card:hover {
+            border-color: var(--accent-primary);
+        }
+
+        /* Weather */
         .weather-info {
             display: flex;
             align-items: flex-end;
             gap: 1rem;
-            margin-top: 0.5rem;
+            margin-top: 0.2rem;
         }
 
         .weather-temp {
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             font-weight: 700;
             color: var(--text-main);
             line-height: 1;
         }
 
         .weather-desc {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Google Sans Code', monospace;
             color: var(--accent-warning);
-            font-size: 0.85rem;
-            padding-bottom: 4px;
+            font-size: 0.75rem;
+            padding-bottom: 2px;
         }
 
-        /* 5. GitHub Widget (Spans 4 columns) */
-        .github-card {
-            grid-column: span 4;
-        }
-
-        .gh-user-info {
+        /* GitHub */
+        .gh-header {
             display: flex;
             align-items: center;
             gap: 1rem;
@@ -246,42 +275,144 @@
         .gh-avatar {
             width: 48px;
             height: 48px;
-            border-radius: 8px;
-            border: 1px solid var(--accent-primary);
-            background: var(--bg-surface);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-primary);
         }
 
-        .gh-stats {
-            display: flex;
-            justify-content: space-between;
-            font-family: 'JetBrains Mono', monospace;
-            padding-top: 0.5rem;
-            border-top: 1px solid var(--border-color);
+        .gh-name {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 1rem;
+            line-height: 1.2;
         }
 
-        .gh-stat-col {
+        .gh-handle {
+            font-family: 'Google Sans Code', monospace;
+            font-size: 0.7rem;
+            color: var(--text-dark);
+            text-decoration: none;
+        }
+
+        .gh-matrix {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 0.8rem;
+        }
+
+        .gh-stat {
             display: flex;
             flex-direction: column;
-            align-items: center;
         }
 
         .gh-stat-label {
-            font-size: 0.65rem;
+            font-family: 'Google Sans Code', monospace;
+            font-size: 0.6rem;
             color: var(--text-dark);
-            margin-bottom: 0.2rem;
+            letter-spacing: 1px;
         }
 
         .gh-stat-value {
-            font-size: 1rem;
+            font-family: 'Google Sans Code', monospace;
+            font-size: 0.9rem;
             color: var(--text-main);
-            font-weight: 700;
+            font-weight: 600;
         }
 
-        /* 6. Modules / Links (Spans 12 columns) */
+        /* 06. Modern Analogue Clock */
+        .analog-card {
+            grid-column: span 4;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .clock-wrapper {
+            position: relative;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            background: var(--bg-surface);
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .clock-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+        }
+
+        .clock-number {
+            position: absolute;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-main);
+            transform: translate(-50%, -50%);
+        }
+
+        .clock-tick {
+            position: absolute;
+            background: var(--text-muted);
+            transform-origin: top center;
+            border-radius: 2px;
+        }
+
+        .clock-hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            border-radius: 4px;
+            z-index: 5;
+        }
+
+        .hour-hand {
+            width: 6px;
+            height: 48px;
+            background: var(--text-main);
+            margin-left: -3px;
+        }
+
+        .min-hand {
+            width: 4px;
+            height: 68px;
+            background: var(--text-muted);
+            margin-left: -2px;
+        }
+
+        /* Red Sweep Hand */
+        .sec-hand {
+            width: 2px;
+            height: 85px;
+            background: var(--accent-danger);
+            margin-left: -1px;
+            z-index: 10;
+            transform-origin: 50% 70px;
+            /* Pivot offset */
+            bottom: calc(50% - 15px);
+        }
+
+        .clock-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: var(--bg-surface);
+            border: 2px solid var(--text-main);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 15;
+        }
+
+        /* 07. Daily Resources */
         .links-container {
             grid-column: span 12;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 1rem;
         }
 
@@ -328,24 +459,9 @@
         }
 
         .link-desc {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Google Sans Code', monospace;
             font-size: 0.7rem;
             color: var(--text-dark);
-        }
-
-        /* Responsive */
-        @media (max-width: 900px) {
-            .dashboard {
-                grid-template-columns: repeat(8, 1fr);
-            }
-
-            .hero-card,
-            .clock-card,
-            .stats-card,
-            .weather-card,
-            .github-card {
-                grid-column: span 8;
-            }
         }
     </style>
 </head>
@@ -354,80 +470,105 @@
 
     <div class="dashboard">
 
-        <!-- Hero Section -->
         <div class="card hero-card">
             <div class="card-tag">
-                <div class="status-dot green"></div> 01 - ENVIRONMENT ACTIVE
+                <div class="status-dot green"></div>NORDIC APACHE WELCOME DASHBOARD - BY SORATHIYA VIRAL
             </div>
             <h1>Sorathiya Viral</h1>
             <p>Local Development Server & Workspace Directory.</p>
-            <div><span class="badge" id="host-badge">[ HOST: LOADING... ]</span></div>
+
+            <div style="display: flex; gap: 0.8rem; justify-content: start; flex-wrap: wrap; margin-top: 1rem;">
+                <span class="badge" id="host-badge">[ HOST: LOADING... ]</span>
+                <span class="badge" id="apache-badge"
+                    style="border-color: var(--accent-primary); color: var(--accent-primary); background: rgba(136, 192, 208, 0.1);">
+                    SERVER: INITIATING PING... </span>
+            </div>
         </div>
 
-        <!-- Live Clock (12 Hour Format) -->
         <div class="card clock-card">
-            <div class="card-tag" style="justify-content: center;">
-                <div class="status-dot"></div> 02 - CHRONOS
-            </div>
-            <div class="time-display" id="clock">00:00:00</div>
+            <div class="time-display" id="clock-digital">--:-- --</div>
             <div class="date-display" id="date">Day, Month 00, 0000</div>
         </div>
 
-        <!-- Live System Stats -->
-        <div class="card stats-card">
+        <div class="card sys-info-card">
             <div class="card-tag">
-                <div class="status-dot"></div> 03 - SYSTEM DIAGNOSTICS
+                <div class="status-dot green"></div>SYSTEM INFORMATION
             </div>
-
-            <div class="stat-row">
-                <span>OS</span>
-                <span style="color: var(--text-muted)">Ubuntu 26.04 LTS</span>
-            </div>
-
-            <div class="stat-row">
-                <span>EST_MEMORY</span>
-                <span id="sys-mem" style="color: var(--text-muted)">-- GB</span>
-            </div>
-            <div class="stat-bar-bg">
-                <div class="stat-bar-fill" id="mem-fill" style="width: 50%;"></div>
-            </div>
-
-            <div class="stat-row">
-                <span>POWER_CELL</span>
-                <span id="bat-level" style="color: var(--text-muted)">--%</span>
-            </div>
-            <div class="stat-bar-bg">
-                <div class="stat-bar-fill" id="bat-fill" style="width: 0%; background: var(--accent-success);"></div>
+            <div class="sys-hud">
+                <div class="sys-row"><span class="sys-label">SYNC</span><span class="sys-value text-success"
+                        id="sys-date">Fetching...</span></div>
+                <div class="sys-divider"></div>
+                <div class="sys-row"><span class="sys-label">HW</span><span class="sys-value">Lenovo IdeaPad Gaming
+                        3</span>
+                </div>
+                <div class="sys-row"><span class="sys-label">CPU</span><span class="sys-value">Ryzen™ 5 5600H ×
+                        12</span></div>
+                <div class="sys-row"><span class="sys-label">GPU</span><span class="sys-value">AMD Radeon™
+                        Graphics</span></div>
+                <div class="sys-row"><span class="sys-label">RAM</span><span class="sys-value">24.0 GiB</span></div>
+                <div class="sys-row"><span class="sys-label">DISK</span><span class="sys-value">1.0 TB</span></div>
+                <div class="sys-divider"></div>
+                <div class="sys-row"><span class="sys-label">OS</span><span class="sys-value">Ubuntu 24.04.4 LTS
+                        (64)</span>
+                </div>
+                <div class="sys-row"><span class="sys-label">GUI</span><span class="sys-value">GNOME 46</span></div>
+                <div class="sys-row"><span class="sys-label">KERN</span><span class="sys-value">Linux Generic</span>
+                </div>
+                <div class="sys-row"><span class="sys-label">FIRM</span><span class="sys-value">H3CN35WW(V2.05)</span>
+                </div>
             </div>
         </div>
 
-        <!-- Local Weather (Live API) -->
-        <div class="card weather-card">
-            <div class="card-tag">
-                <div class="status-dot yellow"></div> 04 - LOCAL TELEMETRY
+        <div class="stacked-container">
+
+            <div class="stacked-card">
+                <div class="card-tag" style="margin-bottom: 0.5rem;">
+                    <div class="status-dot green"></div>WEATHER
+                </div>
+                <!-- <div id="w-loc" style="font-family: 'Google Sans Code'; font-size: 0.7rem; color: var(--accent-secondary);">LOC
+          //
+          ACQUIRING...
+        </div> -->
+                <div class="weather-info">
+                    <div class="weather-temp" id="w-temp">--°C</div>
+                    <div>
+                        <div id="w-loc"
+                            style="font-family: 'Google Sans Code'; font-size: 0.7rem; color: var(--accent-secondary);padding-bottom:2px;">
+                            LOC
+                            //
+                            ACQUIRING...
+                        </div>
+                        <div class="weather-desc" id="w-desc">
+                            Fetching...
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="stat-row" style="margin-bottom: 0;">
-                <span style="color: var(--text-muted)">LOC // SURAT, IN</span>
+
+            <div class="stacked-card">
+                <div class="card-tag" style="margin-bottom: 0.8rem;">
+                    <div class="status-dot green"></div>GITHUB PROFILE
+                </div>
+                <div id="gh-profile">
+                    <div style="font-family: 'Google Sans Code'; font-size: 0.75rem; color: var(--text-muted);">
+                        INITIALIZING...
+                    </div>
+                </div>
             </div>
-            <div class="weather-info">
-                <div class="weather-temp" id="w-temp">--°C</div>
-                <div class="weather-desc" id="w-desc">Fetching...</div>
+
+        </div>
+
+        <div class="card analog-card">
+            <div class="clock-wrapper">
+                <div class="clock-face" id="clock-face">
+                </div>
+                <div class="clock-hand hour-hand" id="hour-hand"></div>
+                <div class="clock-hand min-hand" id="min-hand"></div>
+                <div class="clock-hand sec-hand" id="sec-hand"></div>
+                <div class="clock-center"></div>
             </div>
         </div>
 
-        <!-- Live GitHub Widget -->
-        <div class="card github-card">
-            <div class="card-tag">
-                <div class="status-dot" style="background: #ffffff; box-shadow: 0 0 8px #ffffff;"></div> 05 - GITHUB
-                METRICS
-            </div>
-            <div id="gh-profile">
-                <div style="font-family: 'JetBrains Mono'; font-size: 0.8rem; color: var(--text-muted);">INITIALIZING
-                    CONNECTION...</div>
-            </div>
-        </div>
-
-        <!-- Quick Links Modules -->
         <div class="links-container">
             <a href="https://duck.ai" target="_blank" class="link-module">
                 <div class="link-title">Duck AI</div>
@@ -441,13 +582,14 @@
                 <div class="link-title">Gemini AI</div>
                 <div class="link-desc">~ /ai/gemini-advanced</div>
             </a>
-            <a href="https://github.com/Sorathiya-Viral/" target="_blank" class="link-module">
-                <div class="link-title">GitHub</div>
-                <div class="link-desc">~ /dev/repositories</div>
-            </a>
             <a href="http://localhost:5173/" target="_blank" class="link-module">
                 <div class="link-title">Quick Invoice</div>
                 <div class="link-desc">~ /local/port-5173</div>
+            </a>
+
+            <a href="https://github.com/Sorathiya-Viral/" target="_blank" class="link-module">
+                <div class="link-title">GitHub</div>
+                <div class="link-desc">~ /dev/repositories</div>
             </a>
             <a href="https://htmlcolorcodes.com/" target="_blank" class="link-module">
                 <div class="link-title">Color Picker</div>
@@ -462,127 +604,203 @@
                 <div class="link-title">Material Icons</div>
                 <div class="link-desc">~ /tools/ui-icons</div>
             </a>
-        </div>
 
+            <a href="https://huggingface.co/" target="_blank" class="link-module">
+                <div class="link-title">Hugging Face</div>
+                <div class="link-desc">~ /ai/models-hub</div>
+            </a>
+            <a href="https://js.langchain.com/docs/get_started/introduction" target="_blank" class="link-module">
+                <div class="link-title">LangChain.js</div>
+                <div class="link-desc">~ /dev/ai-framework</div>
+            </a>
+            <a href="https://news.ycombinator.com/" target="_blank" class="link-module">
+                <div class="link-title">Hacker News</div>
+                <div class="link-desc">~ /news/y-combinator</div>
+            </a>
+            <a href="https://thehackernews.com/" target="_blank" class="link-module">
+                <div class="link-title">The Hacker News</div>
+                <div class="link-desc">~ /news/infosec</div>
+            </a>
+
+            <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank"
+                class="link-module">
+                <div class="link-title">OWASP LLM Sec</div>
+                <div class="link-desc">~ /sec/ai-threats</div>
+            </a>
+            <a href="https://attack.mitre.org/" target="_blank" class="link-module">
+                <div class="link-title">MITRE ATT&CK</div>
+                <div class="link-desc">~ /sec/threat-matrix</div>
+            </a>
+            <a href="https://gchq.github.io/CyberChef/" target="_blank" class="link-module">
+                <div class="link-title">CyberChef</div>
+                <div class="link-desc">~ /tools/data-ops</div>
+            </a>
+            <a href="https://regex101.com/" target="_blank" class="link-module">
+                <div class="link-title">Regex101</div>
+                <div class="link-desc">~ /tools/regex-engine</div>
+            </a>
+        </div>
     </div>
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
 
             // 1. Hostname Badge
-            const host = window.location.hostname || "localhost";
-            document.getElementById("host-badge").textContent = `[ HOST: ${host.toUpperCase()} ]`;
+            document.getElementById("host-badge").textContent = `HOST: ${(window.location.hostname || "localhost").toUpperCase()}`;
+            // --- APACHE SERVER HEADER FETCH ---
+            const fetchApacheVersion = async () => {
+                const apacheBadge = document.getElementById("apache-badge");
+                try {
+                    // We make a lightweight "HEAD" request to the current page just to read the headers
+                    const response = await fetch(window.location.href, { method: 'HEAD' });
+                    const serverHeader = response.headers.get('Server');
 
-            // 2. Real-Time Chronos (12-Hour AM/PM Clock)
-            const clockEl = document.getElementById("clock");
-            const dateEl = document.getElementById("date");
-
-            const updateTime = () => {
-                const now = new Date();
-                // 12-Hour format setting
-                clockEl.textContent = now.toLocaleTimeString('en-US', { hour12: true, hour: 'numeric', minute: '2-digit', second: '2-digit' });
-                dateEl.textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: '2-digit', year: 'numeric' }).toUpperCase();
+                    if (serverHeader) {
+                        // If Apache announces itself (e.g. "Apache/2.4.41 (Ubuntu)")
+                        apacheBadge.textContent = ` ${serverHeader.toUpperCase()} `;
+                    } else {
+                        // If server tokens are hidden for security
+                        apacheBadge.textContent = ` SERVER: APACHE (VERSION HIDDEN) `;
+                    }
+                } catch (error) {
+                    apacheBadge.textContent = ` SERVER: APACHE LOCALHOST `;
+                }
             };
-            setInterval(updateTime, 1000);
-            updateTime();
+            fetchApacheVersion();
 
-            // 3. System Diagnostics (Live Browser APIs)
-            // Estimate Memory (RAM)
-            const mem = navigator.deviceMemory;
-            if (mem) {
-                document.getElementById("sys-mem").textContent = `~${mem} GB`;
-                // Visualize 8GB as standard 100% cap for the bar visualization
-                const memPercent = Math.min((mem / 8) * 100, 100);
-                document.getElementById("mem-fill").style.width = `${memPercent}%`;
-            } else {
-                document.getElementById("sys-mem").textContent = "RESTRICTED";
-            }
+            // 2. Real-Time Setup (Fetch on load)
+            const now = new Date();
 
-            // Battery Status
-            if ('getBattery' in navigator) {
-                navigator.getBattery().then(battery => {
-                    const updateBattery = () => {
-                        const level = Math.round(battery.level * 100);
-                        document.getElementById("bat-level").textContent = `${level}% ${battery.charging ? '⚡' : ''}`;
-                        document.getElementById("bat-fill").style.width = `${level}%`;
-                        // Change color based on status
-                        if (battery.charging) {
-                            document.getElementById("bat-fill").style.background = 'var(--accent-success)';
-                        } else if (level <= 20) {
-                            document.getElementById("bat-fill").style.background = 'var(--accent-danger)';
-                        } else {
-                            document.getElementById("bat-fill").style.background = 'var(--accent-secondary)';
-                        }
-                    };
-                    updateBattery();
-                    battery.addEventListener('levelchange', updateBattery);
-                    battery.addEventListener('chargingchange', updateBattery);
-                });
-            } else {
-                document.getElementById("bat-level").textContent = "AC_POWER";
-                document.getElementById("bat-fill").style.width = "100%";
-            }
+            // System Date Sync for HUD
+            const syncDate = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+            document.getElementById("sys-date").textContent = syncDate;
 
-            // 4. Weather Fetch (Open-Meteo for Surat)
+            // Digital Clock Interval (No Seconds)
+            const clockDigital = document.getElementById("clock-digital");
+            const dateDisplay = document.getElementById("date");
+
+            const updateDigital = () => {
+                const d = new Date();
+                clockDigital.textContent = d.toLocaleTimeString('en-US', { hour12: true, hour: 'numeric', minute: '2-digit' });
+                dateDisplay.textContent = d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: '2-digit', year: 'numeric' });
+            };
+            setInterval(updateDigital, 1000); updateDigital();
+
+            // 4. Dynamic IP-Based Weather API
             const fetchWeather = async () => {
                 try {
-                    const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=21.1702&longitude=72.8311&current_weather=true');
-                    const data = await res.json();
-                    if (data && data.current_weather) {
-                        document.getElementById("w-temp").textContent = `${Math.round(data.current_weather.temperature)}°C`;
-                        const code = data.current_weather.weathercode;
+                    // Phase 1: Get location from IP (Using GeoJS - free, no API key)
+                    const geoRes = await fetch('https://get.geojs.io/v1/ip/geo.json');
+                    const geoData = await geoRes.json();
+
+                    const lat = geoData.latitude;
+                    const lon = geoData.longitude;
+                    const city = geoData.city.toUpperCase();
+                    const country = geoData.country_code.toUpperCase(); // e.g., IN, US, UK
+
+                    // Update the UI with the detected location
+                    const locTarget = document.getElementById("w-loc");
+                    if (locTarget) locTarget.textContent = `LOC // ${city}, ${country}`;
+
+                    // Phase 2: Fetch weather using dynamic coordinates
+                    const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+                    const weatherData = await weatherRes.json();
+
+                    if (weatherData && weatherData.current_weather) {
+                        document.getElementById("w-temp").textContent = `${Math.round(weatherData.current_weather.temperature)}°C`;
+                        const code = weatherData.current_weather.weathercode;
                         let desc = "CLEAR_SKY";
                         if (code > 0 && code <= 3) desc = "PARTLY_CLOUDY";
                         if (code >= 45 && code <= 48) desc = "FOG_DETECTED";
                         if (code >= 51 && code <= 67) desc = "PRECIPITATION";
                         if (code >= 71 && code <= 77) desc = "SNOWFALL";
-                        if (code >= 80) desc = "STORMS_DETECTED";
-                        document.getElementById("w-desc").textContent = `STATUS: ${desc}`;
+                        if (code >= 80) desc = "STORMS";
+                        document.getElementById("w-desc").textContent = `${desc}`;
                     }
-                } catch (error) {
-                    document.getElementById("w-temp").textContent = "ERR";
+                } catch (e) {
                     document.getElementById("w-desc").textContent = "API_OFFLINE";
+                    document.getElementById("w-loc").textContent = "LOC // UNKNOWN";
                 }
             };
             fetchWeather();
-            setInterval(fetchWeather, 1800000);
 
-            // 5. GitHub Live Widget
+            // 5. GitHub Minimal Matrix
             const fetchGitHub = async () => {
                 const ghContainer = document.getElementById("gh-profile");
                 try {
                     const res = await fetch('https://api.github.com/users/Sorathiya-Viral');
                     if (!res.ok) throw new Error("Network response was not ok");
                     const data = await res.json();
+                    const year = new Date(data.created_at).getFullYear();
 
                     ghContainer.innerHTML = `
-            <div class="gh-user-info">
-              <img src="${data.avatar_url}" class="gh-avatar" alt="GH Avatar">
+            <div class="gh-header">
+              <img src="${data.avatar_url}" class="gh-avatar" alt="Avatar">
               <div>
-                <div style="font-weight: 700; color: var(--text-main); line-height: 1.2;">${data.name || data.login}</div>
-                <a href="${data.html_url}" target="_blank" style="font-family: 'JetBrains Mono'; font-size: 0.75rem; color: var(--accent-primary); text-decoration: none;">@${data.login}</a>
+                <div class="gh-name">${data.name || data.login}</div>
+                <a href="${data.html_url}" target="_blank" class="gh-handle">@${data.login}</a>
               </div>
             </div>
-            <div class="gh-stats">
-              <div class="gh-stat-col">
-                <span class="gh-stat-label">REPOS</span>
-                <span class="gh-stat-value">${data.public_repos}</span>
-              </div>
-              <div class="gh-stat-col">
-                <span class="gh-stat-label">FOLLOWERS</span>
-                <span class="gh-stat-value">${data.followers}</span>
-              </div>
-              <div class="gh-stat-col">
-                <span class="gh-stat-label">FOLLOWING</span>
-                <span class="gh-stat-value">${data.following}</span>
-              </div>
+            <div class="gh-matrix">
+              <div class="gh-stat"><span class="gh-stat-label">REPOS</span><span class="gh-stat-value">${data.public_repos}</span></div>
+              <div class="gh-stat"><span class="gh-stat-label">GISTS</span><span class="gh-stat-value">${data.public_gists}</span></div>
+              <div class="gh-stat"><span class="gh-stat-label">FOLLOWS</span><span class="gh-stat-value">${data.followers}</span></div>
+              <div class="gh-stat"><span class="gh-stat-label">SINCE</span><span class="gh-stat-value">${year}</span></div>
             </div>
           `;
-                } catch (error) {
-                    ghContainer.innerHTML = `<span style="font-family: 'JetBrains Mono'; color: var(--accent-danger); font-size: 0.8rem;">ERR_CONNECTION_REFUSED</span>`;
-                }
+                } catch (error) { ghContainer.innerHTML = `<span style="font-family: 'Google Sans Code'; color: var(--accent-danger); font-size: 0.8rem;">ERR_CONN_REFUSED</span>`; }
             };
             fetchGitHub();
+
+            // 6. Modern Analogue Clock Drawer
+            const clockFace = document.getElementById("clock-face");
+            const radius = 68; // Adjusted inner radius to prevent overlaps!
+
+            for (let i = 0; i < 60; i++) {
+                const isHour = i % 5 === 0;
+                const tick = document.createElement("div");
+                tick.className = "clock-tick";
+                tick.style.width = isHour ? "2px" : "1px";
+                tick.style.height = isHour ? "8px" : "4px";
+                tick.style.left = "calc(50% - " + (isHour ? 1 : 0.5) + "px)";
+                tick.style.top = "6px";
+                tick.style.transform = `rotate(${i * 6}deg)`;
+                tick.style.transformOrigin = "50% 89px"; // Math: 190/2 = 95 - 6 = 89
+
+                // Add numbers for hours
+                if (isHour) {
+                    const num = document.createElement("div");
+                    const hourValue = i === 0 ? 12 : i / 5;
+                    num.className = "clock-number";
+                    num.textContent = hourValue;
+
+                    // Math to position numbers safely inside the ticks using the new radius
+                    const angle = (i * 6 - 90) * (Math.PI / 180);
+                    const x = 95 + radius * Math.cos(angle);
+                    const y = 95 + radius * Math.sin(angle);
+
+                    num.style.left = `${x}px`;
+                    num.style.top = `${y}px`;
+                    clockFace.appendChild(num);
+                }
+                clockFace.appendChild(tick);
+            }
+
+            const hHand = document.getElementById("hour-hand");
+            const mHand = document.getElementById("min-hand");
+            const sHand = document.getElementById("sec-hand");
+
+            const updateAnalog = () => {
+                const d = new Date();
+                const s = d.getSeconds();
+                const m = d.getMinutes();
+                const h = d.getHours();
+
+                sHand.style.transform = `rotate(${s * 6}deg)`;
+                mHand.style.transform = `rotate(${m * 6 + s * 0.1}deg)`;
+                hHand.style.transform = `rotate(${(h % 12) * 30 + m * 0.5}deg)`;
+            };
+            setInterval(updateAnalog, 1000); updateAnalog();
 
         });
     </script>

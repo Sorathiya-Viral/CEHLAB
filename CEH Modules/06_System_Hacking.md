@@ -1020,6 +1020,7 @@
         + Steganography
             - Steganography explained
             - Classification of steganography
+                
                 + Technical steganography
                     1. Invisible ink
                         - Applications of invisible ink are as follows ...
@@ -1036,6 +1037,7 @@
                         - Statistical techniques
                         - Distortion techniques
                         - Cover generation techniques
+                
                 + Linguistic steganography
                     1. Semagrams
                         - Visual semagrams
@@ -1045,3 +1047,91 @@
                         - Covered ciphers
                             + Null ciphers
                             + Grille ciphers
+            
+            - Types of steganography based on cover medium
+                
+                1. Image steganography
+                    + Techniques
+                        - Least-significant-bit insertion
+                        - Masking & Filtering
+                        - Algorithms & Transformation
+                            + Types of transformation in compression algorithms - Fast fourier, Discreat cosine, Wavelet transformation
+                    + Tools
+                        - OpenStego (https://www.openstego.com)
+                        - StegOnline (https://georgeom.net)
+                        - Coagula (https://www.abc.se)
+                        - SSuite Picsel (https://www.ssuitesoft.com)
+                        - CryptaPix (https://www.briggsoft.com)
+                
+                2. Document steganography
+                    + Tools
+                        - StegoStick (https://sourceforge.net)
+                        - StegJ (https://sourceforge.net)
+                        - Office XML (https://www.irongeek.com)
+                        - SNOW (https://darkside.com.au)
+                        - Data Stash (https://www.skyjuicesoftware.com)
+                
+                3. Folder steganography
+                    + Tools
+                        - GiliSoft File Lock Pro (https://www.gilisoft.com)
+                        - Folder Lock (https://www.newsoftwore's.net)
+                        - Hide Folders 5 (https://fspro.net)
+                        - InvisibleSecrets (https://www.east-tec.com)
+                        - QuickCrypto (http://www.quickcrypto.com)
+                
+                4. Video steganography
+                    + Tools
+                        - OmniHide Pro (https://omnihide.com)
+                        - RT Steganography (https://sourceforge net)
+                        - StegoStick (https://sourceforge.net)
+                        - OpenPuff (https://embeddedsw.net)
+                        - MSU StegoVideo (http://www.compression.ru)
+                
+                5. Audio steganography
+                    + Techniques / Methods
+                        - Echo data hiding
+                        - Spread spectrum method
+                            + Direct-sequence - DSSS
+                            + Frequency-hopping - FHSS
+                        - LSB coding
+                        - Tone insertion
+                        - Phase encoding
+                    + Tools
+                        - DeepSound (https//ipinsoft.net)
+                        - BitCrypt (http://bitcrypt.moshe-szweizer.com)
+                        - StegoStick (https://sourceforge.net)
+                        - MP3Stego (https://www.petitcolas.net)
+                        - QuickCrypto (http://www.quickcrypto.com)
+                        - spectrology (https://github.com)
+                
+                6. White space steganography
+                    + Tools
+                        - Snow - https://darkside.com.au
+                
+                7. Web steganography
+                8. Spam/Email steganography
+                    + Tools
+                        - Spam Mimic - https://www.spammimic.com
+                9. Natural text steganography
+                10. Hidden OS steganography
+                11. C++ source-code steganography
+                12. Compressed data steganography
+            
+            - Steganalysis
+                + Challenges
+                    - Suspect information stream may or may not have encoded hidden data
+                    - Efficient and accurate detection of hidden content within digital images is difficult
+                    - The message might have been encrypted before being inserted into a file or signal
+                    - Some of the suspect signals or files may have irrelevant data or noise encoded into them
+                + Methods / Attacks on steganography   
+                    | Method                        | Description                                                                                                                                   |
+                    |-------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+                    | Stego-only                    | Only the stego object is available for analysis                                                                                               |
+                    | Known-stego                   | The attacker has access to the stego algorithm and both the cover medium and the stego-object                                                 |
+                    | Known-message                 | The attacker has access to the hidden message and the stego object                                                                            |
+                    | Known-cover                   | The attacker compares the stego-object and the cover medium to identify the hidden message                                                    |
+                    | Chosen-message                | The attack generates stego objects from a known message using specific steganography tools in order to identify the steganography algorithms  |
+                    | Chosen-stego                  | The attacker has access to the stego-object and the stego algorithm                                                                           |
+                    | Chi-square                    | The attacker performs probability analysis to test whether the stego object and original data are the same or not                             |
+                    | Distinguishing Statistical    | The attacker analyzes the embedding algorithm to detect distinguishing statistical changes along with the length of the embedded data         |
+                    | Blind Classifier              | A blind detector is fed original or unmodified data to learn the resemblance of original data from multiple possibilities                     |
