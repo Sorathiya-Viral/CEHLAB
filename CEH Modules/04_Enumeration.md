@@ -15,7 +15,6 @@
         + Extract network resources & topology using SNMP
     
     - Services and ports to enumerate
-        
         + TCP/UDP 53    - DNS Zone transfer
         + TCP/UDP 135   - Microsoft RPC endpoint mapper
         + UDP 137       - NetBIOS name service

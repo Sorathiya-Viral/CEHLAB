@@ -859,44 +859,36 @@
             - What does spyware do ?
             
             - Types of spywares
-                
                 1. Desktop spyware
                     + CurrentWare
                     + FlexiSPY
                     + NetVizor
                     + SoftActivity Monitor
                     + SoftActivity TS Monitor
-                
                 2. Email spyware
                 3. Internet spyware
                 4. Child-Monitoring spyware
                 5. Screen-Capturing spyware
-                
                 6. USB spyware
                     + USB Monitor
                     + USBDeview
                     + Advanced USB Port Monitor
                     + Free USB Analyzer
-                
                 7. Audio spyware
                     + TheOneSpy
                     + Snooper
-                
                 8. Video spyware
                     + iSpy
                     + Perfect IP Camera Viewer
                     + Optiview VMS
                     + Eyeline Video Surveillance Software
-                
                 9. Print spyware
-                
                 10. Telephone/Cellphone spyware
                     + mSpy
                     + XNSPY
                     + iKeyMonitor
                     + ONESPY
                     + Highster mobile
-                
                 11. GPS spyware
                     + SPYERA
                     + Snoopza
@@ -923,6 +915,7 @@
     - Hiding files
 
         + Rootkits
+
             - What are rootkits ?
             
             - How they works ?
@@ -1009,6 +1002,7 @@
                 4. Read the ADS with Notepad (example) - `notepad C:\Readme.txt:Trojan.exe`
             
             - How to defend against NTFS streams ?
+            
             - NTFS streams detectors
                 + Stream armor (https://securityxploded.com)
                 + Stream Detector (https://wwwnovirusthanks. org)
@@ -1018,7 +1012,9 @@
                 + AlternateStreamView (https://www.nirsoft.net)
         
         + Steganography
+            
             - Steganography explained
+            
             - Classification of steganography
                 
                 + Technical steganography
@@ -1108,22 +1104,34 @@
                     + Tools
                         - Snow - https://darkside.com.au
                 
-                7. Web steganography
                 8. Spam/Email steganography
                     + Tools
                         - Spam Mimic - https://www.spammimic.com
-                9. Natural text steganography
-                10. Hidden OS steganography
-                11. C++ source-code steganography
-                12. Compressed data steganography
+                
+                8. Others types
+                    + Natural text steganography
+                    + Hidden OS steganography
+                    + C++ source-code steganography
+                    + Compressed data steganography
+                    + Web steganography
             
             - Steganalysis
-                + Challenges
-                    - Suspect information stream may or may not have encoded hidden data
-                    - Efficient and accurate detection of hidden content within digital images is difficult
-                    - The message might have been encrypted before being inserted into a file or signal
-                    - Some of the suspect signals or files may have irrelevant data or noise encoded into them
-                + Methods / Attacks on steganography   
+                
+                + Challenges of steganalysis
+
+                + steganography terms
+                    - Cover-medium      : The original, unmodified carrier (image, audio, video, text) chosen to hide data
+                    - Stego-medium      : The carrier after data has been embedded (i.e., the modified medium that carries the secret)
+                    - Stego-object      : The file or object instance that contains hidden data — essentially the stego-medium as a discrete object (e.g., stego.png)
+                    - Stego-cover       : The specific cover-medium that has been turned into a stego-object (cover → stego-cover after embedding); term often used interchangeably with stego-medium/stego-object.
+                    - Stego-algorithms  : The embedding and extraction methods used to hide/recover data (examples: LSB, DCT-based, spread-spectrum, transform-domain, adaptive schemes).
+
+                    > Notes : cover-medium = the innocent original
+                    >         stego-medium/stego-object/stego-cover refer to the modified carrier containing the secret
+                    >         stego-algorithms are the methods that perform the conversion
+                
+                + Methods / Attacks on steganography
+                    
                     | Method                        | Description                                                                                                                                   |
                     |-------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
                     | Stego-only                    | Only the stego object is available for analysis                                                                                               |
@@ -1135,3 +1143,33 @@
                     | Chi-square                    | The attacker performs probability analysis to test whether the stego object and original data are the same or not                             |
                     | Distinguishing Statistical    | The attacker analyzes the embedding algorithm to detect distinguishing statistical changes along with the length of the embedded data         |
                     | Blind Classifier              | A blind detector is fed original or unmodified data to learn the resemblance of original data from multiple possibilities                     |
+                
+                + Detecting steganography based on file types - Text, Image, Audio, Video
+            
+            - Steganography detection tools
+                + zsteg (https://github.com)
+                + StegoVeritas (https://github.com)
+                + Stegextract (https://github.com)
+                + StegoHunt™ MP (https://www.wetstonetech.com)
+                + Steganography Studio (https://stegstudio.sourceforge.net)
+                + Virtual Steganographic Laboratory (VSL) (https://vsl.sourceforge.net)
+    
+    - Maintaining persistence
+        
+        + Maintaining persistence using windows sticky keys
+        + Maintaining persistence by abusing boot or logon autostart execution
+            - Methods
+                1. Executing logon autostart - Registry run keys
+                    + Enumerating assign permissions using WinPEAS
+                2. Executing logon autostart - Startup folder
+                    + Abusing startup folder using `icacls` - `icacls "C:\ProgramData\Microsoft\Windows\StartMenu\Programs\Startup"`
+                    + Using accesschk.exe (part of Sysinternals) for identifying permissions - `accesschk.exe /accepteula "C:\ ProgramData\Microsoft\Windows\StartMenu\Programs\startup"`
+        + Maintaining domain dominance through different paths
+            - Techniques
+                1. Remote code execution
+                2. Abusing the Data Protection API (DPAPI)
+                3. Malicious replication
+                4. Skeleton key attack
+                5. Golden ticket attack
+                6. Silver ticket attack
+                        
