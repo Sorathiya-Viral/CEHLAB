@@ -31,7 +31,9 @@
                 
                 + Trojans / Spyware / Keyloggers
                 + Hash injection attacks
-                + Pass-the-hash (PtH) attacks
+                + Pass-the-hash (PtH) attack (credential theft & use) - `Mimikatz`
+                    + Overpass-the-hash (OPtH) attack
+                    + Pass-the-ticket attach
                 
                 + LLMNR/NBT-NS poisoning using responder
                     - Detection tools - Vindicate, Respounder, Got-responded
@@ -993,7 +995,7 @@
                 2. Launch `c:\>notepad myfile.txt:tiger.txt`, click `Yes` to create the new file, enter some data, and Save the file
                 3. View the file size of `myfile.txt` (It should be zero)
                 
-                > Note: Notepad is a stream-compliant application. Youshould not use alternate streams to store critical information.
+                > Note: Notepad is a stream-compliant application. You should not use alternate streams to store critical information.
             
             - NTFS stream manipulation
                 1. Hide Trojan.exe inside Readme.txt as an ADS - `type C:\Trojan.exe > C:\Readme.txt:Trojan.exe`
@@ -1172,4 +1174,81 @@
                 4. Skeleton key attack
                 5. Golden ticket attack
                 6. Silver ticket attack
-                        
+
+        + Maintaining domain persistence through AdminSDHolder
+        + Maintaining persistence through WMI Event Subscription
+            - Important directories
+                + WMI Repository File - `C:\Windows\System32\wbem\Repository\OBJECTS.DAT`
+                + WMI Activity Logs / Event Log - `Microsoft-Windows-WMI-Activity/Operational`
+                + Sysmon Logs / Event Log - `Microsoft-Windows-Sysmon/Operational`
+            - Techniques
+                1. Using command prompt - `wmic`
+                2. Using WMI-Persistence Module
+                3. Using PowerLurk - GitHub
+        
+
+        + Linux Post-Exploitation
+
+            - Information-Gathering Commands
+                | Command                                           | Description                                                             |
+                | :-------------------------------------------------| :---------------------------------------------------------------------- |
+                | `ps -ef`                                          | Displays the current process along with its process ID (PID)            |
+                | `mount`                                           | Attaches a file system to the directory tree structure                  |
+                | `route -n`                                        | Displays host/network names in numeric form                             |
+                | `/sbin/ifconfig -a`                               | Displays network configuration details                                  |
+                | `cat /etc/crontab`                                | Displays running cron jobs                                              |
+                | `ls -la /etc/cron.d`                              | Displays the software package used for the specified cron job           |
+                | `cat /etc/exports`                                | Displays directories that can be exported to NFS clients                |
+                | `cat /etc/redhat* /etc/debian* /etc/*release`     | Displays the OS version details                                         |
+                | `ls /etc/rc*`                                     | Lists bootup services                                                   |
+                | `egrep -e '/bin/(ba)?sh' /etc/passwd`             | Displays all the users who have shell access                            |
+                | `cat ~/.ssh/`                                     | Displays SSH relationships and login details                            |
+
+            - File-System Commands
+                | Command                                                                                   | Description                                           |
+                | :-----------------------------------------------------------------------------------------| :-----------------------------------------------------|
+                | `find / -perm -3000 -ls 2> /dev/null`                                                     | Discovers SUID-executable binaries                    |
+                | `find / -path /sys -prune -o -path /proc -prune -o -type f -perm -o=w -ls 2> /dev/null`   | Discovers world-writable files                        |
+                | `chmod o-w file`                                                                          | Disables write access to a file                       |
+                | `find / -path /sys -prune -o -path /proc -prune -o -type d -perm -o=w -ls 2> /dev/null`   | Discovers world-writable directories                  |
+                | `find / -name "*.txt" -ls 2> /dev/null`                                                   | Discovers .txt files on the system                    |
+                | `sudo -l`                                                                                 | Displays the list of permitted and forbidden commands |
+                | `openssl s_client -connect <hostname>:<port> -showcerts`                                  | Displays all certificates' details                    |
+                | `keytool -list -v -keystore keystore.jks`                                                 | Displays contents of keystore files and alias names   |
+
+        + Windows Post-Exploitation
+            
+            - File-System Commands
+                | Command                       | Description                                             |
+                | :-----------------------------| :-------------------------------------------------------|
+                | `dir /a:h`                    | Retrieves the directory names with hidden attributes    |
+                | `findstr /E ".txt" > txt.txt` | Retrieves all the text files                            |
+                | `findstr /E ".log" > log.txt` | Retrieves all the log files                             |
+                | `findstr /E ".doc" > doc.txt` | Retrieves all the document files                        |
+
+            - WMIC Commands
+                | Command                                               | Description                                    |
+                | :---------------------------------------------------- | :--------------------------------------------- |
+                | `wmic os where Primary='TRUE' reboot`                 | Reboots Windows                                |
+                | `wmic /node:"" product get name,version,vendor`       | Displays the details of the installed software |
+                | `wmic cpu get`                                        | Retrieves the processor's details              |
+                | `wmic useraccount get name,sid`                       | Retrieves login names and their SIDs           |
+
+            - Service Commands
+                | Command                                                                         | Description                                                   |
+                | :------------------------------------------------------------------------------ | :-------------------------------------------------------------|
+                | `sc queryex type=service state=all`                                             | Lists all the available services                              |
+                | `sc queryex type=service state=all \| find /i "Name of the service: myService"` | Lists details about the specified service                     |
+                | `net start or stop`                                                             | Starts/stops a network service                                |
+                | `netsh firewall show state`                                                     | Displays the current firewall state                           |
+                | `netsh firewall show config`                                                    | Displays firewall settings                                    |
+                | `netsh advfirewall set currentprofile state off`                                | Turns off the firewall service for the current profile        |
+                | `netsh advfirewall set allprofiles state off`                                   | Turns off the firewall service for all profiles               |
+
+            - Remote Execution Commands
+                | Command                                                                                                         | Description                                                                       |
+                | :-------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------|
+                | `wmic /node:<IP address> /user:administrator /password:$PASSWORD bios get serialnumber`                         | Retrieves the PC's serial number                                                  |
+                | `taskkill.exe /S <IP address> /U domain\username /F /FI "eset"`                                                 | Terminates services associated with eset                                          |
+                | `tasklist.exe /S <IP address> /U domain\username`                                                               | Defines the user context to execute commands                                      |
+                | `tasklist.exe /S <IP address> /U domain\username /FI "USERNAME eq AUTHORITY\SYSTEM" /FI "STATUS eq running"`    | Retrieves all the processes running on the system that are not actually "SYSTEM"  |
