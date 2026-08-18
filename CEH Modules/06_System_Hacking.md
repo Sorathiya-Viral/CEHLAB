@@ -732,7 +732,25 @@
     - Domain escalation
     
     - Privilege escalation by abusing active directory certificate services (ADCS)
-    
+        + Working of Active Directory Request-Reponse
+            - AS & TGT = Authentication server & Ticket Granting Ticket
+                1. AS-REQ   = User password > Hash > Encrypt request using that hash > Send to AS
+                2. AS-Auth  = Look for user hash in NTDS.dit > decrypt request using it > Check > Verified
+                3. AS-RES   = Encrypt response data using krbtgt account hash {TGT} + Encrypt session key data with user's password hash > Send
+                4. AS-RECV  = Hold response in LSASS memory > will sent to TGS
+            - TGS = Ticket Granting Service / Ticket Granting Server
+                1. TGS-REQ  = TGT sent to TGS > Verify
+                2. TGS-RES  = Encrypt service ticket with specific service machine password hash > Send
+                3. SRV-REQ  = Send request to specific service with TGS-RES ticket > Verify with own machine password hash > Grant Access
+
+        + Attack Terminologies
+            - Pre-Authentication off    = AS-REP Roasting
+            - Service Ticket Request    = Kerberoasting
+            - KRBTGT Account            = Golden Ticket Attack
+            - Service Account           = Silver Ticket Attack
+            - LSASS Memory              = Pass-the-Hash Attack
+
+
     - Other privilege escalation techniques
         + Access token manipulation
         + Parent PID spoofing
@@ -1225,30 +1243,241 @@
                 | `findstr /E ".txt" > txt.txt` | Retrieves all the text files                            |
                 | `findstr /E ".log" > log.txt` | Retrieves all the log files                             |
                 | `findstr /E ".doc" > doc.txt` | Retrieves all the document files                        |
+            
+            - Hash Computing Commands
+                | Command                             | Description                        |
+                | :---------------------------------- | :--------------------------------- |
+                | `Get-FileHash <file-name> -a md5`   | Generates MD5 hashes               |
+                | `Get-FileHash <file-name> -a sha1`  | Generates SHA-1 hashes             |
+                | `Get-FileHash <file-name>`          | Retrieves SHA-256 hashes by default|
+
+            - Registry Commands
+                | Command                                                                                                                   | Description                                                                                                                                               |
+                | :------------------------------------------------------------------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
+                | `reg query HKEY_LOCAL_MACHINE/f credential /t REG_SZ /s > hklm_password.txt`                                              | Detects the registry hives for the value “credential”                                                                                                     |
+                | `reg query HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated > reg_always.txt`    | Checks whether any package is installed with elevated privileges. If value is "1", the installer uses elevated privileges for installing applications.    |
+                | `reg query HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Uninstall >> ListofInstalledPrograms.txt`         | Provides a list of all programs to query a registry                                                                                                       |
+
+            - Scheduler Commands
+                | Command                                       | Description                                   |
+                | :-------------------------------------------- | :-------------------------------------------- |
+                | `schtasks /query /fo LIST /v > schtasks.txt`  | Retrieves the scheduled task list             |
+                | `tasklist /SVC > tasklist.txt`                | Retrieves all currently active processes      |
 
             - WMIC Commands
-                | Command                                               | Description                                    |
-                | :---------------------------------------------------- | :--------------------------------------------- |
-                | `wmic os where Primary='TRUE' reboot`                 | Reboots Windows                                |
-                | `wmic /node:"" product get name,version,vendor`       | Displays the details of the installed software |
-                | `wmic cpu get`                                        | Retrieves the processor's details              |
-                | `wmic useraccount get name,sid`                       | Retrieves login names and their SIDs           |
+                | Command                                                                   | Description                                                 |
+                | :------------------------------------------------------------------------ | :---------------------------------------------------------- |
+                | `wmic os where Primary='TRUE' reboot`                                     | Reboots Windows                                             |
+                | `wmic service get name,displayname,pathname,startmode > wmic_service.txt` | Retrieves the service name, path of the executable, etc.    |
+                | `wmic /node:"" product get name,version,vendor`                           | Displays the details of the installed software              |
+                | `wmic cpu get`                                                            | Retrieves the processor's details                           |
+                | `wmic useraccount get name,sid`                                           | Retrieves login names and their SIDs                        |
+
+            - Net Commands
+                | Command                               | Description                                                       |
+                | :------------------------------------ | :---------------------------------------------------------------- |
+                | `net config rdr`                      | Shows domain connection details                                   |
+                | `net computer \\computername /add`    | Adds a computer to the domain                                     |
+                | `net view`                            | Displays the list of computers and networks devices in the domain |
+                | `net view \\host`                     | Displays the name of the host computer                            |
+                | `net share`                           | Helps manage shared resources with the appropriate parameters     |
+
+            - Network Commands
+                | Command                           | Description                                            |
+                | :-------------------------------- | :----------------------------------------------------- |
+                | `route print` or `netstat -r`     | Displays routing tables for the destination            |
+                | `arp -a`                          | Shows the ARP table for a specific IP address          |
+                | `ipconfig /all`                   | Displays IP configuration details                      |
+                | `getmac`                          | Retrieves the physical address                         |
 
             - Service Commands
-                | Command                                                                         | Description                                                   |
-                | :------------------------------------------------------------------------------ | :-------------------------------------------------------------|
-                | `sc queryex type=service state=all`                                             | Lists all the available services                              |
-                | `sc queryex type=service state=all \| find /i "Name of the service: myService"` | Lists details about the specified service                     |
-                | `net start or stop`                                                             | Starts/stops a network service                                |
-                | `netsh firewall show state`                                                     | Displays the current firewall state                           |
-                | `netsh firewall show config`                                                    | Displays firewall settings                                    |
-                | `netsh advfirewall set currentprofile state off`                                | Turns off the firewall service for the current profile        |
-                | `netsh advfirewall set allprofiles state off`                                   | Turns off the firewall service for all profiles               |
+                | Command                                                                           | Description                                            |
+                | :-------------------------------------------------------------------------------- | :----------------------------------------------------- |
+                | `sc queryex type=service state=all`                                               | Lists all the available services                       |
+                | `sc queryex type=service state=all \| find /i "Name of the service: myService"`   | Lists details about the specified service              |
+                | `net start or stop`                                                               | Starts/stops a network service                         |
+                | `netsh firewall show state`                                                       | Displays the current firewall state                    |
+                | `netsh firewall show config`                                                      | Displays firewall settings                             |
+                | `netsh advfirewall set currentprofile state off`                                  | Turns off the firewall service for the current profile |
+                | `netsh advfirewall set allprofiles state off`                                     | Turns off the firewall service for all profiles        |
 
             - Remote Execution Commands
-                | Command                                                                                                         | Description                                                                       |
-                | :-------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------|
-                | `wmic /node:<IP address> /user:administrator /password:$PASSWORD bios get serialnumber`                         | Retrieves the PC's serial number                                                  |
-                | `taskkill.exe /S <IP address> /U domain\username /F /FI "eset"`                                                 | Terminates services associated with eset                                          |
-                | `tasklist.exe /S <IP address> /U domain\username`                                                               | Defines the user context to execute commands                                      |
-                | `tasklist.exe /S <IP address> /U domain\username /FI "USERNAME eq AUTHORITY\SYSTEM" /FI "STATUS eq running"`    | Retrieves all the processes running on the system that are not actually "SYSTEM"  |
+                | Command                                                                                                           | Description                                                                       |
+                | :---------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------- |
+                | `wmic /node:<IP address> /user:administrator /password:$PASSWORD bios get serialnumber`                           | Retrieves the PC's serial number                                                  |
+                | `taskkill.exe /S <IP address> /U domain\username /FI "eset"`                                                      | Terminates services associated with eset                                          |
+                | `tasklist.exe /S <IP address> /U domain\username`                                                                 | Defines the user context to execute commands                                      |
+                | `tasklist.exe /S <IP address> /U domain\username /FI "USERNAME eq NT AUTHORITY\SYSTEM" /FI "STATUS eq running"`   | Retrieves all the processes running on the system that are not actually "SYSTEM"  |
+
+            - Sysinternals Commands
+                | Command                                     | Description                                                    |
+                | :------------------------------------------ | :------------------------------------------------------------- |
+                | `psexec -i \\<RemoteSystem> cmd`            | Establishes an interactive CMD with a remote system            |
+                | `psexec -i \\<RemoteSystem> -c file.exe`    | Copies file.txt from the local machine to a remote computer    |
+                | `psexec -i -d -s c:\windows\regedit.exe`    | Retrieves the contents of security keys and SAM                |
+                | `psexec -i \\<RemoteSystem> ipconfig /all`  | Displays a remote system's network information                 |
+
+            - Authenticated WMI Exec via PowerShell
+                | Commands                                                    | Description                             |
+                | :---------------------------------------------------------- | :-------------------------------------- |
+                | `msf > use exploit/windows/local/ps_wmi_exec`               | Launches a suitable local exploit       |
+                | `msf exploit(windows/local/ps_wmi_exec) > show targets`     | Displays the list of targets            |
+                | `msf exploit(windows/local/ps_wmi_exec) > show options`     | Displays all the available options      |
+                | `msf exploit(windows/local/ps_wmi_exec) > show payloads`    | Displays possible payloads              |
+                | `msf exploit(windows/local/ps_wmi_exec) > show evasion`     | Displays suitable evasion options       |
+        
+        + How to defend against persistence attacks ?
+
+
+4. Clearing Logs
+
+    - Covering tracks
+        + Helpers
+            - SECEVENT.EVT (security)   : Failed logins, accessing files without privileges
+            - SYSEVENT.EVT (system)     : Driver failure, things not operating correctly
+            - APPEVENT.EVT (applications)
+        + Techniques
+            - Disabling Auditing
+                + Auditpol
+                    - Enable    : `C:\>auditpol /set /category:"system","account logon" /success:enable /failure:enable`
+                    - Disable   : `C:\>auditpol /set /category:"system","account logon" /success:disable /failure:disable`
+                    - Current   : `auditpol /get /category:*`
+            - Clearing Logs
+                + Tools & Utilities
+                    - Clear_Event_Viewer_Logs.bat - https://www.tenforums.com
+                    - `clearev` meterpreter command
+                    - `Clear-EventLog` powershell command
+                    - `wevtutil` utility
+                + Manually clearing event logs
+                    - Windows   : `Start > Control Ranel > System and Security > Windows Tools > Event Viewer`
+                    - Linux     : `/var/log`
+            - Clearing Online Tracks
+                + Use private browsing
+                + Clear data in the password manager
+                + Delete history in the address field
+                + Delete saved sessions
+                + Disable stored history
+                + Delete user JavaScript
+                + Delete private data
+                + Set up multiple users
+                + Clear cookies on exit
+                + Remove Most Recently Used (MRU)
+                + Clear cache on exit
+                + Clear toolbar data from browsers
+                + Delete downloads
+                + Turn off AutoComplete
+                + Disable password manager
+                + Via privacy settings
+                    - Start > Settings > Personalization > Start from the left pane > turn off both "Show most used apps" and "Show recently opened items in Start, Jump Lists, and File Explorer"
+                + Via windows registry
+                    - HKEY_LOCAL_MACHINE\sOFTWARE\Microsoft\Windows\CurrentVersion\Explorer > remove the key `RecentDocs` & delete all the values except "(Default)'
+
+            - Covering BASH Shell Tracks
+                + Disabling history : `export HISTSIZE=0`
+                + Clearing history  : `history -c / -w`
+                + Clearing user's complete history  : `cat /dev/null > ~/.bash_history && history -c && exit`
+                + Shredding history : `shred ~/.bash_history` , `shred ~/.bash_history && cat /dev/null > ~/.bash_history && history -c && exit`
+
+            - Manipulating Logs
+            - Covering Tracks on the Network
+                + Using reverse HTTP shells
+                + Using reverse ICMP tunnels
+                + Using DNS tunneling
+                + Using TCP parameters
+                    - IP identification field
+                    - TCP acknowledgement number
+                    - TCP initial sequence number
+                
+            - Covering Tracks on the Os
+                + File-systems
+                    | File system           	        | Used in (typical)                     | OS Support (high level)                              	| Uniqueness (what it’s “known for”)            | Notable Features                                          	        | Security Features (examples)                                  	                                | Legacy / Modern / Advanced / Future   |
+                    |---------------------------------- |-------------------------------------- |------------------------------------------------------ |---------------------------------------------- |---------------------------------------------------------------------- |-------------------------------------------------------------------------------------------------- |-------------------------------------- |
+                    | **FAT12**             	        | Very old floppies/embedded            | Broad, basic                                        	| Minimal/simple design                         | Simple FAT table                                      	            | Weak/none (no permissions)                                   	                                    | **Legacy**                            |
+                    | **FAT16**             	        | Older removable media, DOS-era        | Broad                                                	| Still “FAT-family” simplicity                 | Simple; older constraints                              	            | Weak/none                                                 	                                    | **Legacy**                            |
+                    | **FAT32**             	        | USB sticks, SD cards (common)         | Very broad                                          	| Huge compatibility                            | Widely readable/writable; ubiquitous                   	            | Weak/none                                                 	                                    | **Legacy (still common)**             |
+                    | **exFAT**             	        | Modern USB/SD, removable media        | Broad (varies by OS version)                        	| Better for flash than FAT32                   | Handles large files; fewer FAT limits                 	            | Weak/none at FS layer (may rely on device/OS protection)       	                                | **Modern (portable)**                 |
+                    | **NTFS**              	        | Windows internal/external drives      | Windows (native); others via drivers               	| Windows primary FS                            | Journaling, ACLs, quotas, compression                  	            | **ACLs**, EFS (older), support for disk encryption via OS (e.g., BitLocker)                       | **Modern**                            |
+                    | **ReFS**              	        | Windows Server / resilient storage    | Windows Server (native)                             	| “Resilience-first” sibling to NTFS            | Integrity-focused (checks), scalability               	            | Encryption is typically via OS/storage stack; permissions model differs from NTFS                 | **Modern (server)**                   |
+                    | **HFS+**              	        | Older macOS                           | macOS native; limited elsewhere                    	| Apple legacy disk layout                      | Journaling (optional), long-standing on Macs          	            | Standard macOS permissions model; disk encryption typically via macOS stack                       | **Legacy**                            |
+                    | **APFS**              	        | Modern Apple internal SSDs + iOS      | Apple OSes native; limited elsewhere              	| Copy-on-write, snapshot-friendly              | Snapshots, cloning, space sharing, strong integrity  	                | Per-file encryption (device key model), secure erase behaviors                                    | **Modern**                            |
+                    | **ext2**              	        | Older Linux                           | Linux                                               	| Simple ext design                             | No journaling                                          	            | UNIX perms; no native strong encryption                     	                                    | **Legacy**                            |
+                    | **ext3**              	        | Older Linux with journaling           | Linux                                               	| Journaling added                              | Journaling; mature                                      	            | UNIX perms; no native strong encryption                     	                                    | **Legacy**                            |
+                    | **ext4**              	        | Most mainstream Linux disks           | Linux                                               	| Performance + journaling evolution            | Journaling, extents, large files                        	            | UNIX perms; **fscrypt** support (encryption at FS level) in many setups                           | **Modern**                            |
+                    | **XFS**               	        | Enterprise Linux                      | Linux                                               	| Scales extremely well                         | High throughput; very robust journaling               	            | UNIX perms; encryption usually via layers (LUKS) or FS-layer features depending on distro/kernels | **Modern (enterprise)**               |
+                    | **Btrfs**             	        | Feature-rich Linux storage            | Linux                                               	| Copy-on-write + rich features                 | Snapshots, subvolumes, checksums, send/receive, RAID-like concepts    | UNIX perms; encryption via **fscrypt** and/or other approaches depending on setup                 | **Advanced**                          |
+                    | **ZFS** *(OpenZFS)*  	            | Storage appliances, servers           | Native: Linux/BSD via OpenZFS; not default everywhere | End-to-end checksums + snapshots/replication  | Snapshots, clones, compression, RAID-like concepts    	            | ZFS dataset encryption (in supported versions/configs)    	                                    | **Advanced**                          |
+                    | **f2fs**              	        | Flash-friendly Linux (phones/SSDs)    | Linux                                               	| Designed for flash                            | Log-structured; good write behavior on flash           	            | UNIX perms; encryption often via LUKS or FS encryption support depending on kernel/tools          | **Advanced (flash-optimized)**        |
+                    | **JFFS2**             	        | Raw flash on embedded devices         | Embedded Linux                                     	| Wear/flash aware                              | Good for small NOR flash                                 	            | Limited at FS layer; encryption usually via other layers                                          | **Legacy/Embedded**                   |
+                    | **YAFFS2**            	        | NAND flash embedded                   | Embedded Linux                                     	| Successor in many embedded designs            | Designed for NAND characteristics                          	        | Limited at FS layer                                    	                                        | **Legacy/Embedded**                   |
+                    | **UBIFS**             	        | NAND flash embedded (UBI volumes)     | Embedded Linux                                     	| Works with UBI                                | Good for NAND + dynamic volumes                           	        | Limited at FS layer; encryption usually elsewhere         	                                    | **Modern/Embedded**                   |
+                    | **JFFS2/YAFFS2/UBIFS**            | Embedded flash systems                | Embedded Linux                                        | Flash-native tradeoffs                        | Mount-time overhead vs space efficiency varies                        | Usually depends on full system security stack                                                     | **Embedded (niche modern)**           |
+                    | **SquashFS**          	        | Read-only firmware/images             | Linux                                               	| Compressed read-only FS                       | Very space-efficient images                              	            | Security mostly via signatures/access controls (not rich FS crypto)                               | **Legacy/Modern (packaging)**         |
+                    | **CRAMFS**           	            | Older embedded read-only              | Linux                                               	| Very small footprint                          | Compressed RO FS                                        	            | Mostly none at FS layer                                  	                                        | **Legacy**                            |
+                    | **EROFS**             	        | Read-only rootfs/images               | Linux                                               	| Read-only oriented with modern improvements   | Fast access + efficient layout                           	            | Security via signatures/verified boot more than FS crypto                                         | **Modern (read-only images)**         |
+                    | **ISO 9660**          	        | CDs/DVDs read-only media              | Many OSes                                           	| Optical media standard                        | Standard directory/file layout                         	            | No native permissions/security                              	                                    | **Legacy (media)**                    |
+                    | **UDF**              	            | DVDs/BDs, optical media               | Many OSes                                           	| General optical standard                      | Supports disc recording formats                         	            | No native permissions/security                              	                                    | **Legacy (media)**                    |
+                    | **exFAT-in-embedded**             | SD/USB in devices                     | Device-dependent                                      | Portable flash-friendly choice                | Large-file support                                                    | Usually none at FS layer                                                                          | **Modern (embedded/portable)**        |
+                    | **FAT/exFAT variants (multi-os)** | Cross-device compatibility            | Broad                                                 | “Interoperability” is the goal                | Works everywhere                                                      | Minimal inherent security                                                                         | **Portable/legacy**                   |
+                    | **NFS (network FS)** 	            | Linux/enterprise shared storage       | Many OSes                                           	| Network file access                           | File sharing over NFS protocol                         	            | Security via Kerberos, TLS, firewalling (protocol-level)                                          | **Modern (network)**                  |
+                    | **SMB/CIFS**          	        | Windows + mixed environments          | Windows/Linux/macOS                                	| Primary file sharing in enterprises           | Authentication, shares                                   	            | Signing/encryption depends on config; uses OS security                                            | **Modern (network)**                  |
+                    | **CephFS**            	        | Distributed storage                   | Linux + clients                                     	| Distributed POSIX-like FS                     | Scales across clusters                                 	            | Auth + encryption options at cluster/network level     	                                        | **Advanced (distributed)**            |
+                    | **GlusterFS**                     | Distributed file serving              | Linux typically                                     	| Scale-out file sharing                        | Replication/striping-like features                    	            | Security via TLS/auth (varies by deployment)             	                                        | **Advanced (distributed)**            |
+                    | **Google Colossus / object FS**   | Large-scale storage platforms         | Platform-specific                                     | Object/different semantics                    | Often not “traditional disk FS”                                       | Security at service layer                                                                         | **Future-ish / platform-specific**    |
+                    | **Future: NVMe-oF + “server-centric” integrity FS stacks** | Storage architectures | Depends | Moves integrity/security toward storage fabric | Likely more encryption/integrity automation | Stronger end-to-end integrity + fabric encryption | **Future trend** |
+                    | **Future: stronger FS-layer encryption + verified snapshots** | Consumer + enterprise | Kernel/OS dependent | More default-secure storage | Snapshot/clone with cryptographic integrity | Expect wider default encryption + verifiable boot integration | **Future trend** |
+
+                + Windows
+                    - Hide files using ADS feature
+                    - Modifying time
+                + UNIX/LINUX
+                    - Add `.`
+                    - Modifying date and time
+            - Deleting Files 
+                + Deleting files using `Cipher.exe`
+                + Deleting windows activity history
+                + Deleting incognito history
+            - Disabling Windows Functionality
+                + Disable last access timestamp - `fsutil`
+                + Disable windows hibernation - `regedit.msc`,`powercfg.msc`
+                + Disable windows virtual memory {paging file}
+                + Disable system restore points
+                + Disable windows thumbnail cache - `gpedit.msc`
+                + Disable windows prefetch feature - `services.msc` > `SysMain (Superfetch)`
+
+            - Hiding Artifacts
+                + Hiding artifacts in windows
+                    - Hiding files and folders
+                    - Hiding users
+                    - Hiding users accounts
+                + Hiding artifacts in linux
+                    - Hiding files and folders
+                + Hiding artifacts in macos
+                    - Hiding files and folders
+
+    - Anti-forensics for covering tracks
+        + Techniques
+            - Data/File deletion
+            - Password protection
+            - Stegnography
+            - Data hiding in file system structure
+            - Minimizing footprint
+            - Trail obfuscation
+                + Log cleaners
+                + Zombie accounts
+                + Spoofing
+                + Trojan commands
+                + Misinformation
+            - Artifact wiping
+            - Overwriting data/metadata
+            - Program packers
+            - Access anonymization
+    
+    - Track covering tools
+        + CCleaner (https://www.ccleaner.com)
+        + DBAN (https://dban.org)
+        + Privacy Eraser Free (https://www,eybertronsoft.com)
+        + Wipe (https://privacyroot.com)
+        + BleachBit (https://www.bleachbit.org)
+        + east-tec Eraser (https://www.east-tec.com)
+    
+    - Defending against covering tracks
