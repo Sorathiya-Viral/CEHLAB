@@ -1438,7 +1438,7 @@
                 + Deleting incognito history
             - Disabling Windows Functionality
                 + Disable last access timestamp - `fsutil`
-                + Disable windows hibernation - `regedit.msc`,`powercfg.msc`
+                + Disable windows hibernation - `regedit.msc`,`powercfg.msc`,`Hiberfil.sys`
                 + Disable windows virtual memory {paging file}
                 + Disable system restore points
                 + Disable windows thumbnail cache - `gpedit.msc`
@@ -1461,15 +1461,17 @@
             - Stegnography
             - Data hiding in file system structure
             - Minimizing footprint
-            - Trail obfuscation
+            - Trail obfuscation - Timestomp, Transmogrify
                 + Log cleaners
                 + Zombie accounts
                 + Spoofing
                 + Trojan commands
                 + Misinformation
             - Artifact wiping
+                + BCWipe, Total WipeOut, DriveScrubber, Disk Wipe, KillDisk, R-Wipe & Clean, BitRaser File Eraser, Blancco File Eraser
             - Overwriting data/metadata
             - Program packers
+                + Upx, PECompact, BurnEye, Exe Stealth Packer, and Smart Packer Pro
             - Access anonymization
     
     - Track covering tools

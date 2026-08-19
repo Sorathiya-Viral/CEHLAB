@@ -184,11 +184,11 @@
 
             | Impact \ Likelihood   | Rare (1)  | Unlikely (2)  | Possible (3)  | Likely (4)    | Almost Certain (5)    |
             |-----------------------|----------:|--------------:|--------------:|--------------:|----------------------:|
-            | Catastrophic (5)      | Low ⚪    | Medium 🟡     | High 🔴       | Critical 🔴   | Critical 🔴           |
-            | Major (4)             | Low ⚪    | Medium 🟡     | High 🔴       | High 🔴       | Critical 🔴           |
-            | Moderate (3)          | Low ⚪    | Medium 🟡     | Medium 🟡     | High 🔴       | High 🔴               |
-            | Minor (2)             | Low ⚪    | Low ⚪        | Medium 🟡     | Medium 🟡     | High 🔴               |
-            | Insignificant (1)     | Low ⚪    | Low ⚪        | Low ⚪        | Medium 🟡     | Medium 🟡             |
+            | Catastrophic (5)      | Low   ⚪  | Medium    🟡  | High      🔴  | Critical  🔴  | Critical    🔴        |
+            | Major (4)             | Low   ⚪  | Medium    🟡  | High      🔴  | High      🔴  | Critical    🔴        |
+            | Moderate (3)          | Low   ⚪  | Medium    🟡  | Medium    🟡  | High      🔴  | High        🔴        |
+            | Minor (2)             | Low   ⚪  | Low       ⚪  | Medium    🟡  | Medium    🟡  | High        🔴        |
+            | Insignificant (1)     | Low   ⚪  | Low       ⚪  | Low       ⚪  | Medium    🟡  | Medium      🟡        |
         
     - Risk management
         1. Phase 1 - Risk identification
