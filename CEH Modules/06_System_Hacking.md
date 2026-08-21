@@ -27,7 +27,11 @@
                 + Password guessing
                     - Manual password-cracking algorithm
                     - Default passwords
-                        + Sources - fortypoundhead.com, cirt.net, routerpasswords.com, default-password.info, 192-168-1-1ip.mobi
+                        + fortypoundhead.com
+                        + cirt.net
+                        + routerpasswords.com
+                        + default-password.info
+                        + 192-168-1-1ip.mobi
                 
                 + Trojans / Spyware / Keyloggers
                 + Hash injection attacks

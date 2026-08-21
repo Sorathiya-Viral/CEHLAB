@@ -78,6 +78,83 @@
 
 3. Ports & services discovery
 
+    - List of common protocols along with ports
+    
+        | #  | Protocol | Main purpose | Transport / port |
+        |---:|---|---|---|
+        | 01 | **IPv4** | Addressing and routing | IP protocol, no TCP/UDP port |
+        | 02 | **IPv6** | Next-generation addressing and routing | IP protocol, no TCP/UDP port |
+        | 03 | **TCP** | Reliable, ordered transport | Transport protocol; ports are used by applications |
+        | 04 | **UDP** | Fast, connectionless transport | Transport protocol; ports are used by applications |
+        | 05 | **ICMP** | Network errors and diagnostics | IP protocol, no port |
+        | 06 | **ICMPv6** | IPv6 diagnostics and control | IP protocol, no port |
+        | 07 | **ARP** | Maps IPv4 addresses to MAC addresses | Link/network protocol, no port |
+        | 08 | **Ethernet** | Wired local-network communication | Layer 2, no TCP/UDP port |
+        | 09 | **Wi-Fi / IEEE 802.11** | Wireless local-network communication | Layer 2, no TCP/UDP port |
+        | 10 | **HTTP** | Web pages and APIs | TCP 80; sometimes UDP with HTTP/3 |
+        | 11 | **HTTPS** | Encrypted web communication | TCP 443; UDP 443 for HTTP/3 |
+        | 12 | **HTTP/3** | HTTP over QUIC | UDP 443 |
+        | 13 | **QUIC** | Secure, modern transport protocol | UDP 443 commonly |
+        | 14 | **DNS** | Domain-name resolution | UDP/TCP 53 |
+        | 15 | **DoT** | DNS over TLS | TCP 853 |
+        | 16 | **DoH** | DNS over HTTPS | TCP 443 |
+        | 17 | **DHCP** | Automatic IP configuration | UDP 67 server, UDP 68 client |
+        | 18 | **DHCPv6** | Automatic IPv6 configuration | UDP 546 client, UDP 547 server |
+        | 19 | **NTP** | Clock synchronization | UDP 123 |
+        | 20 | **PTP / IEEE 1588** | High-precision clock synchronization | UDP 319 and 320 |
+        | 21 | **FTP** | File transfer | TCP 20 data, TCP 21 control |
+        | 22 | **FTPS** | FTP protected with TLS | TCP 21 explicit; TCP 990 implicit |
+        | 23 | **SFTP** | File transfer over SSH | TCP 22 |
+        | 24 | **TFTP** | Simple file transfer | UDP 69 |
+        | 25 | **SCP** | Secure file copying over SSH | TCP 22 |
+        | 26 | **SSH** | Secure remote administration | TCP 22 |
+        | 27 | **Telnet** | Unencrypted remote terminal access | TCP 23 |
+        | 28 | **SMTP** | Sending and relaying email | TCP 25; submission TCP 587; SMTPS TCP 465 |
+        | 29 | **POP3** | Downloading email | TCP 110; POP3S TCP 995 |
+        | 30 | **IMAP** | Email access and synchronization | TCP 143; IMAPS TCP 993 |
+        | 31 | **SMB** | Windows file and printer sharing | TCP 445; older NetBIOS ports 137–139 |
+        | 32 | **NFS** | Unix/Linux network file sharing | TCP/UDP 2049 |
+        | 33 | **WebDAV** | Web-based file management | Usually TCP 80 or 443 |
+        | 34 | **LDAP** | Directory services | TCP/UDP 389 |
+        | 35 | **LDAPS** | LDAP over TLS | TCP 636 |
+        | 36 | **Kerberos** | Network authentication | TCP/UDP 88 |
+        | 37 | **RADIUS** | Centralized authentication and authorization | UDP 1812 authentication, UDP 1813 accounting |
+        | 38 | **TACACS+** | Device-administration authentication | TCP 49 |
+        | 39 | **NTLM** | Microsoft challenge-response authentication | Usually through SMB, HTTP, or other services |
+        | 40 | **SNMP** | Network monitoring and management | UDP 161 queries, UDP 162 traps |
+        | 41 | **Syslog** | Centralized event and security logging | UDP/TCP 514; TLS TCP 6514 |
+        | 42 | **NetFlow / IPFIX** | Network traffic-flow reporting | UDP 2055, UDP 9995, or TCP/UDP 4739 |
+        | 43 | **BGP** | Routing between autonomous systems | TCP 179 |
+        | 44 | **OSPF** | Internal dynamic routing | IP protocol 89, no TCP/UDP port |
+        | 45 | **IS-IS** | Internal routing protocol | Layer 2, no TCP/UDP port |
+        | 46 | **RIP** | Distance-vector routing | UDP 520; RIPng UDP 521 |
+        | 47 | **EIGRP** | Cisco internal routing | IP protocol 88, no TCP/UDP port |
+        | 48 | **SIP** | Establishes VoIP calls and sessions | UDP/TCP 5060; TLS 5061 |
+        | 49 | **RTP / RTCP** | Carries and controls real-time audio/video | Dynamic UDP ports, commonly 10,000–20,000 |
+        | 50 | **IPsec** | Network-layer VPN encryption | ESP IP protocol 50; AH IP protocol 51; IKE UDP 500; NAT-T UDP 4500 |
+
+
+        | Protocol | Purpose | Typical port or identifier |
+        |---|---|---|
+        | **TLS** | Encryption and authentication | No independent port; used by services such as HTTPS |
+        | **GRE** | Encapsulates packets for tunnels | IP protocol 47 |
+        | **L2TP** | Layer-2 VPN tunneling | UDP 1701 |
+        | **OpenVPN** | VPN implementation | Commonly UDP/TCP 1194 |
+        | **WireGuard** | Modern VPN protocol | UDP 51820 by default |
+        | **PPTP** | Older VPN protocol | TCP 1723 plus GRE protocol 47 |
+        | **MQTT** | IoT messaging | TCP 1883; TLS TCP 8883 |
+        | **AMQP** | Message queuing | TCP 5672; TLS TCP 5671 |
+        | **CoAP** | Lightweight IoT communication | UDP 5683; secure CoAPS UDP 5684 |
+        | **STUN/TURN** | NAT traversal for voice/video | UDP/TCP 3478; TLS TCP 5349 |
+        | **LDAP-based Active Directory** | Enterprise identity and directory services | Uses LDAP, Kerberos, SMB, DNS, and related ports |
+        | **MSSQL** | Microsoft SQL Server communication | TCP 1433 |
+        | **MySQL** | Database communication | TCP 3306 |
+        | **PostgreSQL** | Database communication | TCP 5432 |
+        | **Redis** | In-memory data service | TCP 6379 |
+        | **Elasticsearch** | Search and analytics API | TCP 9200 |
+        | **Docker Registry** | Container image distribution | TCP 5000; commonly HTTPS TCP 443 |
+
+
     - List of common ports & services
 
         | Name              | Port/Protocol         | Description                                   |
