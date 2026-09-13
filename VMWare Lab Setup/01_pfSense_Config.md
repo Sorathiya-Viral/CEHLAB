@@ -122,5 +122,6 @@
 + WAN Gateway IP is 10.10.1.1   = WANGW `10.10.1.1` ( see in pfsense )
 + If network not work use `Diagnostics > DNS Lookup` , `Diagnostics > Ping` to check specific IP Status
 + If need to extend evalution version of windows run `slmgr.vbs -rearm`
++ If `slmgr.vbs -rearm` limit exeed then use `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SoftwareProtectionPlatform` and change `SkipRearm` from 0 to 1.
 + Update pfsense if needed...
 + For Shutdown pfsense use option number `8` get to shell and command `poweroff`
