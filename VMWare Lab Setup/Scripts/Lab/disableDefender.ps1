@@ -1,3 +1,14 @@
+# ====================================================================================================
+# Description   : This PowerShell script disables Windows Defender by modifying registry keys.
+#                 It can also revert the changes made by the script. The script creates a backup of
+#                 the original registry values before applying changes, allowing for restoration if
+#                 needed.
+# OS            : Support Windows VMs ( Tested : Windows 10, Windows 11 )
+# Developer     : Sorathiya Viral (Sileosec)
+# Version       : v1.0
+# Date          : 1-Dec-2026
+# ====================================================================================================
+
 param(
     [ValidateSet("Apply","Revert")]
     [string]$Action = "Apply"

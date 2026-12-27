@@ -1,5 +1,15 @@
 #!/bin/bash
 
+# ====================================================================================================
+# Description   : This script checks for the presence of various forensic and CTF tools on a
+#                 Debian-based system and installs any that are missing. It provides a terminal-based
+#                 GUI for selecting which tools to install.
+# OS            : Support Debian Linux VMs ( Tested : Kali, Parrot, Ubuntu )
+# Developer     : Sorathiya Viral (Sileosec)
+# Version       : v1.0
+# Date          : 1-Dec-2026
+# ====================================================================================================
+
 # Ensure script is run with root privileges
 if [ "$EUID" -ne 0 ]; then
   echo "[-] Please run as root (sudo ./script.sh)"
